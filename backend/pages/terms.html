@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark-cold">
+<head>
+  <script>
+    (function() {
+      const t = localStorage.getItem('kk-theme') || 'dark-cold';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <script src="assets/js/branding.js"></script>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms and Conditions  -  KalaaKart</title>
+  <meta name="description" content="KalaaKart Terms and Conditions  -  rules, responsibilities, and guidelines for using the campus marketplace.">
+  <link rel="icon" type="image/jpeg" href="assets/images/kalaakart_logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css?v=cursor-fixed-5">
+  <style>
+    /* Theme variable overrides for this page */
+    [data-theme="dark-cold"]      { --bg:#0D0F1A; --accent:#7C6EF5; --text-primary:#E8EAFF; }
+    [data-theme="dark-warm"]      { --bg:#120A05; --accent:#E8832A; --text-primary:#FFE8CC; }
+    [data-theme="light-pro"]      { --bg:#F7F8FC; --accent:#5046E5; --text-primary:#1A1A2E; }
+    [data-theme="sakura"]         { --bg:#12080A; --accent:#FF78A5; --text-primary:#FFE0E9; }
+    [data-theme="midnight-ink"]   { --bg:#040406; --accent:#5C5CFF; --text-primary:#EEEEFF; }
+    [data-theme="stone-gold"]     { --bg:#0F0E0C; --accent:#D4AF37; --text-primary:#F5EDD6; }
+    [data-theme="cyber-campus"]   { --bg:#020205; --accent:#00F2FF; --text-primary:#00F2FF; }
+    [data-theme="vintage-vinyl"]  { --bg:#F2E8D5; --accent:#D95D39; --text-primary:#2E2E2E; }
+    [data-theme="emerald-forest"] { --bg:#0A1A12; --accent:#4CAF50; --text-primary:#E8F5E9; }
+    [data-theme="ocean-abyss"]    { --bg:#010B13; --accent:#00BCD4; --text-primary:#E0F7FA; }
+    [data-theme="sunset-mirage"]  { --bg:#1A0B2E; --accent:#FF4E50; --text-primary:#F9D423; }
+    [data-theme="parchment-quill"]{ --bg:#D6C6B0; --accent:#8B4513; --text-primary:#2C1E1E; }
+
+    .legal-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 100px 16px 60px;
+    }
+    .legal-card {
+      width: 100%;
+      max-width: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 48px 40px;
+    }
+    @media (max-width: 600px) {
+      .legal-card { padding: 32px 20px; }
+    }
+    .legal-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    .legal-logo img { height: 48px; width: auto; }
+    .legal-card h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    .legal-updated {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      margin: 0 0 32px;
+    }
+    .legal-card h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 32px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .legal-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 20px 0 8px;
+    }
+    .legal-card p,
+    .legal-card li {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin: 0 0 12px;
+    }
+    .legal-card ul {
+      padding-left: 20px;
+      margin: 0 0 16px;
+    }
+    .legal-card ul li {
+      margin-bottom: 6px;
+    }
+    .legal-card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .legal-card a:hover {
+      text-decoration: underline;
+    }
+    .legal-footer {
+      text-align: center;
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+  </style>
+  <style id="kk-cursor-reset">
+    html, body { cursor: default !important; }
+    *, *::before, *::after { cursor: inherit; }
+    a, button, input[type="button"], input[type="submit"], [role="button"], select, .button, .btn, .tag, .filter-pill { cursor: pointer !important; }
+    input[type="text"], input[type="email"], input[type="password"], input[type="tel"], input[type="url"], textarea { cursor: text !important; }
+  </style>
+</head>
+<body data-page="terms">
+
+  <header class="navbar">
+    <a class="nav-brand" href="index.html">
+      <img src="assets/images/kalaakart_logo.png" alt="KalaaKart logo" style="height:45px;width:auto;object-fit:contain;">
+    </a>
+    <div class="nav-links">
+      <a href="index.html">HOME</a>
+      <a href="profiles.html">PROFILES</a>
+      <a href="mentor-booking.html">MENTOR BOOKING</a>
+      <a href="marketplace.html">REUSE SECTION</a>
+      <a href="feedback.html">FEEDBACK</a>
+      <a href="emergency-contacts.html" style="color:#ef4444; font-weight:700;">EMERGENCY</a>
+      <a href="login.html">LOG IN</a>
+      <a href="signup.html">SIGN UP</a>
+    </div>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">☰</button>
+  </header>
+  <nav class="nav-mobile-dropdown" id="navMobileDropdown">
+    <a href="index.html">HOME</a>
+    <a href="profiles.html">PROFILES</a>
+    <a href="mentor-booking.html">MENTOR BOOKING</a>
+    <a href="marketplace.html">REUSE SECTION</a>
+    <a href="feedback.html">FEEDBACK</a>
+    <a href="emergency-contacts.html" style="color:#ef4444; font-weight:700;">EMERGENCY</a>
+    <a href="login.html">LOG IN</a>
+    <a href="signup.html">SIGN UP</a>
+  </nav>
+
+  <main class="legal-wrap">
+    <div class="legal-card">
+      <div class="legal-logo">
+        <img src="assets/images/kalaakart_logo.png" alt="KalaaKart">
+      </div>
+      <h1>Terms and Conditions</h1>
+      <p class="legal-updated">Last updated: November 2026</p>
+
+      <p>Welcome to KalaaKart. By accessing or using our platform, you agree to be bound by these Terms and Conditions. Please read them carefully before creating an account or using any of our services.</p>
+
+      <h2>1. Acceptance of Terms</h2>
+      <p>By registering for an account, browsing listings, or otherwise using KalaaKart, you acknowledge that you have read, understood, and agree to these Terms and Conditions, as well as our <a href="privacy.html">Privacy Policy</a>. If you do not agree, you must not use the platform.</p>
+
+      <h2>2. User Accounts</h2>
+      <h3>Eligibility</h3>
+      <p>KalaaKart is designed exclusively for college students. To create an account, you must:</p>
+      <ul>
+        <li>Be currently enrolled at a recognised college or university.</li>
+        <li>Register using a valid college email address (e.g., .edu or .ac.in domain).</li>
+        <li>Be at least 18 years of age, or have parental/guardian consent.</li>
+      </ul>
+      <h3>Account Roles</h3>
+      <p>KalaaKart supports two account roles:</p>
+      <ul>
+        <li><strong>Buyer</strong>  -  Browse and purchase artwork, book mentors, and rent or buy student essentials.</li>
+        <li><strong>Seller</strong>  -  List your art, skills, and items for sale or rent on the campus marketplace. Seller accounts require portfolio submission and identity verification before approval.</li>
+      </ul>
+      <p>Users may hold both roles simultaneously. You are responsible for all activity that occurs under your account.</p>
+
+      <h2>3. Seller Responsibilities</h2>
+      <p>If you register as a Seller, you agree to:</p>
+      <ul>
+        <li>Upload an accurate and truthful portfolio that represents your own genuine work.</li>
+        <li>Not submit plagiarised, copied, or AI-generated content claimed as original handmade work.</li>
+        <li>Provide accurate descriptions, pricing, and condition details for all listed items.</li>
+        <li>Complete identity verification by uploading a valid college or government-issued ID.</li>
+        <li>Respond to buyer inquiries in a timely and professional manner.</li>
+        <li>Honour all confirmed transactions and commitments made through the platform.</li>
+      </ul>
+
+      <h2>4. Buyer Responsibilities</h2>
+      <p>If you use KalaaKart as a Buyer, you agree to:</p>
+      <ul>
+        <li>Communicate respectfully with Sellers and other users at all times.</li>
+        <li>Provide honest and constructive feedback and reviews.</li>
+        <li>Not engage in fraudulent transactions, chargebacks, or false claims.</li>
+        <li>Follow through on agreed purchases and meetup arrangements.</li>
+        <li>Report any suspicious listings or behaviour through the platform's safety reporting tools.</li>
+      </ul>
+
+      <h2>5. Marketplace Rules</h2>
+      <h3>Prohibited Items</h3>
+      <p>The following may not be listed or sold on KalaaKart:</p>
+      <ul>
+        <li>Illegal, counterfeit, or stolen goods.</li>
+        <li>Weapons, drugs, alcohol, tobacco, or any controlled substances.</li>
+        <li>Offensive, discriminatory, or hateful content.</li>
+        <li>Academic work intended for submission by another student (e.g., assignments, dissertations).</li>
+        <li>Any item that violates your institution's policies.</li>
+      </ul>
+      <h3>Pricing Transparency</h3>
+      <p>All prices listed on the platform must be accurate and inclusive. Hidden fees, misleading pricing, or bait-and-switch tactics are strictly prohibited.</p>
+
+      <h2>6. Chat Conduct</h2>
+      <p>KalaaKart provides in-platform messaging for buyer-seller communication. When using the chat feature, you agree to:</p>
+      <ul>
+        <li>Not share personal information such as home addresses, financial details, or government ID numbers through chat.</li>
+        <li>Not redirect other users to external messaging apps (e.g., WhatsApp, Telegram, Instagram DMs) for transactions.</li>
+        <li>Keep all conversations respectful, professional, and relevant to the transaction.</li>
+        <li>Not send spam, unsolicited advertisements, or promotional messages.</li>
+        <li>Report any harassment, threats, or inappropriate behaviour to KalaaKart administrators immediately.</li>
+      </ul>
+
+      <h2>7. Boost and Advertising</h2>
+      <p>KalaaKart may offer optional listing boost or promotional features to Sellers. By using these features:</p>
+      <ul>
+        <li>You agree that boosted listings are clearly marked as promoted content.</li>
+        <li>Boost placement does not guarantee sales or a specific number of views.</li>
+        <li>KalaaKart reserves the right to modify, suspend, or discontinue boost features at any time.</li>
+        <li>Refund policies for boost credits will be communicated separately where applicable.</li>
+      </ul>
+
+      <h2>8. Safety and Meetup Guidelines</h2>
+      <p>For in-person transactions (item exchanges, mentoring sessions, etc.), all users must:</p>
+      <ul>
+        <li>Meet only in well-lit, public locations on or near campus.</li>
+        <li>Inform a trusted person (friend, family member) of your meetup plans.</li>
+        <li>Avoid meeting alone, especially for first-time transactions.</li>
+        <li>Use the platform's safety report feature to report any unsafe encounters.</li>
+        <li>Never share your emergency contact information directly with other users  -  this data is managed securely by KalaaKart.</li>
+      </ul>
+
+      <h2>9. Content Ownership</h2>
+      <p>Students retain full ownership and intellectual property rights to all original work they upload to KalaaKart, including artwork, photographs, designs, and written content.</p>
+      <p>By uploading content to the platform, you grant KalaaKart a limited, non-exclusive, royalty-free licence to display your content on the platform for the purposes of operating the marketplace (e.g., showing your portfolio, displaying listings). This licence ends when you delete your content or account.</p>
+
+      <h2>10. Platform Liability Limitations</h2>
+      <p>KalaaKart serves as a marketplace platform connecting student buyers and sellers. We do not:</p>
+      <ul>
+        <li>Guarantee the quality, safety, or legality of any listed items or services.</li>
+        <li>Act as a party to transactions between buyers and sellers.</li>
+        <li>Assume responsibility for disputes, losses, or damages arising from user interactions.</li>
+        <li>Warrant that the platform will be available without interruption or error.</li>
+      </ul>
+      <p>To the fullest extent permitted by law, KalaaKart shall not be liable for any indirect, incidental, consequential, or punitive damages arising from your use of the platform.</p>
+
+      <h2>11. Account Termination</h2>
+      <p>KalaaKart reserves the right to suspend or permanently terminate your account if you:</p>
+      <ul>
+        <li>Violate any of these Terms and Conditions.</li>
+        <li>Submit fraudulent, plagiarised, or misleading content.</li>
+        <li>Engage in harassment, threats, or abusive behaviour towards other users.</li>
+        <li>Attempt to circumvent platform safety features or verification processes.</li>
+        <li>Use the platform for any illegal or unauthorised purpose.</li>
+      </ul>
+      <p>You may also voluntarily delete your account at any time. Upon deletion, your data will be removed in accordance with our <a href="privacy.html">Privacy Policy</a>.</p>
+
+      <h2>12. Changes to These Terms</h2>
+      <p>We may update these Terms and Conditions from time to time. When changes are made, we will update the "Last updated" date at the top of this page. Continued use of the platform after changes are posted constitutes your acceptance of the revised terms.</p>
+
+      <h2>13. Governing Law</h2>
+      <p>These Terms and Conditions are governed by and construed in accordance with the laws of India. Any disputes arising from or related to these terms or your use of KalaaKart shall be subject to the exclusive jurisdiction of the courts in India.</p>
+
+      <h2>14. Contact Us</h2>
+      <p>If you have any questions about these Terms and Conditions, please contact us:</p>
+      <ul>
+        <li><strong>Email:</strong> legal@kalaakart.in</li>
+        <li><strong>Subject line:</strong> Terms and Conditions Inquiry</li>
+      </ul>
+
+      <div class="legal-footer">
+        <a href="privacy.html">Privacy Policy</a> · <a href="index.html">Back to Home</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Theme switcher -->
+  <div id="theme-switcher">
+    <button class="theme-toggle-btn" onclick="document.getElementById('theme-panel').classList.toggle('open')">🎨 Theme</button>
+    <div class="theme-panel" id="theme-panel">
+      <button class="theme-opt" data-theme="dark-cold"       onclick="setTheme('dark-cold')"><span class="swatch" style="background:linear-gradient(135deg,#0D0F1A,#7C6EF5)"></span>Dark Cold</button>
+      <button class="theme-opt" data-theme="dark-warm"       onclick="setTheme('dark-warm')"><span class="swatch" style="background:linear-gradient(135deg,#120A05,#E8832A)"></span>Dark Warm</button>
+      <button class="theme-opt" data-theme="light-pro"       onclick="setTheme('light-pro')"><span class="swatch" style="background:linear-gradient(135deg,#F7F8FC,#5046E5)"></span>Light Pro</button>
+      <button class="theme-opt" data-theme="sakura"          onclick="setTheme('sakura')"><span class="swatch" style="background:linear-gradient(135deg,#12080A,#FF78A5)"></span>Sakura</button>
+      <button class="theme-opt" data-theme="midnight-ink"    onclick="setTheme('midnight-ink')"><span class="swatch" style="background:linear-gradient(135deg,#040406,#5C5CFF)"></span>Midnight Ink</button>
+      <button class="theme-opt" data-theme="stone-gold"      onclick="setTheme('stone-gold')"><span class="swatch" style="background:linear-gradient(135deg,#0F0E0C,#D4AF37)"></span>Stone &amp; Gold</button>
+      <button class="theme-opt" data-theme="cyber-campus"    onclick="setTheme('cyber-campus')"><span class="swatch" style="background:linear-gradient(135deg,#020205,#00F2FF)"></span>Cyber Campus</button>
+      <button class="theme-opt" data-theme="vintage-vinyl"   onclick="setTheme('vintage-vinyl')"><span class="swatch" style="background:linear-gradient(135deg,#F2E8D5,#D95D39)"></span>Vintage Vinyl</button>
+      <button class="theme-opt" data-theme="emerald-forest"  onclick="setTheme('emerald-forest')"><span class="swatch" style="background:linear-gradient(135deg,#0A1A12,#4CAF50)"></span>Emerald Forest</button>
+      <button class="theme-opt" data-theme="ocean-abyss"     onclick="setTheme('ocean-abyss')"><span class="swatch" style="background:linear-gradient(135deg,#010B13,#00BCD4)"></span>Ocean Abyss</button>
+      <button class="theme-opt" data-theme="sunset-mirage"   onclick="setTheme('sunset-mirage')"><span class="swatch" style="background:linear-gradient(135deg,#1A0B2E,#FF4E50)"></span>Sunset Mirage</button>
+      <button class="theme-opt" data-theme="parchment-quill" onclick="setTheme('parchment-quill')"><span class="swatch" style="background:linear-gradient(135deg,#D6C6B0,#8B4513)"></span>Parchment &amp; Quill</button>
+    </div>
+  </div>
+
+  <script src="assets/js/chatbot.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js?v=1.1"></script>
+  <script>
+  // Mobile nav
+  (function() {
+      })();
+  </script>
+</body>
+</html>

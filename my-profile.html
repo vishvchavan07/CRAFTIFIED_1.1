@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark-cold">
+<head>
+  <script>
+    (function() {
+      const t = localStorage.getItem('kk-theme') || 'dark-cold';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <script src="assets/js/branding.js"></script>
+  
+  <script src="assets/js/points.js"></script>
+  <script src="assets/js/imageProcessor.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile  -  KalaaKart</title>
+  <meta name="description" content="View and manage your personal KalaaKart campus profile, portfolio, active listings, and creator points.">
+  <link rel="icon" type="image/jpeg" href="assets/images/kalaakart_logo.png">
+  <link rel="apple-touch-icon" href="assets/images/kalaakart_logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css?v=cursor-fixed-5">
+  <style id="kk-cursor-reset">
+    html, body { cursor: default !important; }
+    *, *::before, *::after { cursor: inherit; }
+    a, button, input[type="button"], input[type="submit"], [role="button"], select, .button, .btn, .tag, .filter-pill { cursor: pointer !important; }
+    input[type="text"], input[type="email"], input[type="password"], input[type="tel"], input[type="url"], textarea { cursor: text !important; }
+  </style>
+  <style>
+    /* Theme variable overrides */
+    [data-theme="dark-cold"]      { --bg:#0D0F1A; --accent:#7C6EF5; --text-primary:#E8EAFF; }
+    [data-theme="dark-warm"]      { --bg:#120A05; --accent:#E8832A; --text-primary:#FFE8CC; }
+    [data-theme="light-pro"]      { --bg:#F7F8FC; --accent:#5046E5; --text-primary:#1A1A2E; }
+    [data-theme="sakura"]         { --bg:#12080A; --accent:#FF78A5; --text-primary:#FFE0E9; }
+    [data-theme="midnight-ink"]   { --bg:#040406; --accent:#5C5CFF; --text-primary:#EEEEFF; }
+    [data-theme="stone-gold"]     { --bg:#0F0E0C; --accent:#D4AF37; --text-primary:#F5EDD6; }
+    [data-theme="cyber-campus"]   { --bg:#020205; --accent:#00F2FF; --text-primary:#00F2FF; }
+    [data-theme="vintage-vinyl"]  { --bg:#F2E8D5; --accent:#D95D39; --text-primary:#2E2E2E; }
+    [data-theme="emerald-forest"] { --bg:#0A1A12; --accent:#4CAF50; --text-primary:#E8F5E9; }
+    [data-theme="ocean-abyss"]    { --bg:#010B13; --accent:#00BCD4; --text-primary:#E0F7FA; }
+    [data-theme="sunset-mirage"]  { --bg:#1A0B2E; --accent:#FF4E50; --text-primary:#F9D423; }
+    [data-theme="parchment-quill"]{ --bg:#D6C6B0; --accent:#8B4513; --text-primary:#2C1E1E; }
+
+    .my-profile-wrap {
+      max-width: 1040px;
+      margin: 40px auto 80px;
+      padding: 0 20px;
+    }
+
+    /* Hero Profile Card */
+    .profile-hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      align-items: center;
+      position: relative;
+    }
+
+    .avatar-wrapper {
+      position: relative;
+    }
+    .user-avatar-img {
+      width: 110px;
+      height: 110px;
+      border-radius: 24px;
+      object-fit: cover;
+      background: var(--card-bg);
+      border: 2px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .user-meta {
+      flex: 1;
+      min-width: 260px;
+    }
+    .user-name-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .user-display-name {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+    }
+    .role-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--tag-bg);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+    .status-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .status-badge-pill.verified { background: rgba(34,197,94,0.15); color: #16a34a; }
+    .status-badge-pill.pending  { background: rgba(234,179,8,0.15); color: #ca8a04; }
+
+    .user-subline {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      margin: 4px 0 14px;
+    }
+
+    .points-highlight-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-width: 240px;
+    }
+    .pts-val {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #fbbf24;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Sections */
+    .profile-grid-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+    @media (max-width: 800px) {
+      .profile-grid-cols { grid-template-columns: 1fr; }
+    }
+
+    .profile-section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Bio display and edit */
+    .bio-text {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text-primary);
+      margin: 0 0 14px;
+      white-space: pre-wrap;
+    }
+    .edit-bio-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+      display: none;
+      margin-bottom: 10px;
+    }
+
+    /* Portfolio Gallery */
+    .portfolio-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .portfolio-img-item {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      position: relative;
+      background: var(--card-bg);
+    }
+    .portfolio-img-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.2s;
+    }
+    .portfolio-img-item:hover img {
+      transform: scale(1.05);
+    }
+    .img-del-btn {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(0,0,0,0.65);
+      color: #fff;
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Listings */
+    .my-listings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .my-item-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+    .my-item-img {
+      width: 65px;
+      height: 65px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .my-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .my-item-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin: 0 0 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .my-item-price {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    /* Not logged in banner */
+    .not-logged-in-box {
+      text-align: center;
+      padding: 60px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+    }
+  </style>
+</head>
+<body data-page="my-profile">
+  <header class="navbar">
+    <a class="nav-brand" href="index.html">
+      <img src="assets/images/kalaakart_logo.png" alt="KalaaKart logo" style="height:45px;width:auto;object-fit:contain;">
+    </a>
+    <div class="nav-links">
+      <a href="index.html">HOME</a>
+      <a href="profiles.html">PROFILES</a>
+      <a href="mentor-booking.html">MENTOR BOOKING</a>
+      <a href="marketplace.html">REUSE SECTION</a>
+      <a href="feedback.html">FEEDBACK</a>
+      <a href="emergency-contacts.html" style="color:#ef4444; font-weight:700;">EMERGENCY</a>
+      <a href="login.html" id="navLoginLink">LOG IN</a>
+      <a href="signup.html" id="navSignupLink" style="color:var(--accent); font-weight:700;">MY PROFILE</a>
+    </div>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">☰</button>
+  </header>
+
+  <nav class="nav-mobile-dropdown" id="navMobileDropdown">
+    <a href="index.html">HOME</a>
+    <a href="profiles.html">PROFILES</a>
+    <a href="mentor-booking.html">MENTOR BOOKING</a>
+    <a href="marketplace.html">REUSE SECTION</a>
+    <a href="feedback.html">FEEDBACK</a>
+    <a href="emergency-contacts.html" style="color:#ef4444; font-weight:700;">EMERGENCY</a>
+    <a href="my-profile.html" style="color:var(--accent); font-weight:700;">MY PROFILE</a>
+  </nav>
+
+  <main class="my-profile-wrap">
+    <!-- Logged out fallback -->
+    <div id="loggedOutState" class="not-logged-in-box" style="display:none;">
+      <h1 style="font-size:2rem; margin:0 0 10px;">Account Not Logged In</h1>
+      <p style="color:var(--text-secondary); max-width:440px; margin:0 auto 24px;">Please log in or create a student profile to view and manage your personal artwork, points, and items.</p>
+      <div style="display:flex; justify-content:center; gap:12px;">
+        <a href="login.html" class="button btn-primary" style="padding:12px 24px; text-decoration:none;">Log In</a>
+        <a href="signup.html" class="button btn-secondary" style="padding:12px 24px; text-decoration:none;">Create Account</a>
+      </div>
+    </div>
+
+    <!-- Active Profile Content -->
+    <div id="loggedInState" style="display:none;">
+      <!-- Hero Card -->
+      <section class="profile-hero-card">
+        <div class="avatar-wrapper">
+          <div class="user-avatar-img" id="userAvatarText">🎨</div>
+        </div>
+
+        <div class="user-meta">
+          <div class="user-name-row">
+            <h1 class="user-display-name" id="userName">Student Name</h1>
+            <span class="role-badge-pill" id="userRoleBadge">🛍️ Buyer</span>
+            <span class="status-badge-pill verified" id="userStatusBadge">✅ Verified</span>
+          </div>
+          <div class="user-subline" id="userCollegeLine">MIT World Peace University · Year 3</div>
+          <div style="font-size:0.85rem; color:var(--text-secondary);">
+            📧 <span id="userEmail">student@campus.edu</span>
+          </div>
+        </div>
+
+        <div><a class="button btn-secondary" href="messages.html">My messages</a> <a class="button btn-secondary" id="creatorEditor" href="create-profile.html" hidden>Publish creator profile</a></div>
+        <!-- Points card -->
+        <div class="points-highlight-box">
+          <div>
+            <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-secondary); font-weight:700;">Creator Points</div>
+            <div class="pts-val">⭐ <span id="userPointsTotal">50</span></div>
+          </div>
+          <a href="#myListingsContainer" class="button btn-primary" style="padding:8px 14px; font-size:0.82rem; text-decoration:none; white-space:nowrap;">⚡ Boost Ads</a>
+        </div>
+      </section>
+
+      <section id="requests" class="profile-section-card"></section>
+      <!-- 2-Column Grid -->
+      <div class="profile-grid-cols">
+        <!-- Bio Card -->
+        <div class="profile-section-card">
+          <div class="section-title">
+            <span>🎨 About & Bio</span>
+            <button id="btnEditBio" class="button btn-secondary" style="font-size:0.8rem; padding:6px 12px;">✏️ Edit</button>
+          </div>
+          <p class="bio-text" id="userBioText">No bio added yet. Add a short 1-2 line intro to tell campus buyers about your artwork and creative skills.</p>
+          <textarea id="editBioInput" class="edit-bio-textarea" rows="3" placeholder="Tell other students about your craft or skills..."></textarea>
+          <div id="bioActionRow" style="display:none; gap:8px;">
+            <button id="btnSaveBio" class="button btn-primary" style="padding:6px 14px; font-size:0.82rem;">Save Bio</button>
+            <button id="btnCancelBio" class="button btn-secondary" style="padding:6px 12px; font-size:0.82rem;">Cancel</button>
+          </div>
+        </div>
+
+        <!-- Safe Meetup & Emergency Details -->
+        <div class="profile-section-card">
+          <div class="section-title">
+            <span>🛡️ Campus Safety</span>
+            <a href="emergency-contacts.html" class="button btn-secondary" style="font-size:0.8rem; padding:6px 12px; text-decoration:none; color:#ef4444;">Emergency SOS</a>
+          </div>
+          <div style="font-size:0.9rem; line-height:1.7;">
+            <div><strong>Recommended Meetup:</strong> Campus Library / Student Center CCTV Zone</div>
+            <div style="margin-top:6px;"><strong>Emergency Contact:</strong> <span id="userEmergencyContact">Parent / Guardian (+91 Safe Contact)</span></div>
+            <div style="margin-top:12px; font-size:0.8rem; color:var(--text-secondary);">
+              🔒 Your contact numbers and hostel addresses are strictly protected by KalaaKart Safety Shield and never revealed to unknown buyers.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Portfolio Section (for Sellers) -->
+      <section class="profile-section-card" id="portfolioSection" style="margin-bottom:30px;">
+        <div class="section-title">
+          <span>🖼️ My Artwork & Portfolio</span>
+          <div>
+            <label class="button btn-primary" style="font-size:0.82rem; padding:8px 14px; display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
+              <span>+ Add Artwork</span>
+              <input type="file" id="artworkFileInput" accept="image/*" style="display:none;">
+            </label>
+          </div>
+        </div>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin:0 0 12px;">These pieces are displayed in your campus directory profile and verified by KalaaKart reviewers.</p>
+
+        <div class="portfolio-gallery-grid" id="portfolioGallery">
+          <!-- Rendered by JS -->
+        </div>
+        <div id="noPortfolioMsg" style="display:none; text-align:center; padding:30px; color:var(--text-secondary); font-size:0.9rem;">
+          No artwork photos uploaded yet. Click <strong>+ Add Artwork</strong> to upload images of your handmade crafts, sketches, or student work!
+        </div>
+      </section>
+
+      <!-- Active Items for Sale -->
+      <section class="profile-section-card">
+        <div class="section-title">
+          <span>🛍️ My Listed Items</span>
+          <a href="sell-item.html" class="button btn-primary" style="font-size:0.82rem; padding:8px 14px; text-decoration:none;">+ List New Item</a>
+        </div>
+        <div class="my-listings-grid" id="myListingsContainer">
+          <!-- Rendered by JS -->
+        </div>
+        <div id="noListingsMsg" style="display:none; text-align:center; padding:30px; color:var(--text-secondary); font-size:0.9rem;">
+          You haven't listed any items for sale or rent yet. Sell lab coats, art prints, drafters, or books to other students!
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer-premium">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <div class="footer-logo-row">
+          <img src="assets/images/kalaakart_logo.png" data-kk-logo alt="KalaaKart logo" loading="lazy" style="height: 60px; width: auto;">
+        </div>
+        <p class="footer-tagline">From Passion to Profession</p>
+        <p class="footer-desc">A student-powered platform for skills, mentoring, and campus essentials.</p>
+      </div>
+      <div class="footer-links-col">
+        <h4>Quick Links</h4>
+        <div>
+          <a href="index.html">HOME</a>
+          <a href="profiles.html">PROFILES</a>
+          <a href="marketplace.html">REUSE SECTION</a>
+          <a href="feedback.html">FEEDBACK</a>
+          <a href="emergency-contacts.html">EMERGENCY</a>
+          <a href="privacy.html">PRIVACY POLICY</a>
+          <a href="terms.html">TERMS</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 KalaaKart. Built for campus communities.</p>
+    </div>
+  </footer>
+
+  <!-- Theme Switcher -->
+  <div id="theme-switcher">
+    <button class="theme-toggle-btn" onclick="document.getElementById('theme-panel').classList.toggle('open')">🎨 Theme</button>
+    <div class="theme-panel" id="theme-panel">
+      <button class="theme-opt" data-theme="dark-cold"       onclick="setTheme('dark-cold')"><span class="swatch" style="background:linear-gradient(135deg,#0D0F1A,#7C6EF5)"></span>Dark Cold</button>
+      <button class="theme-opt" data-theme="dark-warm"       onclick="setTheme('dark-warm')"><span class="swatch" style="background:linear-gradient(135deg,#120A05,#E8832A)"></span>Dark Warm</button>
+      <button class="theme-opt" data-theme="light-pro"       onclick="setTheme('light-pro')"><span class="swatch" style="background:linear-gradient(135deg,#F7F8FC,#5046E5)"></span>Light Pro</button>
+      <button class="theme-opt" data-theme="sakura"          onclick="setTheme('sakura')"><span class="swatch" style="background:linear-gradient(135deg,#12080A,#FF78A5)"></span>Sakura</button>
+      <button class="theme-opt" data-theme="midnight-ink"    onclick="setTheme('midnight-ink')"><span class="swatch" style="background:linear-gradient(135deg,#040406,#5C5CFF)"></span>Midnight Ink</button>
+      <button class="theme-opt" data-theme="stone-gold"      onclick="setTheme('stone-gold')"><span class="swatch" style="background:linear-gradient(135deg,#0F0E0C,#D4AF37)"></span>Stone &amp; Gold</button>
+      <button class="theme-opt" data-theme="cyber-campus"    onclick="setTheme('cyber-campus')"><span class="swatch" style="background:linear-gradient(135deg,#020205,#00F2FF)"></span>Cyber Campus</button>
+      <button class="theme-opt" data-theme="vintage-vinyl"   onclick="setTheme('vintage-vinyl')"><span class="swatch" style="background:linear-gradient(135deg,#F2E8D5,#D95D39)"></span>Vintage Vinyl</button>
+      <button class="theme-opt" data-theme="emerald-forest"  onclick="setTheme('emerald-forest')"><span class="swatch" style="background:linear-gradient(135deg,#0A1A12,#4CAF50)"></span>Emerald Forest</button>
+      <button class="theme-opt" data-theme="ocean-abyss"     onclick="setTheme('ocean-abyss')"><span class="swatch" style="background:linear-gradient(135deg,#010B13,#00BCD4)"></span>Ocean Abyss</button>
+      <button class="theme-opt" data-theme="sunset-mirage"   onclick="setTheme('sunset-mirage')"><span class="swatch" style="background:linear-gradient(135deg,#1A0B2E,#FF4E50)"></span>Sunset Mirage</button>
+      <button class="theme-opt" data-theme="parchment-quill" onclick="setTheme('parchment-quill')"><span class="swatch" style="background:linear-gradient(135deg,#D6C6B0,#8B4513)"></span>Parchment &amp; Quill</button>
+    </div>
+  </div>
+
+  <script src="assets/js/chatbot.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js?v=2.1"></script>
+  <script>
+    (function initMyProfile() {
+      // 1. Get logged-in user
+      let currentUser = null;
+      try {
+        currentUser = KKState.kk_current_user;
+      } catch(e) {}
+
+      const userEmail = currentUser?.email || KKState.kk_user_email;
+      let allUsers = [];
+      try { allUsers = KKState.kk_users; } catch(e) {}
+      
+      if (!currentUser && userEmail) {
+        currentUser = allUsers.find(u => u.email && u.email.toLowerCase() === userEmail.toLowerCase()) || null;
+      }
+
+      const loggedOutBox = document.getElementById('loggedOutState');
+      const loggedInBox = document.getElementById('loggedInState');
+
+      if (!currentUser) {
+        loggedOutBox.style.display = 'block';
+        loggedInBox.style.display = 'none';
+        return;
+      }
+
+      loggedOutBox.style.display = 'none';
+      loggedInBox.style.display = 'block';
+
+      // 2. Populate Meta
+      const name = currentUser.fullName || currentUser.name || (currentUser.email ? currentUser.email.split('@')[0] : 'Campus Student');
+      document.getElementById('userName').textContent = name;
+      document.getElementById('userEmail').textContent = currentUser.email || '';
+      document.getElementById('userCollegeLine').textContent = `${currentUser.college || 'Campus Member'} · ${currentUser.year || 'Student'}`;
+      
+      // Avatar
+      const initials = name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() || '🎨';
+      document.getElementById('userAvatarText').textContent = initials;
+
+      // Roles
+      const roles = currentUser.roles || ['buyer'];
+      const isSeller = roles.includes('seller');
+      document.getElementById('creatorEditor').hidden=!(isSeller && currentUser.reviewStatus==='approved');
+      const roleText = roles.map(r => r === 'seller' ? '🎨 Seller' : '🛍️ Buyer').join(' + ');
+      document.getElementById('userRoleBadge').textContent = roleText;
+
+      // Status
+      const statusBadge = document.getElementById('userStatusBadge');
+      if (isSeller) {
+        const isVerified = currentUser.reviewStatus === 'approved';
+        statusBadge.className = 'status-badge-pill ' + (isVerified ? 'verified' : 'pending');
+        statusBadge.textContent = isVerified ? '✅ Verified Seller' : (currentUser.reviewStatus==='rejected'?'Portfolio declined':currentUser.reviewStatus==='hold'?'Review on hold':'⏳ Pending Review');
+      } else {
+        statusBadge.className = 'status-badge-pill verified';
+        statusBadge.textContent = '🛍️ Active Buyer';
+      }
+
+      // Emergency Contact
+      if (currentUser.emergencyContact?.name || currentUser.emergencyContact?.phone) {
+        document.getElementById('userEmergencyContact').textContent = `${currentUser.emergencyContact.name || 'Private Contact'} (${currentUser.emergencyContact.phone || 'Protected'})`;
+      }
+
+      // Points
+      const userPts = window.KKPoints ? KKPoints.getBalance(currentUser.email) : 50;
+      document.getElementById('userPointsTotal').textContent = userPts;
+
+      // Bio
+      const bioEl = document.getElementById('userBioText');
+      const userBio = currentUser.bio || currentUser.portfolio?.bio || '';
+      if (userBio && userBio.trim()) {
+        bioEl.textContent = userBio;
+      }
+
+      // 3. Edit Bio functionality
+      const btnEdit = document.getElementById('btnEditBio');
+      const btnSave = document.getElementById('btnSaveBio');
+      const btnCancel = document.getElementById('btnCancelBio');
+      const bioInput = document.getElementById('editBioInput');
+      const bioRow = document.getElementById('bioActionRow');
+
+      btnEdit.onclick = () => {
+        bioInput.value = currentUser.bio || currentUser.portfolio?.bio || '';
+        bioInput.style.display = 'block';
+        bioRow.style.display = 'flex';
+        bioEl.style.display = 'none';
+        btnEdit.style.display = 'none';
+      };
+
+      btnCancel.onclick = () => {
+        bioInput.style.display = 'none';
+        bioRow.style.display = 'none';
+        bioEl.style.display = 'block';
+        btnEdit.style.display = 'inline-block';
+      };
+
+      btnSave.onclick = async () => {
+        const newBio = bioInput.value.trim();
+        currentUser.bio = newBio;
+        if (!currentUser.portfolio) currentUser.portfolio = {};
+        currentUser.portfolio.bio = newBio;
+        bioEl.textContent = newBio || 'No bio added yet.';
+
+        await KKApi.post('profile/me',{bio:newBio});
+        location.reload();
+      };
+
+      // 4. Portfolio Images
+      function getActiveImages() {
+        return (currentUser.portfolioImages || currentUser.portfolio?.images || []).filter(Boolean);
+      }
+
+      function renderPortfolioGallery() {
+        const gal = document.getElementById('portfolioGallery');
+        const noMsg = document.getElementById('noPortfolioMsg');
+        gal.innerHTML = '';
+
+        const images = getActiveImages();
+        if (images.length === 0) {
+          noMsg.style.display = 'block';
+          return;
+        }
+        noMsg.style.display = 'none';
+
+        images.forEach((img, idx) => {
+          const src = typeof img === 'string' ? img : (img.data || img.url || '');
+          if (!src) return;
+
+          const item = document.createElement('div');
+          item.className = 'portfolio-img-item';
+          item.innerHTML = `
+            <img src="${src}" alt="Portfolio piece ${idx+1}">
+            <button class="img-del-btn" title="Remove image" onclick="deletePortfolioPiece(${idx})">✕</button>
+          `;
+          gal.appendChild(item);
+        });
+      }
+
+      window.deletePortfolioPiece = async function(idx) {
+        if (!confirm('Remove this artwork from your portfolio?')) return;
+        const images = getActiveImages();
+        images.splice(idx, 1);
+        currentUser.portfolioImages = images;
+        if (currentUser.portfolio) currentUser.portfolio.images = images;
+
+        await KKApi.post('profile/me',{images});
+        location.reload();
+      };
+
+      renderPortfolioGallery();
+
+      // Upload new artwork
+      const fileInput = document.getElementById('artworkFileInput');
+      if (fileInput) {
+        fileInput.onchange = async function() {
+          const file = this.files[0];
+          if (!file) return;
+
+          if (window.KKImageProcessor) {
+            const res = await KKImageProcessor.processImage(file);
+            if (!res.ok) {
+              alert('Image upload failed: ' + res.reason);
+              this.value = '';
+              return;
+            }
+            if (!currentUser.portfolioImages) currentUser.portfolioImages = getActiveImages();
+            const newImg = { data: res.dataUrl, name: file.name, size: res.compressedSize };
+            currentUser.portfolioImages.push(newImg);
+            if (!currentUser.portfolio) currentUser.portfolio = {};
+            currentUser.portfolio.images = currentUser.portfolioImages;
+          } else {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+              if (!currentUser.portfolioImages) currentUser.portfolioImages = getActiveImages();
+              currentUser.portfolioImages.push(e.target.result);
+              if (!currentUser.portfolio) currentUser.portfolio = {};
+              currentUser.portfolio.images = currentUser.portfolioImages;
+              saveAndRender();
+            };
+            reader.readAsDataURL(file);
+            return;
+          }
+
+          saveAndRender();
+        };
+
+        async function saveAndRender(){
+          const saved=await KKApi.post('profile/me',{images:currentUser.portfolioImages});
+          if(!saved){location.reload();return;}
+          location.reload();
+        }
+      }
+
+      // 5. Active User Listings
+      function renderUserListings() {
+        const container = document.getElementById('myListingsContainer');
+        const noListings = document.getElementById('noListingsMsg');
+        container.innerHTML = '';
+
+        let allListings = [];
+        try { allListings = KKState.kk_user_listings; } catch(e) {}
+        
+        // Also check window.data
+        if (window.campusCircleData?.marketplace) {
+          allListings = [...allListings, ...window.campusCircleData.marketplace];
+        }
+
+        const myList=allListings.filter(item=>item.sellerContact===currentUser.email);
+        if (myList.length === 0) {
+          noListings.style.display = 'block';
+          return;
+        }
+        noListings.style.display = 'none';
+
+        myList.forEach(item => {
+          const card = document.createElement('div');
+          card.className = 'my-item-card';
+          const imgUrl = item.image || item.photo || 'assets/images/kalaakart_logo.png';
+          card.innerHTML = `
+            <img class="my-item-img" src="${imgUrl}" alt="${KKApi.escape(item.name || 'Listing')}">
+            <div class="my-item-info">
+              <h4 class="my-item-title">${KKApi.escape(item.name || 'Campus Item')}</h4>
+              <div class="my-item-price">${item.price || '₹0'}</div>
+              <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">Category: ${KKApi.escape(item.category || 'General')}</div>
+            </div>
+            <a href="boost.html?id=${encodeURIComponent(item.id)}" class="button btn-secondary" style="font-size:0.75rem; padding:6px 10px; text-decoration:none; white-space:nowrap;">⚡ Boost</a>
+          `;
+          container.appendChild(card);
+        });
+      }
+      renderUserListings();
+
+    })();
+  </script>
+<script src="assets/js/requests.js"></script></body>
+</html>
+

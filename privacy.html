@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark-cold">
+<head>
+  <script>
+    (function() {
+      const t = localStorage.getItem('kk-theme') || 'dark-cold';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <script src="assets/js/branding.js"></script>
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy  -  KalaaKart</title>
+  <meta name="description" content="KalaaKart Privacy Policy  -  how we collect, store, and protect your data on campus.">
+  <link rel="icon" type="image/jpeg" href="assets/images/kalaakart_logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css?v=cursor-fixed-5">
+  <style>
+    /* Theme variable overrides for this page */
+    [data-theme="dark-cold"]      { --bg:#0D0F1A; --accent:#7C6EF5; --text-primary:#E8EAFF; }
+    [data-theme="dark-warm"]      { --bg:#120A05; --accent:#E8832A; --text-primary:#FFE8CC; }
+    [data-theme="light-pro"]      { --bg:#F7F8FC; --accent:#5046E5; --text-primary:#1A1A2E; }
+    [data-theme="sakura"]         { --bg:#12080A; --accent:#FF78A5; --text-primary:#FFE0E9; }
+    [data-theme="midnight-ink"]   { --bg:#040406; --accent:#5C5CFF; --text-primary:#EEEEFF; }
+    [data-theme="stone-gold"]     { --bg:#0F0E0C; --accent:#D4AF37; --text-primary:#F5EDD6; }
+    [data-theme="cyber-campus"]   { --bg:#020205; --accent:#00F2FF; --text-primary:#00F2FF; }
+    [data-theme="vintage-vinyl"]  { --bg:#F2E8D5; --accent:#D95D39; --text-primary:#2E2E2E; }
+    [data-theme="emerald-forest"] { --bg:#0A1A12; --accent:#4CAF50; --text-primary:#E8F5E9; }
+    [data-theme="ocean-abyss"]    { --bg:#010B13; --accent:#00BCD4; --text-primary:#E0F7FA; }
+    [data-theme="sunset-mirage"]  { --bg:#1A0B2E; --accent:#FF4E50; --text-primary:#F9D423; }
+    [data-theme="parchment-quill"]{ --bg:#D6C6B0; --accent:#8B4513; --text-primary:#2C1E1E; }
+
+    .legal-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 100px 16px 60px;
+    }
+    .legal-card {
+      width: 100%;
+      max-width: 720px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 48px 40px;
+    }
+    @media (max-width: 600px) {
+      .legal-card { padding: 32px 20px; }
+    }
+    .legal-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+    .legal-logo img { height: 48px; width: auto; }
+    .legal-card h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: -0.02em;
+      margin: 0 0 8px;
+    }
+    .legal-updated {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      margin: 0 0 32px;
+    }
+    .legal-card h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin: 32px 0 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .legal-card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 20px 0 8px;
+    }
+    .legal-card p,
+    .legal-card li {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      margin: 0 0 12px;
+    }
+    .legal-card ul {
+      padding-left: 20px;
+      margin: 0 0 16px;
+    }
+    .legal-card ul li {
+      margin-bottom: 6px;
+    }
+    .legal-card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .legal-card a:hover {
+      text-decoration: underline;
+    }
+    .legal-footer {
+      text-align: center;
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+  </style>
+  <style id="kk-cursor-reset">
+    html, body { cursor: default !important; }
+    *, *::before, *::after { cursor: inherit; }
+    a, button, input[type="button"], input[type="submit"], [role="button"], select, .button, .btn, .tag, .filter-pill { cursor: pointer !important; }
+    input[type="text"], input[type="email"], input[type="password"], input[type="tel"], input[type="url"], textarea { cursor: text !important; }
+  </style>
+</head>
+<body data-page="privacy">
+
+  <header class="navbar">
+    <a class="nav-brand" href="index.html">
+      <img src="assets/images/kalaakart_logo.png" alt="KalaaKart logo" style="height:45px;width:auto;object-fit:contain;">
+    </a>
+    <div class="nav-links">
+      <a href="index.html">HOME</a>
+      <a href="profiles.html">PROFILES</a>
+      <a href="mentor-booking.html">MENTOR BOOKING</a>
+      <a href="marketplace.html">REUSE SECTION</a>
+      <a href="feedback.html">FEEDBACK</a>
+      <a href="emergency-contacts.html" style="color:#ef4444; font-weight:700;">EMERGENCY</a>
+      <a href="login.html">LOG IN</a>
+      <a href="signup.html">SIGN UP</a>
+    </div>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu">☰</button>
+  </header>
+  <nav class="nav-mobile-dropdown" id="navMobileDropdown">
+    <a href="index.html">HOME</a>
+    <a href="profiles.html">PROFILES</a>
+    <a href="mentor-booking.html">MENTOR BOOKING</a>
+    <a href="marketplace.html">REUSE SECTION</a>
+    <a href="feedback.html">FEEDBACK</a>
+    <a href="emergency-contacts.html" style="color:#ef4444; font-weight:700;">EMERGENCY</a>
+    <a href="login.html">LOG IN</a>
+    <a href="signup.html">SIGN UP</a>
+  </nav>
+
+  <main class="legal-wrap">
+    <div class="legal-card">
+      <div class="legal-logo">
+        <img src="assets/images/kalaakart_logo.png" alt="KalaaKart">
+      </div>
+      <h1>Privacy Policy</h1>
+      <p class="legal-updated">Last updated: November 2026</p>
+
+      <p>KalaaKart ("we", "us", or "the platform") is a campus marketplace built for college students. This Privacy Policy explains what personal data we collect, how we use and store it, and what rights you have regarding your information.</p>
+
+      <h2>1. Data We Collect</h2>
+      <p>When you create an account or use KalaaKart, we may collect the following information:</p>
+      <ul>
+        <li><strong>Account information</strong>  -  Full name, college email address, college name, and academic year.</li>
+        <li><strong>Authentication data</strong>  -  Password (stored as a hash; never in plaintext).</li>
+        <li><strong>Portfolio content</strong>  -  Images of your work, seller bio, and external portfolio links (Seller accounts only).</li>
+        <li><strong>Identity verification</strong>  -  College ID or government-issued ID uploaded during Seller registration. This is used solely for trust and safety verification.</li>
+        <li><strong>Emergency contact details</strong>  -  An optional contact name and phone number you may provide for safety purposes.</li>
+        <li><strong>Usage data</strong>  -  Your browser remembers theme preferences. The server records account activity.</li>
+      </ul>
+
+      <h2>2. How We Store Your Data</h2>
+      <p>The KalaaKart server stores accounts, messages, requests and uploaded files in SQLite. Passwords are salted and hashed. Approved creator profiles and published listings are visible to visitors. College ID files and safety reports are restricted to administrators.</p>
+
+      <h2>3. How We Use Your Data</h2>
+      <p>We use the information we collect to:</p>
+      <ul>
+        <li>Create and manage your KalaaKart account.</li>
+        <li>Verify Seller identities and review portfolios for authenticity.</li>
+        <li>Display your public profile and portfolio to other campus users.</li>
+        <li>Enable safety features such as meetup reporting and emergency contact access.</li>
+        <li>Improve the platform experience and prevent misuse.</li>
+      </ul>
+
+      <h2>4. Data Sharing Policy</h2>
+      <p>We take your privacy seriously. Your personal data is <strong>never sold</strong> to third parties. We do not share your information with advertisers, data brokers, or any external commercial entities.</p>
+      <p>Your data may only be shared with:</p>
+      <ul>
+        <li><strong>KalaaKart administrators</strong>  -  for account verification, content moderation, and safety report handling.</li>
+        <li><strong>Law enforcement</strong>  -  only when required by applicable law or in response to a valid legal process.</li>
+      </ul>
+
+      <h2>5. Emergency Contact Privacy</h2>
+      <p>Emergency contact information you provide during sign-up is treated with the highest level of confidentiality.</p>
+      <ul>
+        <li>Emergency contacts are <strong>never visible</strong> to other users, buyers, or sellers on the platform.</li>
+        <li>This information is accessible <strong>only to KalaaKart administrators</strong> for account and safety administration (e.g., an unsafe meetup report).</li>
+        <li>Emergency contact data is stored separately from your public profile and is never displayed in search results or profile pages.</li>
+      </ul>
+
+      <h2>6. Cookies and browser storage</h2><p>Session cookies keep you signed in. Your browser saves your theme and onboarding preferences. Clearing browser data signs you out. Account records remain on the server.</p>
+
+      <h2>7. Your Rights</h2>
+      <p>As a KalaaKart user, you have the right to:</p>
+      <ul>
+        <li><strong>Access your data</strong>  -  Request a copy of all personal information we hold about you.</li>
+        <li><strong>Correct your data</strong>  -  Update inaccurate or incomplete information in your account.</li>
+        <li><strong>Delete your data</strong>  -  Request permanent deletion of your account and all associated data. Contact the administrator of your KalaaKart installation with a deletion request.</li>
+        <li><strong>Withdraw consent</strong>  -  You may stop using the platform at any time. Deleting your account removes your data from our systems.</li>
+      </ul>
+
+      <h2>8. Data Security</h2>
+      <p>We implement reasonable security measures to protect your personal data, including password hashing, input sanitisation, and rate-limiting on login attempts. However, no method of electronic storage or transmission is 100% secure, and we cannot guarantee absolute security.</p>
+
+      <h2>9. Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time. When we make changes, we will update the "Last updated" date at the top of this page. We encourage you to review this policy periodically.</p>
+
+      <h2>10. Contact Us</h2>
+      <p>If you have any questions, concerns, or requests regarding your privacy or this policy, please reach out to us:</p>
+      <ul>
+        <li><strong>Email:</strong> privacy@kalaakart.in</li>
+        <li><strong>Subject line:</strong> Privacy Policy Inquiry</li>
+      </ul>
+
+      <div class="legal-footer">
+        <a href="terms.html">Terms and Conditions</a> · <a href="index.html">Back to Home</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Theme switcher -->
+  <div id="theme-switcher">
+    <button class="theme-toggle-btn" onclick="document.getElementById('theme-panel').classList.toggle('open')">🎨 Theme</button>
+    <div class="theme-panel" id="theme-panel">
+      <button class="theme-opt" data-theme="dark-cold"       onclick="setTheme('dark-cold')"><span class="swatch" style="background:linear-gradient(135deg,#0D0F1A,#7C6EF5)"></span>Dark Cold</button>
+      <button class="theme-opt" data-theme="dark-warm"       onclick="setTheme('dark-warm')"><span class="swatch" style="background:linear-gradient(135deg,#120A05,#E8832A)"></span>Dark Warm</button>
+      <button class="theme-opt" data-theme="light-pro"       onclick="setTheme('light-pro')"><span class="swatch" style="background:linear-gradient(135deg,#F7F8FC,#5046E5)"></span>Light Pro</button>
+      <button class="theme-opt" data-theme="sakura"          onclick="setTheme('sakura')"><span class="swatch" style="background:linear-gradient(135deg,#12080A,#FF78A5)"></span>Sakura</button>
+      <button class="theme-opt" data-theme="midnight-ink"    onclick="setTheme('midnight-ink')"><span class="swatch" style="background:linear-gradient(135deg,#040406,#5C5CFF)"></span>Midnight Ink</button>
+      <button class="theme-opt" data-theme="stone-gold"      onclick="setTheme('stone-gold')"><span class="swatch" style="background:linear-gradient(135deg,#0F0E0C,#D4AF37)"></span>Stone &amp; Gold</button>
+      <button class="theme-opt" data-theme="cyber-campus"    onclick="setTheme('cyber-campus')"><span class="swatch" style="background:linear-gradient(135deg,#020205,#00F2FF)"></span>Cyber Campus</button>
+      <button class="theme-opt" data-theme="vintage-vinyl"   onclick="setTheme('vintage-vinyl')"><span class="swatch" style="background:linear-gradient(135deg,#F2E8D5,#D95D39)"></span>Vintage Vinyl</button>
+      <button class="theme-opt" data-theme="emerald-forest"  onclick="setTheme('emerald-forest')"><span class="swatch" style="background:linear-gradient(135deg,#0A1A12,#4CAF50)"></span>Emerald Forest</button>
+      <button class="theme-opt" data-theme="ocean-abyss"     onclick="setTheme('ocean-abyss')"><span class="swatch" style="background:linear-gradient(135deg,#010B13,#00BCD4)"></span>Ocean Abyss</button>
+      <button class="theme-opt" data-theme="sunset-mirage"   onclick="setTheme('sunset-mirage')"><span class="swatch" style="background:linear-gradient(135deg,#1A0B2E,#FF4E50)"></span>Sunset Mirage</button>
+      <button class="theme-opt" data-theme="parchment-quill" onclick="setTheme('parchment-quill')"><span class="swatch" style="background:linear-gradient(135deg,#D6C6B0,#8B4513)"></span>Parchment &amp; Quill</button>
+    </div>
+  </div>
+
+  <script src="assets/js/chatbot.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js?v=1.1"></script>
+  <script>
+  // Mobile nav
+  (function() {
+      })();
+  </script>
+</body>
+</html>

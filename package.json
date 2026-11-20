@@ -1,0 +1,8 @@
+{
+  "name": "kalaakart",
+  "private": true,
+  "version": "1.3.1",
+  "engines": {"node": ">=22.13.0"},
+  "scripts": {"start": "node backend/server.js", "test":"node --test tests/workflows.test.js"},
+  "dependencies": {"dotenv":"16.6.1","express":"4.22.3","express-rate-limit":"7.5.1"}
+}
