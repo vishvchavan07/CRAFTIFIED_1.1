@@ -1,18 +1,18 @@
 /**
  * assets/js/chatbot.js
- * KalaaKart — Campus Support & Policy Assistant Chatbot
+ * CRAFTIFIED — Campus Support & Policy Assistant Chatbot
  * Provides instant answers regarding safe meetups, seller verification,
  * mentor booking, ad boosts, points, emergency support, and marketplace rules.
  */
 (function() {
   'use strict';
 
-  // Knowledge base for KalaaKart assistant
+  // Knowledge base for CRAFTIFIED assistant
   const FAQ_DATA = [
     {
       keywords: ['verify', 'verified', 'badge', 'portfolio', 'seller', 'review'],
       question: 'How do I become a verified seller?',
-      answer: 'Sign up with your college email (.edu or .ac.in), upload at least one original portfolio image of your work, and submit your college ID. Our admin team verifies original art, craftsmanship, and student credentials to award the green "Verified" badge.'
+      answer: 'Register with your email, add a short bio and a portfolio image, and submit a college or government-issued ID for private review. You can publish listings after a moderator approves your seller account.'
     },
     {
       keywords: ['safe', 'meetup', 'safety', 'zone', 'place', 'where to meet', 'exchange'],
@@ -22,7 +22,7 @@
     {
       keywords: ['phone', 'number', 'whatsapp', 'insta', 'personal', 'limit', 'rules', 'contact'],
       question: 'Can I share my phone number or WhatsApp in chat?',
-      answer: 'No. To prevent harassment and scams, KalaaKart strictly blocks phone numbers, social media handles, and personal addresses in chat. Conversations are capped at 25 messages/day per buyer-seller pair to ensure respectful communication.'
+      answer: 'No. To prevent harassment and scams, CRAFTIFIED strictly blocks phone numbers, social media handles, and personal addresses in chat. Conversations are capped at 25 messages/day per buyer-seller pair to ensure respectful communication.'
     },
     {
       keywords: ['mentor', 'booking', 'seniors', 'syllabus', 'tutor', 'teach'],
@@ -32,12 +32,12 @@
     {
       keywords: ['boost', 'money', 'ad', 'feature', 'featured', 'promote'],
       question: 'How do I boost an ad listing?',
-      answer: 'Go to your listing or the Reuse Section and select "Boost Listing". You can promote your item for 24h (₹99), 3 days (₹199), or 7 days (₹299) to place it at the top of the marketplace with a "Featured" badge, or redeem 500 KalaaKart points.'
+      answer: 'Go to your listing or My profile and select "Boost Listing". You can promote your item for 24h (₹99), 3 days (₹199), or 7 days (₹299) to place it at the top of the marketplace with a "Featured" badge, or redeem 500 CRAFTIFIED points.'
     },
     {
       keywords: ['point', 'points', 'reward', 'earn', 'redeem'],
       question: 'How does the points system work?',
-      answer: 'You earn points through active campus participation: 50 welcome points when you register, 20 pts for 4+ star reviews, 10 pts for creating a listing, and 100 pts for getting a verified portfolio. Redeem 500 pts for a free 24-hour ad boost!'
+      answer: 'You earn points through marketplace activity: 50 welcome points when you register, 20 pts for 4+ star reviews, 10 pts for creating a listing, and 100 pts for getting a verified portfolio. Redeem 500 pts for a free 24-hour ad boost!'
     },
     {
       keywords: ['emergency', 'security', 'police', 'doctor', 'clinic', 'proctor', 'help'],
@@ -47,7 +47,7 @@
     {
       keywords: ['return', 'refund', 'payment', 'cash', 'upi'],
       question: 'How do payments work?',
-      answer: 'Inspect all items physically in the campus safe zone before concluding payment. Pay the student seller directly in person once satisfied with the item condition.'
+      answer: 'Inspect all items physically in a public meeting place before concluding payment. Pay the seller directly in person once satisfied with the item condition.'
     }
   ];
 
@@ -215,7 +215,7 @@
     launcher.id = 'kkChatbotWidget';
     launcher.className = 'kk-chatbot-launcher';
     launcher.setAttribute('aria-label', 'Open campus assistant');
-    launcher.innerHTML = '<span>Campus Guide</span>';
+    launcher.innerHTML = '<span>Marketplace Guide</span>';
     document.body.appendChild(launcher);
 
     // Chat modal
@@ -225,13 +225,13 @@
     modal.innerHTML = `
       <div class="kk-chat-header">
         <div class="kk-chat-header-title">
-          <span>KalaaKart Campus Guide</span>
+          <span>CRAFTIFIED Marketplace Guide</span>
         </div>
         <button class="kk-chat-close" id="kkChatClose" aria-label="Close assistant">✕</button>
       </div>
       <div class="kk-chat-body" id="kkChatBody">
         <div class="kk-msg bot">
-          Hello! I am the KalaaKart Campus Guide. How can I help you today?
+          Hello! I am the CRAFTIFIED Marketplace Guide. How can I help you today?
           <div class="kk-faq-pills">
             <button class="kk-faq-btn" data-faq="0">How do I become a verified seller?</button>
             <button class="kk-faq-btn" data-faq="1">Where are the safe meetup zones?</button>
@@ -322,7 +322,7 @@
         if (bestMatch && bestScore > 0) {
           appendBotMsg(bestMatch.answer);
         } else {
-          appendBotMsg("I specialize in KalaaKart campus policies, verified seller applications, mentor bookings, safe meetup zones, and ad boosts. Try asking one of the recommended topics above or check our Emergency and Safety pages.");
+          appendBotMsg("I specialize in CRAFTIFIED campus policies, verified seller applications, mentor bookings, safe meetup zones, and ad boosts. Try asking one of the recommended topics above or check our Emergency and Safety pages.");
         }
       }, 350);
     });

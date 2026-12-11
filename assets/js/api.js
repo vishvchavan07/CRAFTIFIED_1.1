@@ -41,7 +41,7 @@ document.addEventListener('DOMContentLoaded',()=>{
           badge = document.createElement('span');
           badge.className = 'nav-points-badge';
           badge.style.cssText = 'background:var(--tag-bg); border:1px solid var(--border); border-radius:8px; padding:4px 10px; font-size:0.8rem; font-weight:700; color:var(--accent); display:inline-flex; align-items:center; gap:4px; margin-right:6px;';
-          badge.title = 'KalaaKart Creator Points. Earn by selling, creating listings, and receiving 5-star reviews!';
+          badge.title = 'CRAFTIFIED Creator Points. Earn by selling, creating listings, and receiving 5-star reviews!';
           nav.insertBefore(badge, loginLink || nav.firstChild);
         }
         badge.innerHTML = `⭐ ${points} Pts`;

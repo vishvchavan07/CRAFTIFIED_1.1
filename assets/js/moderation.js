@@ -1,6 +1,6 @@
 /**
  * assets/js/moderation.js
- * KalaaKart — Client-side chat moderation engine
+ * CRAFTIFIED — Client-side chat moderation engine
  * Filters out phone numbers, emails, addresses, external handles, and enforces chat limits
  * to keep transactions, communication, and meetups safe and on-platform.
  */
@@ -14,7 +14,7 @@
       id: 'phone_number',
       // Matches standard numbers, formatted with country code, or spaced digits
       regex: /(\+?\d{1,3}[\s-]?)?\(?\d{3}\)?[\s-]?\d{3}[\s-]?\d{4}|\b\d{5}[\s-]?\d{5}\b/gi,
-      reason: 'Sharing phone numbers is strictly prohibited. Keep all communication on KalaaKart for safety and verified deal records.'
+      reason: 'Sharing phone numbers is strictly prohibited. Keep all communication on CRAFTIFIED for safety and verified deal records.'
     },
     {
       id: 'phone_disguised',
@@ -25,13 +25,13 @@
     {
       id: 'email_address',
       regex: /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/gi,
-      reason: 'Sharing private email addresses is not permitted. Please chat within KalaaKart.'
+      reason: 'Sharing private email addresses is not permitted. Please chat within CRAFTIFIED.'
     },
     {
       id: 'external_app',
       // External messaging and social networks
       regex: /\b(insta|instagram|ig|whatsapp|wa|snap|snapchat|telegram|tg|discord|fb|facebook|twitter|x\.com)\b/gi,
-      reason: 'Redirecting conversations to external apps is against KalaaKart safety rules. Transactions outside the platform are not protected.'
+      reason: 'Redirecting conversations to external apps is against CRAFTIFIED safety rules. Transactions outside the platform are not protected.'
     },
     {
       id: 'private_address',

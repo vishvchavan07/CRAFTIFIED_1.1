@@ -13,7 +13,7 @@
   <script src="assets/js/points.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sell / Rent Item  -  KalaaKart</title>
+  <title>Sell / Rent Item  -  CRAFTIFIED</title>
   <link rel="icon" type="image/jpeg" href="assets/images/kalaakart_logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,11 +25,13 @@
     a, button, input[type="button"], input[type="submit"], [role="button"], select, .button, .btn, .tag, .filter-pill { cursor: pointer !important; }
     input[type="text"], input[type="email"], input[type="password"], input[type="tel"], input[type="url"], textarea { cursor: text !important; }
   </style>
+<link rel="stylesheet" href="/assets/css/craftified.css">
+<script defer src="/assets/js/shell.js"></script>
 </head>
 <body data-page="sell-item">
   <header class="navbar">
     <a class="nav-brand" href="index.html">
-        <img src="assets/images/kalaakart_logo.png" alt="KalaaKart logo" style="height: 45px; width: auto; object-fit: contain;">
+        <img src="assets/images/kalaakart_logo.png" alt="CRAFTIFIED logo" style="height: 45px; width: auto; object-fit: contain;">
     </a>
     <div class="nav-links">
         <a href="index.html">HOME</a>
@@ -65,17 +67,18 @@
     <div class="container form-container">
         <form id="sellItemForm">
             <div class="form-group required-group">
-                <label>Item Name</label>
+                <label>Item name</label>
                 <input type="text" id="itemName" placeholder="E.g. College Blazer" required>
                 <div class="error-msg">Item Name is required</div>
             </div>
 
+            <div class="form-group"><label for="listingLocation">Town or neighbourhood (optional)</label><input id="listingLocation" maxlength="120" autocomplete="address-level2"></div>
             <div class="form-row">
                 <div class="form-group required-group">
                     <label>Category</label>
                     <select id="category" required>
                         <option value="">Select...</option>
-                        <option value="formals">Formals</option>
+                        <option value="art">Art &amp; craft</option><option value="home">Home</option><option value="electronics">Electronics</option><option value="clothing">Clothing</option><option value="other">Other</option><option value="formals">Formals</option>
                         <option value="lab">Lab Gear</option>
                         <option value="manuals">Books</option><option value="fest">Fest Wear</option>
                     </select>
@@ -184,8 +187,8 @@
                     <div class="error-msg">Seller Name is required</div>
                 </div>
                 <div class="form-group required-group">
-                    <label>Year</label>
-                    <select id="sellerYear" required>
+                    <label>Study year (optional)</label>
+                    <select id="sellerYear">
                         <option value="">Select Year...</option>
                         <option value="First Year">First Year</option>
                         <option value="Second Year">Second Year</option>
@@ -209,7 +212,7 @@
 
   <footer class="site-footer-premium">
     <div class="footer-bottom" style="border-top:none; padding-top:20px;">
-      <p style="text-align:center;">© 2025 KalaaKart. Built for campus communities.</p>
+      <p style="text-align:center;">© 2025 CRAFTIFIED. Built for campus communities.</p>
     </div>
   </footer>
 
@@ -389,7 +392,7 @@ document.getElementById('sellItemForm').addEventListener('submit', async functio
     document.querySelectorAll('.has-error').forEach(el => el.classList.remove('has-error'));
 
     // Validate required fields
-    ['itemName', 'category', 'size', 'condition', 'description', 'sellerName', 'sellerYear', 'contactEmail'].forEach(id => {
+    ['itemName', 'category', 'size', 'condition', 'description', 'sellerName', 'contactEmail'].forEach(id => {
         let el = document.getElementById(id);
         if(!el || !el.value.trim()) {
             if (el) el.parentElement.classList.add('has-error');
@@ -461,6 +464,7 @@ document.getElementById('sellItemForm').addEventListener('submit', async functio
         type: 'apparel',
         buyPrice: bPrice ? Number(bPrice) : null,
         rentPrice: rPrice ? Number(rPrice) : null,
+        location: document.getElementById('listingLocation').value.trim(),
         isUserListing: true,
         listedAt: new Date().toISOString()
     };
@@ -477,5 +481,6 @@ document.getElementById('sellItemForm').addEventListener('submit', async functio
 
 </script>
   <script src="assets/js/chatbot.js"></script>
+<script src="/assets/js/listing-wizard.js"></script>
 </body>
 </html>

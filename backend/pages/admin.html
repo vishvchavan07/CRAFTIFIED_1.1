@@ -12,7 +12,7 @@
   <script src="assets/js/points.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin  -  KalaaKart</title>
+  <title>Admin  -  CRAFTIFIED</title>
   <meta name="robots" content="noindex,nofollow">
   <link rel="icon" type="image/jpeg" href="assets/images/kalaakart_logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -362,6 +362,8 @@
     a, button, input[type="button"], input[type="submit"], [role="button"], select, .button, .btn, .tag, .filter-pill { cursor: pointer !important; }
     input[type="text"], input[type="email"], input[type="password"], input[type="tel"], input[type="url"], textarea { cursor: text !important; }
   </style>
+<link rel="stylesheet" href="/assets/css/craftified.css">
+<script defer src="/assets/js/shell.js"></script>
 </head>
 <body data-page="admin">
   <!-- ═══ AUTH GATE ═══ -->
@@ -369,7 +371,7 @@
     <div class="gate-card">
       <div class="gate-icon">🔐</div>
       <h1 class="gate-title">Admin Panel</h1>
-      <p class="gate-sub">KalaaKart  -  Internal Dashboard</p>
+      <p class="gate-sub">CRAFTIFIED  -  Internal Dashboard</p>
       <input type="password" class="gate-input" id="adminPin" placeholder="Enter PIN" maxlength="128"
              onkeyup="if(event.key==='Enter') checkPin()">
       <button class="gate-btn" onclick="checkPin()">Unlock</button>
@@ -382,7 +384,7 @@
   <div class="admin-shell" id="adminShell">
     <div class="admin-topbar">
       <div class="admin-brand">
-        🛠️ KalaaKart Admin <span>INTERNAL</span>
+        🛠️ CRAFTIFIED Admin <span>INTERNAL</span>
       </div>
       <a class="admin-logout" href="admin-branding.html">Brand settings</a><button class="admin-logout" onclick="adminLogout()">Log Out</button>
     </div>
@@ -742,7 +744,7 @@
     const reports = getData('kk_safety_reports');
     const r = reports[idx];
     if (r && r.reporterEmail) {
-      window.location.href = `mailto:${r.reporterEmail}?subject=KalaaKart Safety Report Follow-up&body=Hi ${r.reporterName || 'there'},\n\nThank you for filing a safety report. Our team is looking into this.`;
+      window.location.href = `mailto:${r.reporterEmail}?subject=CRAFTIFIED Safety Report Follow-up&body=Hi ${r.reporterName || 'there'},\n\nThank you for filing a safety report. Our team is looking into this.`;
     }
   }
 

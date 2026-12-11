@@ -13,8 +13,8 @@
   <script src="assets/js/imageProcessor.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sign Up  -  KalaaKart</title>
-  <meta name="description" content="Join KalaaKart as a Buyer or Seller  -  India's premier campus marketplace for student art, skills, and essentials.">
+  <title>Sign Up  -  CRAFTIFIED</title>
+  <meta name="description" content="Join CRAFTIFIED as a Buyer or Seller  -  a marketplace for art, skills, and everyday essentials.">
   <link rel="icon" type="image/jpeg" href="assets/images/kalaakart_logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -503,11 +503,13 @@
     a, button, input[type="button"], input[type="submit"], [role="button"], select, .button, .btn, .tag, .filter-pill { cursor: pointer !important; }
     input[type="text"], input[type="email"], input[type="password"], input[type="tel"], input[type="url"], textarea { cursor: text !important; }
   </style>
+<link rel="stylesheet" href="/assets/css/craftified.css">
+<script defer src="/assets/js/shell.js"></script>
 </head>
 <body data-page="signup">
   <header class="navbar">
     <a class="nav-brand" href="index.html">
-      <img src="assets/images/kalaakart_logo.png" alt="KalaaKart logo" style="height:45px;width:auto;object-fit:contain;">
+      <img src="assets/images/kalaakart_logo.png" alt="CRAFTIFIED logo" style="height:45px;width:auto;object-fit:contain;">
     </a>
     <div class="nav-links">
       <a href="index.html">HOME</a>
@@ -547,19 +549,19 @@
 
         <!-- ═══ STEP 1: ROLE SELECTION ═══ -->
         <div class="wizard-panel active" id="step1">
-          <h1 class="wizard-title">Join KalaaKart</h1>
+          <h1 class="wizard-title">Join CRAFTIFIED</h1>
           <p class="wizard-sub">Choose how you'll use the platform. You can hold both roles.</p>
 
           <div class="role-cards">
             <div class="role-card" id="roleCardBuyer" onclick="toggleRole('buyer')" role="button" tabindex="0" aria-pressed="false">
               <span class="role-icon">🛍️</span>
               <div class="role-name">Buyer</div>
-              <div class="role-desc">Browse artwork, book mentors, and rent/buy student essentials.</div>
+              <div class="role-desc">Browse artwork, book mentors, and rent/buy everyday essentials.</div>
             </div>
             <div class="role-card" id="roleCardSeller" onclick="toggleRole('seller')" role="button" tabindex="0" aria-pressed="false">
               <span class="role-icon">🎨</span>
               <div class="role-name">Seller</div>
-              <div class="role-desc">List your art, skills, items for sale or rent on campus.</div>
+              <div class="role-desc">List your art, skills, items for sale or rent.</div>
             </div>
           </div>
           <p class="role-both-hint">Select <strong>both</strong> to hold the Buyer + Seller dual-role.</p>
@@ -576,7 +578,7 @@
         <!-- ═══ STEP 2: CORE DETAILS ═══ -->
         <div class="wizard-panel" id="step2">
           <h2 class="wizard-title" id="step2Title">Your Details</h2>
-          <p class="wizard-sub" id="step2Sub">Fill in your campus information to get started.</p>
+          <p class="wizard-sub" id="step2Sub">Fill in your account details to get started.</p>
 
           <!-- Core fields (all roles) -->
           <div class="field-row">
@@ -586,7 +588,7 @@
               <div class="field-error" id="err-name">Full name is required.</div>
             </div>
             <div class="field">
-              <label for="s2year">Year</label>
+              <label for="s2year">Study year (optional)</label>
               <select id="s2year">
                 <option value="">Select…</option>
                 <option value="First Year">First Year</option>
@@ -598,16 +600,15 @@
           </div>
 
           <div class="field">
-            <label for="s2college">College Name</label>
+            <label for="s2college">College name (optional)</label>
             <input type="text" id="s2college" placeholder="E.g. MIT World Peace University" autocomplete="organization">
-            <div class="field-error" id="err-college">College name is required.</div>
           </div>
 
           <div class="field">
-            <label for="s2email">College Email</label>
-            <input type="email" id="s2email" placeholder="ananya@campus.edu" autocomplete="email" oninput="checkEmailDomain(this.value)">
+            <label for="s2email">Email address</label>
+            <input type="email" id="s2email" placeholder="you@example.com" autocomplete="email" oninput="checkEmailFormat(this.value)">
             <div class="email-status" id="emailStatus"></div>
-            <div class="field-error" id="err-email">A valid college email (.edu / .ac.in) is required.</div>
+            <div class="field-error" id="err-email">Enter a valid email address.</div>
           </div>
 
           <div class="field">
@@ -672,7 +673,7 @@
 
           <div class="safety-card">
             <div class="safety-card-title">🛡️ Emergency Contact <em style="font-size:0.75rem;font-weight:400;color:var(--text-secondary);margin-left:4px;">Optional but recommended</em></div>
-            <div class="safety-card-sub">Visible only to KalaaKart admins if you trigger a safety report. Never shown to other users.</div>
+            <div class="safety-card-sub">Visible only to CRAFTIFIED admins if you trigger a safety report. Never shown to other users.</div>
             <div class="field-row">
               <div class="field">
                 <label for="s3ecName">Contact Name</label>
@@ -706,7 +707,7 @@
         <div class="wizard-panel" id="stepSuccess">
           <div class="success-panel">
             <div class="success-icon" id="successIcon">🎉</div>
-            <h2 class="success-heading" id="successHeading">Welcome to KalaaKart!</h2>
+            <h2 class="success-heading" id="successHeading">Welcome to CRAFTIFIED!</h2>
             <div id="verificationBadge"></div>
             <p class="success-body" id="successBody">Your account has been created. Redirecting you now…</p>
             <a href="index.html" class="btn-wizard-next" style="display:inline-block;text-align:center;text-decoration:none;padding:14px 32px;border-radius:12px;max-width:220px;">Go to Home</a>
@@ -755,15 +756,8 @@
     currentStep: 1
   };
 
-  // ── Allowed college email domains ──────────────
-  const ALLOWED_DOMAINS = ['.edu', '.ac.in', '.edu.in', '.ac.uk', '.university'];
-  function isCollegeEmail(email) {
-    const lower = email.toLowerCase();
-    return ALLOWED_DOMAINS.some(d => lower.endsWith(d)) || lower.includes('@');
-  }
-  function isStrictCollegeEmail(email) {
-    const lower = email.toLowerCase();
-    return ALLOWED_DOMAINS.some(d => lower.endsWith(d));
+  function isValidEmail(value) {
+    return /^[a-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(value.trim());
   }
 
   // ── Role Toggle ────────────────────────────────
@@ -777,13 +771,13 @@
     document.getElementById('roleCardSeller').setAttribute('aria-pressed', state.roles.includes('seller'));
   }
 
-  // ── Email domain check ─────────────────────────
-  function checkEmailDomain(val) {
+  // ── Email format check ─────────────────────────
+  function checkEmailFormat(val) {
     const el = document.getElementById('emailStatus');
     if (!val) { el.className = 'email-status'; el.textContent = ''; return; }
-    const ok = isStrictCollegeEmail(val);
+    const ok = isValidEmail(val);
     el.className = 'email-status ' + (ok ? 'valid' : 'invalid');
-    el.textContent = ok ? '✓ Recognised college domain' : '⚠ Must be a .edu or .ac.in address';
+    el.textContent = ok ? 'Valid email format' : 'Enter a valid email address.';
   }
 
   // ── Password strength ──────────────────────────
@@ -1003,7 +997,7 @@
     document.getElementById('step2Title').textContent = isSeller ? 'Your Details & Portfolio' : 'Your Details';
     document.getElementById('step2Sub').textContent = isSeller
       ? 'Fill in your details and upload your portfolio images.'
-      : 'Fill in your campus information to get started.';
+      : 'Fill in your account details to get started.';
     goStep(2);
   }
 
@@ -1015,9 +1009,8 @@
     const college = val('s2college').trim();
 
     if (showErr('err-name', !name)) ok = false;
-    if (showErr('err-email', !isStrictCollegeEmail(email))) ok = false;
+    if (showErr('err-email', !isValidEmail(email))) ok = false;
     if (showErr('err-password', pw.length < 8)) ok = false;
-    if (showErr('err-college', !college)) ok = false;
 
     if (state.roles.includes('seller')) {
       const bioOk = val('s2bio').trim().length >= 3;
@@ -1038,7 +1031,7 @@
       : '';
     document.getElementById('summaryContent').innerHTML =
       `👤 <strong>${KKApi.escape(name)}</strong><br>
-       🎓 ${KKApi.escape(college)} · ${val('s2year') || 'Year not set'}<br>
+       ${[college, val('s2year')].filter(Boolean).map(KKApi.escape).join(' · ')}
        📧 ${KKApi.escape(email)}<br>
        🏷️ Roles: <strong>${roles}</strong>${sellerExtra}`;
     goStep(3);
@@ -1125,9 +1118,9 @@
       successBody.textContent = `Welcome, ${userDoc.name}! Your portfolio is with our team for review. You'll be able to list items once approved.`;
     } else {
       successIcon.textContent = '🎉';
-      successHeading.textContent = 'Welcome to KalaaKart!';
+      successHeading.textContent = 'Welcome to CRAFTIFIED!';
       badge.innerHTML = '<div class="verification-badge buyer">✅ Buyer account active</div>';
-      successBody.textContent = `You're all set, ${userDoc.name}! Start browsing campus talent and essentials.`;
+      successBody.textContent = `You're all set, ${userDoc.name}! Start browsing makers and listings.`;
     }
 
     goStep('success');

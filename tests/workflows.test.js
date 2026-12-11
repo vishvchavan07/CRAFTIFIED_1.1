@@ -27,6 +27,21 @@ test('Independent users share approved listings, conversations, requests and rev
  }
  const seller=client(),buyer=client(),staff=client(),guest=client();
  const signup={name:'Test Seller',email:'seller@campus.edu',password:'Unicode⛵Test',roles:['seller'],college:'Campus',bio:'Student artist',portfolioImages:[jpeg],idVerification:{file:{data:jpeg,type:'image/png',name:'id.png'}}};
+ for (const address of ['personal@example.com','maker@studio.in']) {
+   const account=client();
+   const {user}=await account.post('auth/signup',{name:'Public member',email:address,password:signup.password,roles:['buyer']});
+   assert.equal(user.college,'');
+   await account.post('auth/logout',{});
+   const remembered=await fetch(base+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:address,password:signup.password,remember:true})});
+   assert.equal(remembered.status,200);
+   const attributes=remembered.headers.getSetCookie()[0].split(';').slice(1).map(value=>value.trim().toLowerCase());
+   assert.ok(attributes.includes('httponly'));
+   assert.ok(attributes.includes('samesite=strict'));
+   assert.ok(attributes.includes('max-age=2592000'));
+   await account.post('auth/login',{email:address,password:signup.password});
+   assert.equal((await account.state('my-profile.html')).kk_current_user.email,address);
+ }
+ await guest.post('auth/signup',{...signup,email:'invalid-email'},400);
  const {user:s}=await seller.post('auth/signup',signup);assert.equal(s.reviewStatus,'pending');assert.ok(!s.hash&&!s.idVerification);
  const itemData={name:'Artwork',description:'Signed student artwork',size:'M',category:'fest',condition:'Good',listingType:'Sell Only',buyPrice:250,image:jpeg};
  await seller.post('listings',itemData,403);await guest.post('auth/signup',signup,409);

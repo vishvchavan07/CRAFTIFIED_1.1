@@ -13,7 +13,7 @@
   <script src="assets/js/feedback.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Leave Feedback  -  KalaaKart</title>
+  <title>Leave Feedback  -  CRAFTIFIED</title>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css?v=cursor-fixed-5">
   <style>
@@ -70,12 +70,14 @@
     a, button, input[type="button"], input[type="submit"], [role="button"], select, .button, .btn, .tag, .filter-pill { cursor: pointer !important; }
     input[type="text"], input[type="email"], input[type="password"], input[type="tel"], input[type="url"], textarea { cursor: text !important; }
   </style>
+<link rel="stylesheet" href="/assets/css/craftified.css">
+<script defer src="/assets/js/shell.js"></script>
 </head>
 <body data-page="feedback">
 
   <header class="navbar">
     <a class="nav-brand" href="index.html">
-        <img src="assets/images/kalaakart_logo.png" data-kk-logo alt="KalaaKart logo" style="height: 45px; width: auto;">
+        <img src="assets/images/kalaakart_logo.png" data-kk-logo alt="CRAFTIFIED logo" style="height: 45px; width: auto;">
     </a>
   </header>
 
@@ -119,7 +121,7 @@
     const isPlatformFeedback = (targetEmail === 'platform@kalaakart.edu');
 
     if (isPlatformFeedback) {
-      document.getElementById('fbTitle').textContent = "KalaaKart Platform Feedback";
+      document.getElementById('fbTitle').textContent = "CRAFTIFIED Platform Feedback";
       document.getElementById('fbSubtitle').textContent = "Share your thoughts, suggestions, or report campus marketplace issues.";
     } else {
       const allListings = [...(window.campusCircleData ? window.campusCircleData.marketplace : []), ...(KKState.kk_user_listings)];

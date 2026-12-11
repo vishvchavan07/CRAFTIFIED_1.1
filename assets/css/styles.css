@@ -3054,7 +3054,7 @@ a, button, .card, .profile-card, .mentor-card, .market-card, .filter-pill, .mkt-
    ========================================================================== */
 
 /* PROBLEM 1: NAVBAR ALIGNMENT */
-nav, .navbar, header {
+nav:not(.cf-categories,.cf-bottom,.cf-side nav), .navbar, header:not(.cf-top) {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -3130,7 +3130,7 @@ nav, .navbar, header {
 @media (max-width: 768px) {
   .nav-links { display: none !important; }
   .nav-hamburger { display: block !important; }
-  nav, .navbar, header { padding: 0 20px !important; }
+  nav:not(.cf-categories,.cf-bottom,.cf-side nav), .navbar, header:not(.cf-top) { padding: 0 20px !important; }
 }
 
 /* PROBLEM 2: PROFILE CARDS ALIGNMENT */
@@ -3653,7 +3653,7 @@ section.container {
 }
 
 /* NAVBAR OVERRIDES */
-nav, .navbar, header {
+nav:not(.cf-categories,.cf-bottom,.cf-side nav), .navbar, header:not(.cf-top) {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -3691,7 +3691,7 @@ nav, .navbar, header {
 @media (max-width: 768px) {
   .nav-hamburger { display: block !important; }
   .nav-links { display: none !important; }
-  nav, .navbar, header { padding: 0 20px !important; }
+  nav:not(.cf-categories,.cf-bottom,.cf-side nav), .navbar, header:not(.cf-top) { padding: 0 20px !important; }
 }
 
 /* ─── MCARD OVERRIDES (MENTOR CARDS) ─── */
@@ -4058,7 +4058,7 @@ button:active, .button:active, .btn-primary:active {
    ─────────────────────────────────────────────────────────── */
 
 /* RESPONSIVE FIX: Navbar layout base — desktop default */
-nav, .navbar, header {
+nav:not(.cf-categories,.cf-bottom,.cf-side nav), .navbar, header:not(.cf-top) {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;

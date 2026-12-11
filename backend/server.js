@@ -46,7 +46,7 @@ function str(value,max=300,required=false) {
 }
 function email(value) {
   const s=str(value,254,true).toLowerCase();
-  if(!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(s)) fail('Enter a valid email address.');
+  if(!/^[a-z0-9.!#$%&'*+\/=?^_`{|}~-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(s)) fail('Enter a valid email address.');
   return s;
 }
 const safeUser=({hash,salt,idVerification,...u})=>u;
@@ -72,14 +72,13 @@ function post(route,handler) {
 }
 post('auth/signup',(req,res,b)=>{
   const account=email(b.email),password=b.password;
-  if(!/\.(edu|ac\.in|edu\.in|ac\.uk|university)$/.test(account)) fail('Use your college email address.');
   if(typeof password!=='string'||password.length<8||password.length>256) fail('Use a password between 8 and 256 characters.');
   if(get('users',account)) fail('This email is already registered.',409);
   const roles=['buyer','seller'].filter(r=>Array.isArray(b.roles)&&b.roles.includes(r));
   if(!roles.length) fail('Select an account role.');
   const seller=roles.includes('seller'), name=str(b.name,100,true);
   const salt=crypto.randomBytes(16).toString('hex');
-  const u={_id:id(),name,fullName:name,email:account,college:str(b.college,200,true),year:str(b.year),roles,
+  const u={_id:id(),name,fullName:name,email:account,college:str(b.college,200),year:str(b.year),roles,
     salt,hash:crypto.scryptSync(password,salt,64).toString('hex'),bio:str(b.bio,2000,seller),emergencyContact:{name:str(b.emergencyContact?.name),phone:str(b.emergencyContact?.phone,40)},
     verifiedBadge:!seller,reviewStatus:'approved',pointsBalance:50,portfolioImages:[],createdAt:now()};
   if(seller) {
@@ -128,7 +127,7 @@ post('listings',(req,res,b)=>{
   if(!publiclyVisible(u)) fail('Your seller account must be approved before listing an item.',403);
   const buy=Number(b.buyPrice)||0,rent=Number(b.rentPrice)||0,mode=b.listingType;
   if(!['Sell Only','Rent Only','Both'].includes(mode)||!Number.isFinite(buy)||!Number.isFinite(rent)||(mode!=='Rent Only'&&buy<=0)||(mode!=='Sell Only'&&rent<=0)) fail('Enter a positive price for each selected option.');
-  const item={id:id(),name:str(b.name,150,true),description:str(b.description,5000,true),size:str(b.size),category:str(b.category,80,true),condition:str(b.condition),seller:u.name,sellerContact:u.email,sellerYear:str(b.sellerYear),college:u.college,listingType:mode,buyPrice:buy,rentPrice:rent,price:mode==='Rent Only'?'Rent at ₹'+rent+' per day':'Buy at ₹'+buy,alternate:mode==='Both'?'Rent at ₹'+rent+' per day':'',image:media(b.image),alternateImage:b.alternateImage?media(b.alternateImage):null,imageHash:str(b.imageHash),imageFlags:(b.imageFlags||[]).slice(0,12).map(f=>str(typeof f==='string'?f:f.flag)),isUserListing:true,negotiable:!!b.negotiable,listedAt:now()};
+  const item={id:id(),name:str(b.name,150,true),description:str(b.description,5000,true),size:str(b.size),category:str(b.category,80,true),location:str(b.location,120),condition:str(b.condition),seller:u.name,sellerContact:u.email,sellerYear:str(b.sellerYear),college:u.college,listingType:mode,buyPrice:buy,rentPrice:rent,price:mode==='Rent Only'?'Rent at ₹'+rent+' per day':'Buy at ₹'+buy,alternate:mode==='Both'?'Rent at ₹'+rent+' per day':'',image:media(b.image),alternateImage:b.alternateImage?media(b.alternateImage):null,imageHash:str(b.imageHash),imageFlags:(b.imageFlags||[]).slice(0,12).map(f=>str(typeof f==='string'?f:f.flag)),isUserListing:true,negotiable:!!b.negotiable,listedAt:now()};
   item.imageApproved=!item.imageFlags.length;
   if(!item.imageApproved) put('queue',item.id,{id:item.id,type:'listing',listingId:item.id,email:u.email,name:u.name,roles:u.roles,listingSnapshot:item,flags:item.imageFlags.map(flag=>({flag})),queuedAt:now(),status:'pending'});
   put('listings',item.id,item);u.pointsBalance+=10;put('users',u.email,u);return {item};

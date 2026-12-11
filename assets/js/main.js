@@ -313,83 +313,21 @@ window.closeOnboarding = function() {
     `;
   }
 
-  function marketplaceCard(item, index, searchQuery) {
-    function escHtml(str) {
-      if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
+  function listingUrl(item) {
+    return 'listing.html?id=' + encodeURIComponent(item.id || item.name);
+  }
 
-    const fallback = `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(item.name)}&backgroundColor=120A05&fontSize=32&fontFamily=Courier&chars=2`;
-    const q = searchQuery || '';
-    const hl = (str) => {
-      const safe = escHtml(str);
-      if (!q || !safe) return safe;
-      const esc = escHtml(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      return safe.replace(new RegExp(`(${esc})`, 'gi'), '<mark class="search-hl">$1</mark>');
-    };
+  function prices(item) {
+    return [item.price, item.alternate].filter(Boolean).join(' · ').replace(/Rs\.?\s*/gi,'₹');
+  }
 
-    // Check Boost status
-    const isBoosted = item.isBoosted === true;
-    const boostBadge = isBoosted ? `<div style="display:inline-block; background: linear-gradient(135deg, #fbbf24, #f59e0b); color:#fff; font-size:0.75rem; font-weight:800; padding:3px 8px; border-radius:4px; margin-bottom:6px; letter-spacing:0.5px; text-transform:uppercase;">🌟 Featured</div>` : '';
-
-    // AI verification flag/approved badges
-    const hasFlags = item.imageFlags && item.imageFlags.length > 0;
-    const isApproved = item.imageApproved === true;
-    let verificationBadge = '';
-    if (isApproved) {
-      verificationBadge = `<div class="listing-approved-badge">✅ Image Verified</div>`;
-    } else if (hasFlags && !item.isUserListing) {
-      // Static listings don't get flagged
-    } else if (hasFlags) {
-      verificationBadge = `<div class="listing-flag-badge">⚠️ Under Review</div>`;
-    }
-
-    const sellerEmail = item.sellerContact || item.seller.replace(' ', '').toLowerCase() + '@example.com';
-    let statsHtml = '';
-    if (window.KKFeedback) {
-      const stats = KKFeedback.getStatsForUser(sellerEmail);
-      if (stats.count > 0) {
-        statsHtml = `<div style="font-size:12px; margin-bottom:10px; display:flex; align-items:center; gap:4px;">${renderStars(stats.avg)} (${stats.count})</div>`;
-      }
-    }
-
-    return `
-      <article class="market-card" data-item-id="${index}" style="display:flex; flex-direction:column; height:100%;">
-        <div style="position:relative; width:100%; height:200px; border-radius:12px; overflow:hidden; background:var(--surface); flex-shrink:0;">
-          <img src="${item.image}"
-               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-               alt="${escHtml(item.name)}"
-               style="width:100%; height:100%; object-fit:cover;">
-          <div class="image-fallback" style="display:none; width:100%; height:100%; align-items:center; justify-content:center; background:linear-gradient(135deg, var(--surface), var(--bg)); color:var(--accent); font-weight:800; text-align:center; padding:20px; font-size:14px; border:1px solid var(--border);">
-            ${escHtml(item.name)}<br><small style="opacity:0.6; font-size:10px;">(Image Preview)</small>
-          </div>
-        </div>
-        <div style="flex-grow:1; display:flex; flex-direction:column; padding-top:12px;">
-          ${boostBadge}
-          <h3 style="margin:0 0 4px; font-size:1.1rem; line-height:1.2;">${hl(item.name)}</h3>
-          ${verificationBadge}
-          ${item.alternateImage?`<img class="work-preview-item" src="${item.alternateImage}" alt="Second angle" style="width:54px;height:54px;object-fit:cover;cursor:zoom-in">`:''}
-          <p style="font-size:13px; opacity:0.7; margin-bottom:12px; margin-top:6px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">${hl(item.description)}</p>
-          <div class="market-meta" style="margin-top:auto;">
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
-              <span class="tag">${item.price}</span>
-              ${item.alternate ? `<span class="tag">${item.alternate}</span>` : ''}
-              <span class="tag">${escHtml(item.size || 'FY B.Tech')}</span>
-            </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-              <p style="font-size:12px; font-weight:600; opacity:0.8; margin:0;">Seller: ${hl(item.seller)}</p>
-              ${statsHtml}
-            </div>
-            <button class="button button-secondary" data-contact-listing="${escHtml(item.id||item.name)}" data-contact-seller="${escHtml(sellerEmail)}" data-student="${!!item.isUserListing}">${item.isUserListing?'Chat with Seller':'Request availability'}</button>
-          </div>
-        </div>
-      </article>
-    `;
+  function marketplaceCard(item) {
+    const meta = [item.condition, item.location || item.college, item.negotiable && 'Negotiable'].filter(Boolean);
+    if (item.isBoosted) meta.push('Featured');
+    return `<article class="cf-card"><a href="${escHtml(listingUrl(item))}">
+      <img src="${escHtml(item.image)}" loading="lazy" alt="${escHtml(item.name)}">
+      <div class="cf-copy"><h3>${escHtml(item.name)}</h3><div class="cf-price">${escHtml(prices(item))}</div>
+      <p class="cf-meta">${escHtml(meta.join(' · '))}</p></div></a></article>`;
   }
 
   // Global chat launcher
@@ -411,44 +349,37 @@ window.closeOnboarding = function() {
 
 
   // 3. PAGE SPECIFIC LOGIC
-  if (page === "home") {
-    const feat = document.getElementById("featuredProfiles");
-    if (feat) feat.innerHTML = data.featuredProfiles.map(profileCard).join("");
-
-    document.querySelectorAll('.stat-number').forEach(stat => {
-      const target = parseInt(stat.dataset.target);
-      if (target === 120) stat.dataset.target = 120 + (userProfilesCount * 2);
-      if (target === 48) stat.dataset.target = 48 + userListingsCount;
-    });
-
-    const homeSearch = document.getElementById("homeSearchInput");
-    if (homeSearch) {
-      homeSearch.addEventListener("keypress", (e) => {
-        if (e.key === "Enter") window.location.href = `profiles.html?search=${encodeURIComponent(homeSearch.value)}`;
-      });
+  const catalogue = [...userListingsRaw, ...data.marketplace];
+  if (page === 'home') {
+    const newest = [...catalogue].sort((a,b)=>(Date.parse(b.listedAt)||0)-(Date.parse(a.listedAt)||0));
+    const featured = new Set(KKState.kk_boosts.filter(b=>Date.parse(b.expiresAt)>Date.now()).map(b=>b.listingId));
+    const promoted = newest.filter(item=>featured.has(item.id));
+    document.getElementById('homeListings').innerHTML = newest.slice(0,4).map(marketplaceCard).join('');
+    if(promoted.length){
+      document.getElementById('promoted').hidden=false;
+      document.getElementById('promotedListings').innerHTML=promoted.slice(0,4).map(marketplaceCard).join('');
     }
+    document.getElementById('homeMakers').innerHTML = allProfiles.slice(0,4).map(p=>`
+      <button class="cf-maker" data-book-profile="${escHtml(p.id)}"><img src="${escHtml(p.image)}" alt="">
+      <span><strong>${escHtml(p.name)}</strong><small>${escHtml(p.title)}</small></span></button>`).join('');
+  }
 
-    // Spotlight Rotation
-    const spotlightName = document.querySelector(".spotlight-name");
-    const spotlightTitle = document.querySelector(".spotlight-title");
-    const spotlightPrice = document.querySelector(".spotlight-price");
-    const spotlightImage = document.querySelector(".spotlight-image");
-    const spotlightTextAnim = document.querySelector(".spotlight-text-anim");
-
-    if (spotlightName && data.featuredProfiles.length > 0) {
-      let spotlightIdx = 0;
-      setInterval(() => {
-        spotlightIdx = (spotlightIdx + 1) % data.featuredProfiles.length;
-        const p = data.featuredProfiles[spotlightIdx];
-        if (spotlightTextAnim) spotlightTextAnim.style.opacity = '0';
-        setTimeout(() => {
-          spotlightName.textContent = p.name;
-          spotlightTitle.textContent = p.title;
-          spotlightPrice.textContent = `From ₹${p.priceRange.min}`;
-          if (spotlightImage) spotlightImage.src = p.image;
-          if (spotlightTextAnim) spotlightTextAnim.style.opacity = '1';
-        }, 300);
-      }, 3000);
+  if (page === 'listing') {
+    const key=new URLSearchParams(location.search).get('id');
+    const item=catalogue.find(i=>(i.id || i.name)===key);
+    const detail=document.getElementById('listingDetail');
+    if(item){
+      document.title=item.name+' · CRAFTIFIED';
+      const seller=KKState.kk_users.find(u=>u.email===item.sellerContact);
+      detail.innerHTML=`<div class="cf-detail"><figure><img src="${escHtml(item.image)}" alt="${escHtml(item.name)}">
+      ${item.alternateImage ? '<img loading="lazy" src="'+escHtml(item.alternateImage)+'" alt="Second view">' : ''}</figure>
+      <section><p>${escHtml(item.category)}</p><h1>${escHtml(item.name)}</h1><p class="cf-price">${escHtml(prices(item))}</p>
+      <p>${escHtml([item.condition,item.size,item.location || item.college,item.negotiable && 'Negotiable'].filter(Boolean).join(' · '))}</p>
+      <p>${escHtml(item.description)}</p><h2>Seller</h2><p>${escHtml(item.seller)} ${seller?.verifiedBadge ? ' · Approved seller' : ''}</p>
+      <button class="cf-primary cf-contact" data-contact-listing="${escHtml(item.id || item.name)}" data-contact-seller="${escHtml(item.sellerContact || '')}" data-student="${!!item.isUserListing}">${item.isUserListing ? 'Message seller' : 'Request availability'}</button>
+      <p><a href="emergency-contacts.html">Meet in a public place · Safety centre →</a></p></section></div>`;
+      const related=catalogue.filter(i=>i!==item && i.category===item.category).slice(0,4);
+      if(related.length)detail.insertAdjacentHTML('beforeend','<h2>Related listings</h2><div class="cf-grid">'+related.map(marketplaceCard).join('')+'</div>');
     }
   }
 
@@ -536,12 +467,11 @@ window.closeOnboarding = function() {
       item.isBoosted = boostedIds.has(String(item.id)) || boostedIds.has(String(item.name));
     });
 
-    // ── Extract numeric price from string ──────────
-    function extractPrice(item) {
-      const raw = item.buyPrice || item.rentPrice
-        || parseInt((item.price || '').match(/\d+/)?.[0] || 0)
-        || parseInt((item.alternate || '').match(/\d+/)?.[0] || 0);
-      return Number(raw) || 0;
+    function activePrices(item) {
+      const offers = [item.price, item.alternate].filter(Boolean);
+      return offers.filter(label=>/rent/i.test(label) ? rentToggle.checked : buyToggle.checked)
+        .map(label=>Number(label.replace(/,/g,'').match(/\d+(?:\.\d+)?/)?.[0]))
+        .filter(Number.isFinite);
     }
 
     // ── Main filter/search function ────────────────
@@ -550,8 +480,6 @@ window.closeOnboarding = function() {
       clearTimeout(_debounceTimer);
       const run = () => {
         const activeCat = document.querySelector('.mkt-pill.active')?.dataset.category || 'all';
-        const showBuy   = buyToggle?.checked ?? true;
-        const showRent  = rentToggle?.checked ?? true;
         const sortBy    = sortSelect?.value || 'newest';
         const query     = (searchInput?.value || '').toLowerCase().trim();
         const college   = (collegeFilter?.value || '').toLowerCase().trim();
@@ -562,18 +490,15 @@ window.closeOnboarding = function() {
         if (searchClear) searchClear.classList.toggle('show', query.length > 0);
 
         let list = [...ALL_LISTINGS];
+        const condition = document.getElementById('conditionFilter').value;
+        if (condition) list = list.filter(item=>item.condition === condition);
 
         // Category filter
         if (activeCat !== 'all') list = list.filter(m => m.category === activeCat);
 
-        // Buy/Rent filter
-        list = list.filter(m => {
-          const alt = (m.alternate || '').toLowerCase();
-          const price = (m.price || '').toLowerCase();
-          const bMatch = showBuy && (m.buyPrice || price.includes('buy') || price.includes('rs'));
-          const rMatch = showRent && (m.rentPrice || price.includes('rent') || alt.includes('rent'));
-          return bMatch || rMatch;
-        });
+        const matchingPrices = item => activePrices(item).filter(price =>
+          (minP === null || price >= minP) && (maxP === null || price <= maxP));
+        list = list.filter(item=>matchingPrices(item).length);
 
         // Text search — name, description, category, seller, size, sellerYear
         if (query) {
@@ -587,17 +512,10 @@ window.closeOnboarding = function() {
         // College filter
         if (college) {
           list = list.filter(m => {
-            const sellerInfo = (m.college || m.sellerYear || m.seller || '').toLowerCase();
+            const sellerInfo = [m.location, m.college].filter(Boolean).join(' ').toLowerCase();
             return sellerInfo.includes(college);
           });
         }
-
-        // Price range filter
-        if (minP !== null) list = list.filter(m => extractPrice(m) >= minP);
-        if (maxP !== null) list = list.filter(m => {
-          const p = extractPrice(m);
-          return p === 0 || p <= maxP;
-        });
 
         // Sort
         list.sort((a, b) => {
@@ -606,8 +524,8 @@ window.closeOnboarding = function() {
           if (!a.isBoosted && b.isBoosted) return 1;
           
           // 2. Then apply the user's selected sort
-          if (sortBy === 'low') return extractPrice(a) - extractPrice(b);
-          if (sortBy === 'high') return extractPrice(b) - extractPrice(a);
+          if (sortBy === 'low') return Math.min(...matchingPrices(a)) - Math.min(...matchingPrices(b));
+          if (sortBy === 'high') return Math.max(...matchingPrices(b)) - Math.max(...matchingPrices(a));
           return (Date.parse(b.listedAt)||0)-(Date.parse(a.listedAt)||0);
         });
 
@@ -641,7 +559,7 @@ window.closeOnboarding = function() {
       p.classList.add('active');
       filterMarket(true);
     }));
-    [buyToggle, rentToggle, sortSelect].forEach(el => el?.addEventListener('change', () => filterMarket(true)));
+    [buyToggle, rentToggle, sortSelect, document.getElementById('conditionFilter')].forEach(el => el?.addEventListener('change', () => filterMarket(true)));
     searchInput?.addEventListener('input', () => filterMarket(false));
     collegeFilter?.addEventListener('input', () => filterMarket(false));
     priceMin?.addEventListener('input', () => filterMarket(false));
@@ -663,6 +581,7 @@ window.closeOnboarding = function() {
       if (buyToggle) buyToggle.checked = true;
       if (rentToggle) rentToggle.checked = true;
       if (sortSelect) sortSelect.value = 'newest';
+      document.getElementById('conditionFilter').value = '';
       catPills.forEach(p => p.classList.remove('active'));
       catPills[0]?.classList.add('active');
       if (searchClear) searchClear.classList.remove('show');
@@ -671,8 +590,13 @@ window.closeOnboarding = function() {
 
     // ── URL param deep-link ────────────────────────
     const params = new URLSearchParams(window.location.search);
+    const mode = params.get('mode');
+    if(mode === 'buy') rentToggle.checked=false;
+    if(mode === 'rent') buyToggle.checked=false;
+    const category=Array.from(catPills).find(p=>p.dataset.category===params.get('category'));
+    if(category){catPills.forEach(p=>p.classList.toggle('active',p===category));}
     const urlQ = params.get('q');
-    const urlCollege = params.get('college');
+    const urlCollege = params.get('location') || params.get('college');
     const urlMin = params.get('min');
     const urlMax = params.get('max');
     if (urlQ && searchInput) searchInput.value = urlQ;

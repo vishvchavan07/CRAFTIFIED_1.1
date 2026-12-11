@@ -17,7 +17,7 @@
   'use strict';
 
   var DEFAULT_LOGO = 'assets/images/kalaakart_logo.png';
-  var DEFAULT_NAME = 'KalaaKart';
+  var DEFAULT_NAME = 'CRAFTIFIED';
 
   let originalTitle;
   function apply(b) {

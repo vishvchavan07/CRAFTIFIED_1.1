@@ -9,7 +9,7 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Create Profile  -  KalaaKart</title>
+  <title>Create Profile  -  CRAFTIFIED</title>
   <link rel="icon" type="image/jpeg" href="assets/images/kalaakart_logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,11 +22,13 @@
     a, button, input[type="button"], input[type="submit"], [role="button"], select, .button, .btn, .tag, .filter-pill { cursor: pointer !important; }
     input[type="text"], input[type="email"], input[type="password"], input[type="tel"], input[type="url"], textarea { cursor: text !important; }
   </style>
+<link rel="stylesheet" href="/assets/css/craftified.css">
+<script defer src="/assets/js/shell.js"></script>
 </head>
 <body data-page="create-profile">
   <header class="navbar">
     <a class="nav-brand" href="index.html">
-        <img src="assets/images/kalaakart_logo.png" alt="KalaaKart logo" style="height: 45px; width: auto; object-fit: contain;">
+        <img src="assets/images/kalaakart_logo.png" alt="CRAFTIFIED logo" style="height: 45px; width: auto; object-fit: contain;">
     </a>
     <div class="nav-links">
         <a href="index.html">HOME</a>
@@ -55,7 +57,7 @@
     <section class="page-hero">
       <div class="container hero-frame">
         <h1 class="hero-headline">Create Your Profile</h1>
-        <p class="hero-subtext">Join KalaaKart to showcase your talent, mentor peers, or sell items.</p>
+        <p class="hero-subtext">Join CRAFTIFIED to showcase your talent, mentor peers, or sell items.</p>
       </div>
     </section>
 
@@ -85,21 +87,21 @@
 
             <div class="form-row">
                 <div class="form-group required-group">
-                    <label>College Name</label>
-                    <input type="text" id="collegeName" placeholder="E.g. Engineering College" required>
+                    <label>College name (optional)</label>
+                    <input type="text" id="collegeName" placeholder="E.g. Engineering College">
                     <div class="error-msg">College is required</div>
                 </div>
                 <div class="form-group required-group">
-                    <label>Branch / Department</label>
-                    <input type="text" id="branch" placeholder="E.g. Computer Science" required>
+                    <label>Department (optional)</label>
+                    <input type="text" id="branch" placeholder="E.g. Computer Science">
                     <div class="error-msg">Branch is required</div>
                 </div>
             </div>
 
             <div class="form-row">
                 <div class="form-group required-group">
-                    <label>Year</label>
-                    <select id="year" required>
+                    <label>Study year (optional)</label>
+                    <select id="year">
                         <option value="">Select Year...</option>
                         <option value="First Year">First Year</option>
                         <option value="Second Year">Second Year</option>
@@ -117,7 +119,7 @@
             </div>
 
             <div class="form-group">
-                <label>How do you want to use KalaaKart?</label>
+                <label>How do you want to use CRAFTIFIED?</label>
                 <div class="pill-checkboxes" id="rolesCheckboxes">
                     <label><input type="checkbox" value="Creator/Artist"><span>Creator/Artist</span></label>
                     <label><input type="checkbox" value="Peer Mentor"><span>Peer Mentor</span></label>
@@ -190,7 +192,7 @@
 
   <footer class="site-footer-premium">
     <div class="footer-bottom" style="border-top:none; padding-top:20px;">
-      <p style="text-align:center;">© 2025 KalaaKart. Built for campus communities.</p>
+      <p style="text-align:center;">© 2025 CRAFTIFIED. Built for campus communities.</p>
     </div>
   </footer>
 
@@ -307,7 +309,7 @@ document.getElementById('createProfileForm').addEventListener('submit', async fu
     document.querySelectorAll('.has-error').forEach(el => el.classList.remove('has-error'));
     
     // Validate required fields
-    ['fullName', 'creativeTitle', 'collegeName', 'branch', 'year', 'email', 'bio', 'story'].forEach(id => {
+    ['fullName', 'creativeTitle', 'email', 'bio', 'story'].forEach(id => {
         let el = document.getElementById(id);
         if(!el.value.trim()) {
             el.parentElement.classList.add('has-error');
