@@ -14,7 +14,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Admin  -  CRAFTIFIED</title>
   <meta name="robots" content="noindex,nofollow">
-  <link rel="icon" type="image/jpeg" href="assets/images/kalaakart_logo.png">
+  <link rel="icon" type="image/png" href="assets/images/craftified-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -364,6 +364,7 @@
   </style>
 <link rel="stylesheet" href="/assets/css/craftified.css">
 <script defer src="/assets/js/shell.js"></script>
+  <link rel="stylesheet" href="/assets/css/skills.css">
 </head>
 <body data-page="admin">
   <!-- ═══ AUTH GATE ═══ -->
@@ -384,7 +385,7 @@
   <div class="admin-shell" id="adminShell">
     <div class="admin-topbar">
       <div class="admin-brand">
-        🛠️ CRAFTIFIED Admin <span>INTERNAL</span>
+        Administration
       </div>
       <a class="admin-logout" href="admin-branding.html">Brand settings</a><button class="admin-logout" onclick="adminLogout()">Log Out</button>
     </div>
@@ -394,31 +395,43 @@
       <div class="stats-row" id="statsRow"></div>
 
       <!-- Tabs -->
-      <div class="admin-tabs">
+      <div class="admin-tabs" role="group" aria-label="Admin sections">
+        <button class="admin-tab" id="tabDiscovery" onclick="switchTab('discovery')">Creator discovery</button>
         <button class="admin-tab" id="tabRequests" onclick="switchTab('requests')">Requests &amp; feedback</button>
         <button class="admin-tab active"  onclick="switchTab('queue')" id="tabQueue">
-          📋 Review Queue <span class="tab-badge" id="queueBadge">0</span>
+          Review queue <span class="tab-badge" id="queueBadge">0</span>
         </button>
         <button class="admin-tab" onclick="switchTab('safety')" id="tabSafety">
-          🛡️ Safety Reports <span class="tab-badge" id="safetyBadge">0</span>
+          Safety reports <span class="tab-badge" id="safetyBadge">0</span>
         </button>
         <button class="admin-tab" onclick="switchTab('log')" id="tabLog">
-          📊 Auth Log <span class="tab-badge" id="logBadge">0</span>
+          Sign-in log <span class="tab-badge" id="logBadge">0</span>
         </button>
         <button class="admin-tab" onclick="switchTab('users')" id="tabUsers">
-          👥 All Users <span class="tab-badge" id="usersBadge">0</span>
+          All users <span class="tab-badge" id="usersBadge">0</span>
         </button>
         <button class="admin-tab" onclick="switchTab('boosts')" id="tabBoosts">
-          🌟 Boosts & Revenue
+          Boosts & revenue
         </button>
       </div>
 
+      <section class="admin-section" id="sectionDiscovery"></section>
       <section class="admin-section" id="sectionRequests"></section>
       <!-- ── Review Queue ── -->
       <div class="admin-section active" id="sectionQueue">
-        <div class="section-header">
-          <div class="section-title">Seller Portfolio Review Queue</div>
-          <button class="action-btn btn-hold" onclick="location.reload()">↺ Refresh</button>
+      <div class="section-header" style="gap:10px;flex-wrap:wrap;">
+          <div class="section-title">Review queue</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input type="search" id="queueSearch" placeholder="Filter by name or email" aria-label="Filter queue" style="padding:7px 12px;border-radius:8px;border:1px solid var(--border);background:var(--card-bg);color:var(--text-primary);font:inherit;font-size:0.82rem;">
+            <select id="queueStatusFilter" aria-label="Queue status" style="padding:7px 10px;border-radius:8px;border:1px solid var(--border);background:var(--card-bg);color:var(--text-primary);font:inherit;font-size:0.82rem;">
+              <option value="all">All statuses</option>
+              <option value="pending">Pending</option>
+              <option value="hold">On hold</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+            <button class="action-btn btn-hold" onclick="location.reload()">↺ Refresh</button>
+          </div>
         </div>
         <div id="queueList"></div>
       </div>
@@ -437,7 +450,7 @@
           <div class="section-title">Authentication Event Log</div>
           <button class="action-btn btn-hold" onclick="location.reload()">↺ Refresh</button>
         </div>
-        <div class="log-table-wrap">
+        <div class="log-table-wrap" role="region" tabindex="0" aria-label="Scrollable records">
           <table class="log-table">
             <thead><tr>
               <th>Event</th><th>Email</th><th>Roles</th><th>Attempts</th><th>Timestamp</th>
@@ -452,7 +465,7 @@
         <div class="section-header">
           <div class="section-title">All Registered Users</div>
         </div>
-        <div class="log-table-wrap">
+        <div class="log-table-wrap" role="region" tabindex="0" aria-label="Scrollable records">
           <table class="log-table">
             <thead><tr>
               <th>Name</th><th>Email</th><th>Roles</th><th>Status</th><th>Verified Badge</th><th>Joined</th>
@@ -468,7 +481,7 @@
           <div class="section-title">Active Ad Boosts & Revenue</div>
           <button class="action-btn btn-hold" onclick="location.reload()">↺ Refresh</button>
         </div>
-        <div class="log-table-wrap">
+        <div class="log-table-wrap" role="region" tabindex="0" aria-label="Scrollable records">
           <table class="log-table">
             <thead><tr>
               <th>Listing ID</th><th>Seller Email</th><th>Tier</th><th>Method</th><th>Revenue</th><th>Expires At</th>
@@ -510,17 +523,21 @@
   <script src="assets/js/main.js?v=1.1"></script>
   <script>
   /* ═══════════════════════════════════════════════
-     KALAA KART  -  ADMIN PANEL
-     PIN: kk2025 (change in production)
+     CRAFTIFIED  -  ADMIN PANEL
   ═══════════════════════════════════════════════ */
 
   async function checkPin(){
-    if(await KKApi.post('admin/login',{pin:document.getElementById('adminPin').value})) location.reload();
+    const err=document.getElementById('gateError');
+    err.classList.remove('show');
+    const res=await KKApi.postResult('admin/login',{pin:document.getElementById('adminPin').value});
+    if(res.ok) location.reload();
+    else { err.textContent=res.error; err.classList.add('show'); }
   }
   function unlockAdmin() {
     document.getElementById('adminGate').style.display = 'none';
     document.getElementById('adminShell').classList.add('visible');
     loadAll();
+    switchTab('queue');
   }
 
   async function adminLogout(){ if(await KKApi.post('admin/logout')) location.reload(); }
@@ -590,16 +607,27 @@
       return;
     }
 
-    el.innerHTML = queue.map((item, idx) => {
+    const priority = {pending:0, hold:1};
+    const qFilter = (document.getElementById('queueStatusFilter')?.value || 'all');
+    const qText = (document.getElementById('queueSearch')?.value || '').trim().toLowerCase();
+    const ordered = queue.map((item,idx)=>({item,idx}))
+      .filter(({item}) => (qFilter === 'all' || item.status === qFilter) &&
+        (!qText || [item.name, item.email, item.listingSnapshot?.name].some(v => String(v||'').toLowerCase().includes(qText))))
+      .sort((a,b)=>(priority[a.item.status] ?? 2) - (priority[b.item.status] ?? 2));
+    if (!ordered.length) {
+      el.innerHTML = `<div class="empty-state"><div class="empty-icon">🔍</div><p>No review items match the selected filter.</p></div>`;
+      return;
+    }
+    el.innerHTML = ordered.map(({item,idx}) => {
       const type = item.type || 'portfolio';
-      const typeBadge = type === 'listing' ? '📦 Listing' : '🎨 Portfolio';
+      const typeBadge = type === 'listing' ? '📦 Listing' : type==='version'?'Portfolio update':'🎨 Portfolio';
       
       const imgs = type === 'listing' 
-        ? [(item.listingSnapshot?.image || '')] 
+        ? [item.listingSnapshot?.image,item.listingSnapshot?.alternateImage].filter(Boolean) 
         : (item.portfolio && item.portfolio.images) ? item.portfolio.images : [];
         
       const flagCount = (item.flags || []).length;
-      const statusClass = flagCount > 0 ? 'status-flagged' : 'status-pending';
+      const statusClass = item.status === 'approved' ? 'status-approved' : item.status === 'rejected' || flagCount ? 'status-flagged' : 'status-pending';
       const statusText  = item.status !== 'pending' ? escHtml(item.status) : flagCount > 0 ? `⚠️ ${flagCount} flag${flagCount > 1 ? 's' : ''}` : '🕐 Pending';
 
       const flagChips = (item.flags || []).map(f => {
@@ -620,7 +648,7 @@
         const imgSrc = img.data || img;
         if (!imgSrc) return '';
         const isFlagged = (item.flags || []).some(f => f.imageIndex === ii && f.flag === 'potential_duplicate');
-        return `<img src="${imgSrc}" class="portfolio-thumb${isFlagged ? ' flagged' : ''}"
+        return `<img src="${escHtml(imgSrc)}" class="portfolio-thumb${isFlagged ? ' flagged' : ''}"
           alt="Preview ${ii+1}" onclick="openLightbox(this.src)" title="${isFlagged ? '⚠️ Possible duplicate' : 'Click to enlarge'}">`;
       }).join('');
 
@@ -632,7 +660,7 @@
          `;
       } else {
          const link = item.portfolio && item.portfolio.link
-           ? `<div class="portfolio-link" style="margin-bottom:12px;">🔗 <a href="${item.portfolio.link}" target="_blank" rel="noopener">${escHtml(item.portfolio.link)}</a></div>`
+           ? `<div class="portfolio-link" style="margin-bottom:12px;">🔗 <a href="${escHtml(item.portfolio.link)}" target="_blank" rel="noopener">${escHtml(item.portfolio.link)}</a></div>`
            : '';
          contentHtml = `
            ${item.portfolio && item.portfolio.bio ? `<div class="portfolio-bio">"${escHtml(item.portfolio.bio)}"</div>` : ''}
@@ -657,12 +685,14 @@
             <div class="review-status-badge ${statusClass}" id="qStatus${idx}">${statusText}</div>
           </div>
 
+          ${(item.checks||item.portfolio?.images||[]).map((img,i)=>img.disclosure?'<div class="meta">Image '+(i+1)+' · Disclosure '+escHtml(img.disclosure)+' · '+escHtml(img.evidence||'No credentials available')+'</div>':'').join('')}
           ${flagChips ? `<div class="flags-list">${flagChips}</div>` : ''}
 
           <div class="portfolio-preview">${imgHtml}</div>
 
           ${contentHtml}
 
+          ${!actionDisabled ? `<div style="margin-bottom:10px;"><input type="text" id="qNote${idx}" maxlength="500" placeholder="Optional review note for seller" value="${escHtml(item.note||'')}" style="width:100%;box-sizing:border-box;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--card-bg);color:var(--text-primary);font:inherit;font-size:0.82rem;"></div>` : (item.note ? `<p style="font-size:0.8rem;color:var(--text-secondary);margin-bottom:8px;">Note: ${escHtml(item.note)}</p>` : '')}
           <div class="review-actions">
             <button class="action-btn btn-approve" ${actionDisabled ? 'disabled' : ''}
               onclick="queueAction(${idx}, 'approved')">✅ Approve & Verify</button>
@@ -672,14 +702,18 @@
               onclick="queueAction(${idx}, 'rejected')">✕ Reject</button>
             ${type === 'portfolio' ? `<button class="action-btn btn-view-id" onclick="viewId(${idx})">🪪 View ID</button>` : ''}
           </div>
-          ${actionDisabled ? `<p style="font-size:0.75rem;color:var(--text-secondary);margin-top:10px;">Status: <strong>${item.status}</strong></p>` : ''}
+          ${actionDisabled ? `<p style="font-size:0.75rem;color:var(--text-secondary);margin-top:10px;">Status: <strong>${escHtml(item.status)}</strong></p>` : ''}
         </div>
       `;
     }).join('');
   }
 
+  document.getElementById('queueSearch')?.addEventListener('input', renderQueue);
+  document.getElementById('queueStatusFilter')?.addEventListener('change', renderQueue);
+
   async function queueAction(idx,action){
-    if(await KKApi.post('admin/review',{id:getData('kk_review_queue')[idx].id,action})) location.reload();
+    const note=document.getElementById('qNote'+idx)?.value?.trim()||'';
+    if(await KKApi.post('admin/review',{id:getData('kk_review_queue')[idx].id,action,note})) location.reload();
   }
   function viewId(idx) {
     const queue = getData('kk_review_queue');
@@ -758,15 +792,15 @@
     }
     body.innerHTML = logs.slice(0, 200).map(l => {
       const isFail = l.event === 'login_failed';
-      const eventClass = l.event === 'signup' ? 'event-signup' : isFail ? 'event-fail' : 'event-login';
-      const eventLabel = l.event === 'signup' ? '🆕 Signup' : isFail ? '❌ Login Failed' : '✅ Login';
+      const eventClass = (l.event === 'signup' || l.event === 'upgrade_seller') ? 'event-signup' : isFail ? 'event-fail' : 'event-login';
+      const eventLabel = l.event === 'signup' ? '🆕 Signup' : l.event === 'upgrade_seller' ? '🎨 Seller Upgrade' : isFail ? '❌ Login Failed' : '✅ Login';
       const ts = l.ts ? new Date(l.ts).toLocaleString('en-IN') : ' - ';
       return `
         <tr class="${isFail ? 'log-row-fail' : ''}">
           <td><span class="log-event ${eventClass}">${eventLabel}</span></td>
           <td>${escHtml(l.email || ' - ')}</td>
-          <td>${(l.roles || []).join(', ') || ' - '}</td>
-          <td>${l.attempts || ' - '}</td>
+          <td>${escHtml((l.roles || []).join(', ') || ' - ')}</td>
+          <td>${escHtml(l.attempts || ' - ')}</td>
           <td>${ts}</td>
         </tr>
       `;
@@ -794,7 +828,7 @@
           <td>${escHtml(u.email || ' - ')}</td>
           <td>${(u.roles || []).join(', ')}</td>
           <td>${statusMap[u.reviewStatus] || ' - '}</td>
-          <td>${u.verifiedBadge ? '✅ Verified' : ' - '}</td>
+          <td>${u.roles.includes('seller') && u.verifiedBadge ? 'Verified seller' : '—'}</td>
           <td>${joined}</td>
         </tr>
       `;
@@ -802,12 +836,26 @@
   }
 
   // ── Tabs ───────────────────────────────────────
+  const adminTabs=document.querySelector('.admin-tabs');
+  adminTabs.addEventListener('keydown',event=>{
+    const tabs=[...adminTabs.querySelectorAll('button:not([hidden]):not(:disabled)')];
+    const index=tabs.indexOf(event.target);
+    if(index<0)return;
+    const next={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:tabs.length-1}[event.key];
+    if(next===undefined)return;
+    event.preventDefault();
+    tabs[(next+tabs.length)%tabs.length].focus();
+  });
   function switchTab(name) {
-    const tabs    = { queue:'sectionQueue', safety:'sectionSafety', log:'sectionLog', users:'sectionUsers',boosts:'sectionBoosts',requests:'sectionRequests' };
-    const tabBtns = { queue:'tabQueue', safety:'tabSafety', log:'tabLog', users:'tabUsers',boosts:'tabBoosts',requests:'tabRequests' };
+    const tabs    = { queue:'sectionQueue', safety:'sectionSafety', log:'sectionLog', users:'sectionUsers',boosts:'sectionBoosts',requests:'sectionRequests',discovery:'sectionDiscovery' };
+    const tabBtns = { queue:'tabQueue', safety:'tabSafety', log:'tabLog', users:'tabUsers',boosts:'tabBoosts',requests:'tabRequests',discovery:'tabDiscovery' };
+    window.showDiscovery?.(name==='discovery');
     Object.keys(tabs).forEach(k => {
       document.getElementById(tabs[k]).classList.toggle('active', k === name);
-      document.getElementById(tabBtns[k]).classList.toggle('active', k === name);
+      const control = document.getElementById(tabBtns[k]);
+      control.classList.toggle('active', k === name);
+      control.setAttribute('aria-pressed', String(k === name));
+      control.setAttribute('aria-controls', tabs[k]);
     });
   }
 
@@ -822,5 +870,5 @@
     return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
   </script>
-<script src="assets/js/requests.js"></script></body>
+<script src="/assets/js/discovery.js"></script><script src="assets/js/requests.js"></script></body>
 </html>

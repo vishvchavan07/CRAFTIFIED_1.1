@@ -14,19 +14,17 @@
   <script src="assets/js/feedback.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Campus Marketplace  -  CRAFTIFIED</title>
-  <meta name="description" content="Search campus listings  -  formal wear, lab gear, books, fest wear. Buy or rent from verified students.">
-  <link rel="icon" type="image/jpeg" href="assets/images/kalaakart_logo.png">
-  <link rel="apple-touch-icon" href="assets/images/kalaakart_logo.png">
+  <title>Marketplace · CRAFTIFIED</title>
+  <meta name="description" content="Browse items for sale or rent by location, category and price.">
+  <link rel="icon" type="image/png" href="assets/images/craftified-icon.png">
+  <link rel="apple-touch-icon" href="assets/images/craftified-icon.png">
   <meta property="og:title" content="CRAFTIFIED  -  From Passion to Profession">
-  <meta property="og:description" content="A student-powered platform for campus talent, peer mentoring, and affordable college wear.">
-  <meta property="og:image" content="https://vishvchavan07.github.io/CRAFTIFIED/assets/images/kalaakart_logo.png">
+  <meta property="og:description" content="Buy, rent and sell locally on CRAFTIFIED.">
+  <meta property="og:image" content="/assets/images/craftified-wordmark.png">
   <meta property="og:url" content="https://vishvchavan07.github.io/CRAFTIFIED">
   <meta property="og:type" content="website">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css?v=cursor-fixed-5">
+  <link rel="stylesheet" href="/assets/css/browse-transition.css" media="(prefers-reduced-motion: no-preference)">
   <style>
     [data-theme="dark-cold"] { --bg:#0D0F1A; --accent:#7C6EF5; --text-primary:#E8EAFF; }
     [data-theme="dark-warm"] { --bg:#120A05; --accent:#E8832A; --text-primary:#FFE8CC; }
@@ -223,13 +221,13 @@
 <body data-page="marketplace">
   <header class="navbar">
     <a class="nav-brand" href="index.html">
-        <img src="assets/images/kalaakart_logo.png" data-kk-logo alt="CRAFTIFIED logo" style="height: 45px; width: auto; object-fit: contain;">
+        <img src="assets/images/craftified-wordmark.png" data-kk-logo alt="CRAFTIFIED logo" style="height: 45px; width: auto; object-fit: contain;">
     </a>
     <div class="nav-links">
         <a href="index.html">HOME</a>
         <a href="profiles.html">PROFILES</a>
         <a href="mentor-booking.html">MENTOR BOOKING</a>
-        <a href="marketplace.html" style="color:var(--accent);font-weight:700;">REUSE SECTION</a>
+        <a href="marketplace.html" style="color:var(--accent);font-weight:700;">Marketplace</a>
         <a href="feedback.html">FEEDBACK</a>
       <a href="emergency-contacts.html" style="color:#ef4444; font-weight:700;">EMERGENCY</a>
       <a href="login.html">LOG IN</a>
@@ -241,7 +239,7 @@
     <a href="index.html">HOME</a>
     <a href="profiles.html">PROFILES</a>
     <a href="mentor-booking.html">MENTOR BOOKING</a>
-    <a href="marketplace.html" style="color:var(--accent);font-weight:700;">REUSE SECTION</a>
+    <a href="marketplace.html" style="color:var(--accent);font-weight:700;">Marketplace</a>
     <a href="feedback.html">FEEDBACK</a>
     <a href="emergency-contacts.html" style="color:#ef4444; font-weight:700;">EMERGENCY</a>
     <a href="login.html" style="color:var(--accent);">LOG IN</a>
@@ -249,65 +247,81 @@
   </nav>
 
   <main class="cf-main">
-    <div class="cf-heading"><h1>Marketplace</h1></div>
-    <div class="cf-toolbar">
-      <input id="mktSearchInput" type="search" placeholder="Search items, sellers or categories" aria-label="Search listings">
-      <input class="cf-location" id="mktCollegeFilter" placeholder="Town or college" aria-label="Town or college">
+    <div class="cf-heading">
+      <h1>Marketplace</h1>
+      <button type="button" class="cf-more" id="mktResetBtn" hidden>Clear filters</button>
+    </div>
+    <div class="cf-toolbar cf-catalogue-search">
+      <input id="mktSearchInput" type="search" placeholder="Items, sellers or categories" aria-label="Search listings">
+      <input class="cf-location" id="mktCollegeFilter" placeholder="Town or area" aria-label="Town or neighbourhood">
       <label><input id="buyToggle" type="checkbox" checked> Buy</label>
       <label><input id="rentToggle" type="checkbox" checked> Rent</label>
     </div>
-    <div class="cf-categories" id="categoryRow" aria-label="Categories">
-      <button class="mkt-pill cf-category active" data-category="all">All items</button>
-      <button class="mkt-pill cf-category" data-category="art">Art &amp; craft</button>
-      <button class="mkt-pill cf-category" data-category="electronics">Electronics</button>
-      <button class="mkt-pill cf-category" data-category="home">Home</button>
-      <button class="mkt-pill cf-category" data-category="clothing">Clothing</button>
-      <button class="mkt-pill cf-category" data-category="formals">Formals</button>
-      <button class="mkt-pill cf-category" data-category="manuals">Books</button>
-      <button class="mkt-pill cf-category" data-category="lab">Lab gear</button>
-      <button class="mkt-pill cf-category" data-category="fest">Fest wear</button>
-      <button class="mkt-pill cf-category" data-category="other">Other</button>
+    <p class="cf-demo-caption" id="demoCaption">Shop by category</p>
+    <div class="cf-categories cf-demo-strip" id="categoryRow" role="group" aria-labelledby="demoCaption">
+      <button class="mkt-pill cf-category active" data-category="all"><span class="cf-all-icon" aria-hidden="true"></span>All items</button>
+      <button class="mkt-pill cf-category" data-category="art"><img src="/assets/images/real-works/sanika_work1.jpeg" alt="" width="76" height="76" decoding="async"><span>Art &amp; craft</span></button>
+      <button class="mkt-pill cf-category" data-category="electronics"><img src="/assets/images/showcase/electronics.webp" alt="" width="76" height="76" decoding="async"><span>Electronics</span></button>
+      <button class="mkt-pill cf-category" data-category="home"><img src="/assets/images/showcase/home.webp" alt="" width="76" height="76" decoding="async"><span>Home</span></button>
+      <button class="mkt-pill cf-category" data-category="clothing"><img src="/assets/images/showcase/clothing.webp" alt="" width="76" height="76" decoding="async"><span>Clothing</span></button>
+      <button class="mkt-pill cf-category" data-category="formals"><img src="/assets/images/works/blazer.png" alt="" width="76" height="76" decoding="async"><span>Formals</span></button>
+      <button class="mkt-pill cf-category" data-category="manuals"><img src="/assets/images/works/chem_manual.png" alt="" width="76" height="76" decoding="async"><span>Books</span></button>
+      <button class="mkt-pill cf-category" data-category="lab"><img src="/assets/images/works/labcoat.png" alt="" width="76" height="76" decoding="async"><span>Lab gear</span></button>
+      <button class="mkt-pill cf-category" data-category="fest"><img src="/assets/images/showcase/fest.webp" alt="" width="76" height="76" decoding="async"><span>Fest wear</span></button>
+      <button class="mkt-pill cf-category" data-category="other"><img src="/assets/images/real-works/pratiksha_work3.jpeg" alt="" width="76" height="76" decoding="async"><span>Other</span></button>
     </div>
     <details class="cf-filters"><summary>Price, condition and sorting</summary>
       <div class="cf-toolbar"><label>Min price (₹)<input id="mktPriceMin" type="number" min="0"></label>
       <label>Max price (₹)<input id="mktPriceMax" type="number" min="0"></label>
       <label>Condition<select id="conditionFilter"><option value="">Any condition</option><option>Like New</option><option>Good</option><option>Fair</option></select></label>
       <label>Sort by<select id="sortSelect"><option value="newest">Newest</option><option value="low">Lowest price</option><option value="high">Highest price</option></select></label>
-      <button type="button" id="mktResetBtn">Reset filters</button></div>
+      </div>
     </details>
     <p id="mktResultsBar" aria-live="polite"></p>
     <div id="marketplaceCards" class="cf-grid"></div>
-  </main>
+  <section class="cf-examples" aria-label="Category gallery"><h2>Category gallery</h2><div class="cf-example-grid"><figure data-example-category="art"><img src="/assets/images/real-works/sanika_work1.jpeg" width="384" height="384" loading="lazy" alt=""><figcaption><a href="profiles.html?maker=sanika&amp;work=1">Peacock pen illustration</a></figcaption></figure>
+<figure data-example-category="art"><img src="/assets/images/real-works/aditi_work2.jpeg" width="384" height="384" loading="lazy" alt=""><figcaption><a href="profiles.html?maker=aditi&amp;work=2">Crochet rose bouquet</a></figcaption></figure>
+<figure data-example-category="electronics"><img src="/assets/images/showcase/electronics.webp" width="384" height="384" loading="lazy" alt=""><figcaption>Over-ear headphones</figcaption></figure>
+<figure data-example-category="electronics"><img src="/assets/images/showcase/electronics-second.webp" width="384" height="384" loading="lazy" alt=""><figcaption>Mirrorless camera</figcaption></figure>
+<figure data-example-category="home"><img src="/assets/images/showcase/home.webp" width="384" height="384" loading="lazy" alt=""><figcaption>Glazed pitcher</figcaption></figure>
+<figure data-example-category="home"><img src="/assets/images/showcase/home-second.webp" width="384" height="384" loading="lazy" alt=""><figcaption>Terracotta lamp</figcaption></figure>
+<figure data-example-category="clothing"><img src="/assets/images/showcase/clothing.webp" width="384" height="384" loading="lazy" alt=""><figcaption>Denim jacket</figcaption></figure>
+<figure data-example-category="clothing"><img src="/assets/images/showcase/clothing-second.webp" width="384" height="384" loading="lazy" alt=""><figcaption>Cotton overshirt</figcaption></figure>
+<figure data-example-category="formals"><img src="/assets/images/works/blazer.png" width="384" height="384" loading="lazy" alt=""><figcaption><a href="listing.html?id=College%20Blazer">College blazer</a></figcaption></figure>
+<figure data-example-category="formals"><img src="/assets/images/works/shirt.png" width="384" height="384" loading="lazy" alt=""><figcaption><a href="listing.html?id=White%20College%20Shirt">White college shirt</a></figcaption></figure>
+<figure data-example-category="manuals"><img src="/assets/images/works/chem_manual.png" width="384" height="384" loading="lazy" alt=""><figcaption><a href="listing.html?id=Chemistry%20Reference%20Book">Chemistry reference book</a></figcaption></figure>
+<figure data-example-category="manuals"><img src="/assets/images/works/phys_manual.png" width="384" height="384" loading="lazy" alt=""><figcaption><a href="listing.html?id=Physics%20Reference%20Book">Physics reference book</a></figcaption></figure>
+<figure data-example-category="lab"><img src="/assets/images/works/labcoat.png" width="384" height="384" loading="lazy" alt=""><figcaption><a href="listing.html?id=Lab%20Coat">Lab coat</a></figcaption></figure>
+<figure data-example-category="lab"><img src="/assets/images/showcase/lab-second.webp" width="384" height="384" loading="lazy" alt=""><figcaption>Optical microscope</figcaption></figure>
+<figure data-example-category="fest"><img src="/assets/images/showcase/fest.webp" width="384" height="384" loading="lazy" alt=""><figcaption>Embroidered kurta</figcaption></figure>
+<figure data-example-category="fest"><img src="/assets/images/showcase/fest-second.webp" width="384" height="384" loading="lazy" alt=""><figcaption>Emerald sari</figcaption></figure>
+<figure data-example-category="other"><img src="/assets/images/real-works/pratiksha_work3.jpeg" width="384" height="384" loading="lazy" alt=""><figcaption><a href="profiles.html?maker=pratiksha&amp;work=3">Gold resin initial A</a></figcaption></figure>
+<figure data-example-category="other"><img src="/assets/images/real-works/aditi_work3.jpeg" width="384" height="384" loading="lazy" alt=""><figcaption><a href="profiles.html?maker=aditi&amp;work=3">Crochet penguin charm</a></figcaption></figure>
+</div></section></main>
 
-<footer class="site-footer-premium">
-    <div class="footer-main">
-      <div class="footer-brand">
-        <div class="footer-logo-row">
-          <img src="assets/images/kalaakart_logo.png" data-kk-logo alt="CRAFTIFIED logo" loading="lazy" style="height: 60px; width: auto;">
-        </div>
-        <p class="footer-tagline">From Passion to Profession</p>
-        <p class="footer-desc">Buy, sell, rent, and connect with independent makers.</p>
+<footer class="market-end">
+    <div class="market-end-inner">
+      <div class="market-signature">
+        <a href="index.html" aria-label="CRAFTIFIED home"><img src="assets/images/craftified-wordmark.png" data-kk-logo alt="CRAFTIFIED" loading="lazy"></a>
+        <p>Buy, sell, rent and connect with independent makers.</p>
       </div>
-      <div class="footer-links-col">
-        <h4>Quick Links</h4>
-        <div>
-          <a href="index.html">HOME</a>
-          <a href="profiles.html">PROFILES</a>
-          <a href="mentor-booking.html">MENTOR BOOKING</a>
-          <a href="marketplace.html">REUSE SECTION</a>
-          <a href="feedback.html">FEEDBACK</a>
-          <a href="emergency-contacts.html">EMERGENCY</a>
-          <a href="privacy.html">PRIVACY POLICY</a>
-          <a href="terms.html">TERMS</a>
-        </div>
+      <div class="market-links" role="navigation" aria-label="Explore CRAFTIFIED">
+        <h2>Explore</h2>
+        <a href="index.html">Home</a>
+        <a href="marketplace.html" aria-current="page">Marketplace</a>
+        <a href="profiles.html">Makers</a>
+        <a href="mentor-booking.html">Book a mentor</a>
       </div>
-    </div>
-    <div class="footer-bottom">
-      <p>© 2025 CRAFTIFIED. Built for campus communities.</p>
-      <div class="footer-social">
-        <a href="https://instagram.com/kalaakart" target="_blank" rel="noopener" aria-label="Instagram">
-          <svg style="width:20px;height:20px;fill:currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-        </a>
+      <div class="market-links" role="navigation" aria-label="Support and policies">
+        <h2>Help &amp; policies</h2>
+        <a href="feedback.html">Feedback</a>
+        <a href="emergency-contacts.html">Emergency contacts</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms of use</a>
+      </div>
+      <div class="market-colophon">
+        <span>© 2025 CRAFTIFIED</span>
+        <a href="https://instagram.com/kalaakart" target="_blank" rel="noopener"><svg style="width:20px;height:20px;fill:currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg> Instagram ↗</a>
       </div>
     </div>
   </footer>

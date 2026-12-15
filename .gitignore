@@ -8,3 +8,6 @@ Start-KalaaKart.bat
 *.bat
 
 backend/data/*.sqlite*
+
+# Private local creator research and staff review state
+/backend/data/discovery/

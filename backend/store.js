@@ -13,9 +13,11 @@ CREATE TABLE IF NOT EXISTS media(id TEXT PRIMARY KEY, mime TEXT, private INTEGER
 const read = db.prepare('SELECT value FROM records WHERE kind=? AND id=?');
 const list = db.prepare('SELECT value FROM records WHERE kind=? ORDER BY rowid');
 const save = db.prepare('INSERT INTO records VALUES(?,?,?) ON CONFLICT(kind,id) DO UPDATE SET value=excluded.value');
+const remove = db.prepare('DELETE FROM records WHERE kind=? AND id=?');
 function get(kind,id) { const row=read.get(kind,id); return row && JSON.parse(row.value); }
 function all(kind) { return list.all(kind).map(row=>JSON.parse(row.value)); }
 function put(kind,id,value) { save.run(kind,id,JSON.stringify(value)); return value; }
+function del(kind,id) { return remove.run(kind,id).changes>0; }
 function atomic(action) {
   db.exec('BEGIN IMMEDIATE');
   try { const result=action(); db.exec('COMMIT'); return result; }
@@ -32,4 +34,4 @@ function media(input,privateFile=false) {
   const id=crypto.randomUUID(); db.prepare('INSERT INTO media VALUES(?,?,?,?)').run(id,m[1],Number(privateFile),bytes);
   return '/media/'+id;
 }
-module.exports={db,get,all,put,atomic,fail,media};
+module.exports={db,get,all,put,del,atomic,fail,media};

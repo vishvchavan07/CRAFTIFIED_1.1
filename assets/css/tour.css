@@ -1,0 +1,235 @@
+/* The scene always occupies the same space, from the first photograph to WebGL. */
+body section.tour {
+  position:relative;isolation:isolate;min-width:0;max-width:100%;
+  margin:clamp(28px,4vw,58px) 0!important;padding:0!important;overflow:hidden;
+  background:var(--nav-bg);border-radius:22px;color:#fff4e7;
+}
+.tour .tour-stage {
+  position:relative;height:clamp(300px,42vw,60vh);height:clamp(300px,42vw,60svh);
+  overflow:hidden;background:radial-gradient(ellipse at 50% 0,#733c51,#301123);
+}
+.tour-stage canvas,.tour-backup {position:absolute;inset:0;width:100%;height:100%}
+.tour-stage canvas {touch-action:pan-y pinch-zoom;cursor:grab;opacity:0}
+.tour-stage canvas:active {cursor:grabbing}
+.tour.rendered canvas {opacity:1}
+.tour-backup {display:grid;place-items:center;padding:40px 5% 80px;grid-template:100% / 100%}
+.tour .tour-backup img {max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border:7px solid #fff4e7}
+.tour.rendered .tour-backup {visibility:hidden}
+body .tour button {
+  display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:42px;
+  padding:0 13px;background:transparent;color:#fff4e7;border-radius:26px;border:1px solid #fff4e740;
+  font:600 14px var(--font-body);cursor:pointer;
+}
+.tour .tour-options {position:absolute;display:flex;gap:6px;top:14px;right:16px;z-index:2}
+body .tour-options button {background:#301123db}
+body .tour button[data-action=expand] {font-size:23px;padding:0}
+body .tour button:is(:hover,[aria-pressed=true]) {color:var(--plum);background:var(--blush)}
+.tour [hidden],body .tour button[hidden],body .tour.screening .tour-options button:not([data-action=film]) {display:none!important}
+.tour-caption {
+  position:absolute;inset:auto 0 0;padding:52px 3.5% 14px;pointer-events:none;
+  color:#fff4e7;background:linear-gradient(transparent,#1e0a19ad 48%,var(--nav-bg));
+}
+.tour-caption small {display:block;font-size:14px;font-weight:600;color:#ffdbd6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body .tour-caption h2 {font:italic 400 clamp(26px,3vw,46px)/1.12 var(--editorial)!important;margin:5px 0 0!important;max-width:100%;color:white!important;overflow-wrap:anywhere}
+.tour-caption:has(a:not([hidden])) h2 {max-width:68%}
+.tour-caption a {position:absolute;right:3.5%;bottom:12px;color:white!important;pointer-events:auto;text-decoration:underline;text-underline-offset:4px;padding:12px 0}
+.tour .tour-controls {display:flex;align-items:center;gap:8px;padding:5px 3.5% 16px}
+body .tour-controls button[data-action=play] {min-width:74px;background:var(--blush);color:var(--plum)}
+body .tour-controls button:is([data-action=prev],[data-action=next]) {font-size:19px;padding:0}
+body section.tour .tour-controls input[type=range] {
+  flex:1;min-width:28px;width:0;height:42px;min-height:0;appearance:none;cursor:pointer;
+  background:transparent!important;border:0!important;padding:0!important;margin:0 10px;box-shadow:none!important;accent-color:#ffd5dd;
+}
+body .tour-controls input::-webkit-slider-runnable-track {height:4px;border-radius:4px;background:linear-gradient(90deg,#ffd5dd var(--played),#ffffff38 var(--played))!important}
+.tour-controls input::-webkit-slider-thumb {margin-top:-6px}
+.tour-controls output {color:var(--blush);font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+body .tour :focus-visible {outline:2px solid #ffd5dd!important;outline-offset:2px}
+.tour.screening video {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#180b13}
+body .paper-district .cf-heading {flex-wrap:wrap;gap:10px}
+.district-controls {flex-wrap:wrap}
+body section.tour-street {margin:0!important;border-radius:22px 22px 0 0}
+.paper-district .paper-city {border-radius:0 0 22px 22px}
+@media(max-width:720px){
+  .tour .tour-stage {height:clamp(330px,52svh,440px)}
+  body .tour button {padding:0 10px;font-size:13px}
+  .tour .tour-options {top:9px;right:9px;gap:4px}
+  .tour .tour-controls {gap:5px;padding:2px 12px 12px}
+  body .tour-controls button[data-action=play] {min-width:62px}
+  body section.tour .tour-controls input[type=range] {margin:0 4px}
+  .tour-caption {padding:52px 14px 4px}
+  body .tour .tour-caption h2 {max-width:100%;font-size:24px!important}
+  .tour-caption a {position:static;display:inline-block;font-size:14px}
+  .tour-controls output {font-size:12px}
+  .tour-backup {padding:58px 12px 116px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .tour-stage canvas {transition:opacity .32s ease}
+  .tour-backup {transition:visibility 0s .32s}
+  @supports (animation-timeline:view()) {
+    .cf-grid .cf-card,.mk-card,.cf-maker,.cf-studio-grid figure,.cf-explore a,.mentor-card {
+      animation:section-arrival linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 27%;
+    }
+    .tour-stage {animation:studio-arrival linear both;animation-timeline:view();animation-range:entry 0% entry 50%}
+  }
+}
+@keyframes section-arrival {from{opacity:.72;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes studio-arrival {from{clip-path:inset(0 3% 0 round 24px)}to{clip-path:inset(0 round 0)}}
+body section.tour[hidden] {display:none!important}
+@media(prefers-reduced-motion:no-preference) {
+  .cf-category[aria-pressed=true] img,.filter-pill.active,.maker-categories [aria-pressed=true] img {animation:section-select .29s ease-out}
+  .admin-section.active,.cf-step:not([hidden]) {animation:section-open .24s ease-out}
+}
+@keyframes section-select {from{scale:.93}65%{scale:1.04}}
+@keyframes section-open {from{opacity:.65;translate:0 6px}}
+@media(prefers-reduced-motion:no-preference) {
+  .cf-main>.cf-heading h2,.cf-studios .cf-heading h2,.cf-examples h2,.paper-district .cf-heading h2 {
+    transform-origin:left center;
+    animation:chapter-title .38s ease-out;
+  }
+  @supports(animation-timeline:view()) {
+    .cf-main>.cf-heading h2,.cf-studios .cf-heading h2,.cf-examples h2,.paper-district .cf-heading h2 {
+      animation-timeline:view();
+      animation-range:entry 0% cover 18%;
+      animation-fill-mode:both;
+    }
+  }
+  body[data-page=marketplace] .cf-categories,body[data-page=profiles] .maker-tools,
+  .cf-discover,.cf-side [aria-current],.cf-bottom [aria-current] {animation:chapter-title .32s ease-out}
+}
+@keyframes chapter-title {from{opacity:.6;transform:translateX(-7px)}to{opacity:1;transform:none}}
+
+/* Give photographs and multiline captions independent space. */
+.tour:not(.rendered,.screening) .tour-stage {
+  display:grid;grid-template-rows:minmax(0,1fr) auto;
+  min-height:300px;
+}
+.tour:not(.rendered,.screening) .tour-backup {
+  position:relative;grid-row:1;min-height:0;padding:58px 14px 8px;
+}
+.tour:not(.rendered,.screening) .tour-caption {
+  position:relative;grid-row:2;padding-top:10px;background:var(--nav-bg)
+}
+@media(max-width:720px){
+  .tour:not(.screening) .tour-stage {
+    display:grid;height:auto;grid-template-rows:clamp(260px,39svh,360px) auto;
+  }
+  .tour:not(.screening) .tour-stage :is(canvas,.tour-backup) {grid-area:1/1;height:100%}
+  .tour:not(.screening) .tour-caption {
+    position:relative;grid-area:2/1;padding-top:12px;background:var(--nav-bg)
+  }
+  .tour-caption h2 {text-wrap:balance}
+  .tour .tour-options {flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 18px)}
+}
+
+/* Separate the caption from the full scene, including wide artwork. */
+@media(min-width:721px){
+  :is(.tour-street,.tour-story,.tour-gallery):not(.screening) .tour-stage {
+    display:grid;height:auto;grid-template-rows:clamp(310px,40vw,55svh) auto;
+  }
+  :is(.tour-street,.tour-story,.tour-gallery):not(.screening) .tour-stage :is(canvas,.tour-backup) {grid-area:1/1;height:100%}
+  :is(.tour-street,.tour-story,.tour-gallery):not(.screening) .tour-caption {
+    position:relative;grid-area:2/1;padding-top:14px;background:var(--nav-bg);
+  }
+}
+:is(.tour-street,.tour-story,.tour-gallery):not(.screening) .tour-stage canvas {
+  position:relative;min-width:0;min-height:0;align-self:stretch;
+}
+.tour-street .tour-options {z-index:3}
+@media(max-width:720px){
+  .tour:not(.screening) .tour-stage canvas {
+    position:relative;min-width:0;min-height:0;align-self:stretch;
+  }
+}
+
+/* One view at a time. The map retains its own scroll and keyboard navigation. */
+body .paper-district {padding:0!important;margin:32px 0!important}
+.paper-district .cf-heading {margin:0 0 14px}
+.paper-district .scene-switch {display:flex;gap:2px;background:var(--tag-bg);padding:4px;border-radius:28px;max-width:100%}
+.paper-district .scene-switch button {padding:0 clamp(9px,1.4vw,22px);min-height:44px;font-size:clamp(13px,1.2vw,16px);color:var(--ink);border-radius:24px;font-weight:600}
+.paper-district .scene-switch button[aria-pressed=true] {background:var(--nav-bg);color:#fff4f6}
+body .paper-district > :is(.tour,.paper-city) {margin:0!important;border-radius:20px}
+.paper-district .district-controls[hidden],.paper-district .district-controls button[hidden],.paper-district .paper-city[hidden] {display:none!important}
+@media(max-width:600px){
+  .paper-district .scene-switch {width:100%;justify-content:space-between}
+  .paper-district .scene-switch button {flex:auto;padding-inline:5px}
+}
+.paper-district .district-controls select {
+  -webkit-appearance:none;appearance:none;min-height:44px;
+  background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-size:6px 6px;background-position:right 18px center,right 12px center;background-repeat:no-repeat;
+  padding:0 36px 0 14px;
+}
+
+/* Keep the switcher stationary while the two scene layers exchange depth. */
+body .paper-district {position:relative;display:flow-root;isolation:isolate}
+.paper-district.scene-changing {overflow:clip;overflow-anchor:none}
+.paper-district.scene-changing .cf-heading {position:relative;z-index:3}
+body .paper-district > .scene-departing {
+  position:absolute;left:0;width:100%;pointer-events:none;z-index:0
+}
+.paper-district.scene-changing > :is(.tour,.paper-city):not(.scene-departing) {z-index:1}
+.paper-district.scene-changing .tour-stage {animation:none}
+/* Swap the still only once the first 3D frame is ready. A second fade here
+   would superimpose the uncropped portfolio image on its framed version. */
+.paper-district .tour-stage :is(canvas,.tour-backup) {transition:none}
+
+/* Reserve a fixed scroll distance across all three views. The compact map
+   and the taller gallery can exchange places without moving the scroll cuts. */
+.scene-track {display:flow-root;margin:32px 0}
+body .scene-track > .paper-district {margin:0!important}
+@media (prefers-reduced-motion:no-preference) {
+  .scene-track.guided {min-height:450vh;min-height:450svh;overflow-anchor:none}
+  body .scene-track.guided > .paper-district {
+    position:sticky;top:4vh;top:4svh;
+  }
+}
+/* Clip horizontal bleed without turning the body into a second scrollport. */
+body:has(.scene-track.guided) {overflow-x:clip;overflow-y:visible}
+html:has(.scene-track.guided):has(dialog[open]) {overflow:hidden}
+
+.scene-track.guided .district-road {
+  transform-origin:calc(100% - 16px - clamp(91px,10.5cqw,127px)) bottom;
+}
+
+/* One continuous street viewport. The map swaps the caption for the
+   same keyboard-accessible destination list used in the flat fallback. */
+.tour-street.is-map :is(.tour-caption,.tour-controls),.tour-street:not(.is-map) .city-pins,
+.tour-street:not(.rendered) .city-pins {display:none!important}
+body .tour-street.is-map:not(.rendered) .tour-stage {
+  min-height:0;height:1px;overflow:hidden;visibility:hidden
+}
+.tour-street.is-map.rendered .paper-city {background:var(--nav-bg)}
+.tour-street.is-map.rendered .paper-city :is(.city-walker,.district-sky,.map-front),
+.tour-street.is-map.rendered .paper-city::before,.tour-street.is-map.rendered .paper-city::after,
+.tour-street.is-map.rendered .district-road a::before,.tour-street.is-map.rendered .district-road a::after {display:none}
+.tour-street.is-map.rendered .district-road {padding:32px 14px 4px;gap:8px;align-items:center}
+.tour-street.is-map.rendered .district-road .pet-rooftop {
+  top:-26px;left:calc(50% - 15px);width:30px;height:24px
+}
+.tour-street.is-map.rendered .district-road a {
+  display:flex;align-items:center;gap:9px;flex:0 0 auto;min-width:140px;
+  border:1px solid #fff2e633;border-radius:10px;filter:none;padding:5px 12px 5px 5px;
+  background:#ffffff0c;text-decoration:none
+}
+.tour-street.is-map.rendered .district-road a>img {
+  position:static;width:42px;height:42px;border-radius:6px;object-fit:cover;box-shadow:none
+}
+.tour-street.is-map.rendered .district-road a>span{
+  position:static;width:auto;height:auto;background:none;box-shadow:none;animation:none;
+  font:600 14px/1.2 var(--font-body);color:#fff3f5;text-shadow:none
+}
+.tour-street.is-map.rendered .district-road a:is(:hover,[aria-current]){background:var(--blush)}
+.tour-street.is-map.rendered .district-road a:is(:hover,[aria-current]) span{color:var(--plum)}
+.tour-street .city-pins {position:absolute;inset:0;pointer-events:none;z-index:2}
+body .tour-street .city-pins button:not([hidden]){
+  position:absolute;pointer-events:auto;transform:translate(-50%,-100%);
+  min-width:34px;min-height:34px;padding:0;border-radius:50% 50% 50% 7px;
+  background:#fff4e7;color:#321529;border:2px solid white;
+  box-shadow:0 3px 9px #160b1977;font:700 14px/1 var(--font-body);
+}
+body .tour-street .city-pins button:is([aria-pressed=true],:hover):not([hidden]){
+  background:var(--nav-bg);color:var(--blush);border-color:var(--blush);z-index:2
+}
+.tour-street.is-map.rendered .map-route {height:54px}

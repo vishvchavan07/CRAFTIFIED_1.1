@@ -1,0 +1,16 @@
+/* Opt in on public browsing pages only. Leave the theme reveal independent. */
+@supports selector(:active-view-transition-type(browse)) {
+  @view-transition { navigation:auto; types:browse; }
+  html:active-view-transition-type(browse)::view-transition-group(root) {
+    animation-duration:220ms;
+  }
+  html:active-view-transition-type(browse)::view-transition-old(root) {
+    animation:page-recede 155ms ease-in both;
+  }
+  html:active-view-transition-type(browse)::view-transition-new(root) {
+    animation:page-unfold 220ms cubic-bezier(.18,.8,.28,1) both;
+  }
+  html:active-view-transition-type(browse)::view-transition {pointer-events:none}
+}
+@keyframes page-recede {to{opacity:0}}
+@keyframes page-unfold {from{opacity:.15;translate:0 6px}}

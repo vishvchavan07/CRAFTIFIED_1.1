@@ -1,13 +1,171 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Marketplace · CRAFTIFIED</title><link rel="stylesheet" href="/assets/css/styles.css"><script src="/assets/js/branding.js"></script><link rel="stylesheet" href="/assets/css/craftified.css">
-<script defer src="/assets/js/shell.js"></script>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CRAFTIFIED · Discover makers and original work</title>
+  <meta name="description" content="Explore original portfolios, request custom work and shop the local marketplace.">
+  <meta property="og:image" content="/assets/images/iris-paper.webp">
+  <link rel="icon" type="image/png" href="/assets/images/craftified-icon.png">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <script src="/assets/js/branding.js"></script>
+  <link rel="stylesheet" href="/assets/css/craftified.css">
+  <link rel="stylesheet" href="/assets/css/creator-payment.css">
+  <link rel="stylesheet" href="/assets/css/browse-transition.css" media="(prefers-reduced-motion: no-preference)">
+  <script defer src="/assets/js/shell.js"></script>
+  <link rel="stylesheet" href="/assets/css/skills.css">
+  <link rel="stylesheet" href="/assets/css/makers.css">
 </head>
-<body data-page="home"><main class="cf-main"><form class="cf-toolbar" action="marketplace.html"><input type="search" name="q" aria-label="Search listings" placeholder="What are you looking for?">
-<input class="cf-location" name="location" aria-label="Town or neighbourhood" placeholder="Town or neighbourhood"><select name="mode" aria-label="Listing type"><option value="">Buy or rent</option><option value="buy">Buy</option><option value="rent">Rent</option></select><button class="cf-primary">Search</button></form>
-<nav class="cf-categories" aria-label="Categories"><a href="marketplace.html">All items</a><a href="marketplace.html?category=art">Art &amp; craft</a><a href="marketplace.html?category=electronics">Electronics</a><a href="marketplace.html?category=clothing">Clothing</a><a href="marketplace.html?category=formals">Formals</a><a href="marketplace.html?category=manuals">Books</a><a href="marketplace.html?category=lab">Lab gear</a><a href="marketplace.html?category=fest">Fest wear</a></nav>
-<div class="cf-heading"><h1>Latest listings</h1><a class="cf-more" href="marketplace.html">View all →</a></div><div class="cf-grid" id="homeListings"></div>
-<div class="cf-heading"><h2>Maker spotlight</h2><a class="cf-more" href="profiles.html">Meet the makers →</a></div><div class="cf-makers" id="homeMakers"></div>
-<section id="promoted" hidden><div class="cf-heading"><h2>Featured listings</h2></div><div class="cf-grid" id="promotedListings"></div></section>
-<footer class="cf-foot"><a href="emergency-contacts.html">Safety centre</a><a href="safety-report.html">Report a concern</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="feedback.html?target=platform%40kalaakart.edu">Feedback</a></footer></main>
-<script src="/assets/js/data.js"></script><script src="/assets/js/main.js"></script><script src="/assets/js/chatbot.js"></script></body></html>
+<body data-page="home">
+  <main class="cf-main">
+    <div class="cf-cover">
+      <div class="cf-cover-copy">
+        <h2>Their craft.<br><em>Your story.</em></h2>
+        <p>Find a maker for a one-of-a-kind gift.</p>
+        <a href="#homeMakers">Explore makers <span aria-hidden="true">↓</span></a>
+      </div>
+      <picture>
+        <source media="(max-width: 620px), (min-width: 761px) and (max-width: 855px)" srcset="/assets/images/iris-paper-mobile.webp">
+        <img src="/assets/images/iris-paper.webp" width="2079" height="756" fetchpriority="high" alt="">
+      </picture>
+    </div>
+
+    <div class="makers home-directory" id="homeMakers" tabindex="-1">
+      <div class="maker-welcome">
+        <div>
+          <h1>Meet the <em>makers.</em></h1>
+          <p>Explore original work and request a custom piece.</p>
+        </div>
+        <div class="makers-search">
+          <img class="mk-icon" src="/assets/icons/search.svg" alt="">
+          <input id="profileSearch" type="search" list="makerSuggestions" autocomplete="off" placeholder="Search by name, skill or artwork" aria-label="Search by name, skill or artwork">
+          <datalist id="makerSuggestions"></datalist>
+        </div>
+      </div>
+    <div class="maker-tools" id="browseMakers">
+      <div class="maker-categories" id="filterBar" role="group" aria-label="Creative disciplines">
+        <button data-filter="all" aria-pressed="true"><img class="mk-icon" src="/assets/icons/layout-grid.svg" alt="">All makers</button>
+        <button data-filter="art" aria-pressed="false"><img class="mk-icon" src="/assets/icons/paintbrush.svg" alt="">Art & illustration</button>
+        <button data-filter="craft" aria-pressed="false"><img class="mk-icon" src="/assets/icons/scissors.svg" alt="">Handcrafts</button>
+        <button data-filter="writing" aria-pressed="false"><img class="mk-icon" src="/assets/icons/pen-line.svg" alt="">Writing</button>
+        <button data-filter="photo" aria-pressed="false"><img class="mk-icon" src="/assets/icons/camera.svg" alt="">Photo & video</button>
+      </div>
+      <select id="compactDiscipline" aria-label="Creative discipline"></select>
+      <div class="maker-options">
+        <button id="savedMakers" aria-pressed="false" aria-label="Saved makers on this device"><img class="mk-icon" src="/assets/icons/heart.svg" alt=""><span>Saved</span></button>
+        <button id="filterToggle" aria-haspopup="dialog" aria-controls="makerFilters" aria-label="Filters"><img class="mk-icon" src="/assets/icons/sliders-horizontal.svg" alt=""><span>Filters</span><b id="filterCount" hidden></b></button>
+      </div>
+      <dialog id="makerFilters" aria-labelledby="filterTitle">
+        <div class="filter-panel">
+          <div class="filter-heading"><h2 id="filterTitle">Filters</h2><button id="closeFilters" aria-label="Close filters"><img class="mk-icon" src="/assets/icons/x.svg" alt=""></button></div>
+          <label>Skill area<select id="makerDomain"><option value="">All skill areas</option></select></label>
+          <label>Profession<select id="makerProfession"><option value="">All professions</option></select></label>
+          <label>Sort by
+            <select id="makerSort">
+              <option value="">Recommended</option>
+              <option value="price">Lowest starting price</option>
+              <option value="rating">Highest rated</option>
+              <option value="name">Name (A–Z)</option>
+            </select>
+          </label>
+          <label>Maximum starting price (₹)
+            <input type="number" min="0" inputmode="numeric" id="makerMax" aria-describedby="priceError" placeholder="Any price">
+          </label>
+          <span id="priceError" role="alert" hidden></span>
+          <label class="mk-check"><input type="checkbox" id="verifiedOnly">Verified sellers only <span id="verifiedCount"></span></label>
+        </div>
+        <div class="filter-actions"><button type="button" id="clearFilters">Reset</button><button type="button" id="showMakers">Show makers</button></div>
+      </dialog>
+    </div>
+    <div id="makerCount" role="status"></div>
+    <div class="mk-sr" id="saveStatus" role="status"></div>
+    <div id="allProfiles" class="makers-grid"></div>
+      <div class="home-directory-actions">
+        <a href="profiles.html" class="cf-more">Maker directory ↗</a>
+      </div>
+    </div>
+    <div id="exploreSkills" class="skill-section" hidden>
+      <div class="cf-heading"><h2>Explore by <em>skill</em></h2><a class="cf-more" href="profiles.html#browseMakers">All makers →</a></div>
+      <div id="skillTiles"></div>
+      <a class="directory-link" href="profiles.html#creatorSources">Explore the external creator directory →</a>
+    </div>
+
+    <div class="cf-heading">
+      <h2>Marketplace</h2>
+      <a class="cf-more" href="marketplace.html">Browse listings →</a>
+    </div>
+    <form class="cf-search" role="search" action="marketplace.html">
+      <label class="cf-query">
+        <img src="/assets/icons/search.svg" width="21" height="21" alt="">
+        <input type="search" name="q" aria-label="Search listings" placeholder="Search listings">
+      </label>
+      <label class="cf-place">
+        <img src="/assets/icons/map-pin.svg" width="19" height="19" alt="">
+        <input name="location" aria-label="Town or neighbourhood" placeholder="All locations">
+      </label>
+      <select name="mode" aria-label="Listing type">
+        <option value="">Buy or rent</option>
+        <option value="buy">Buy</option>
+        <option value="rent">Rent</option>
+      </select>
+      <button class="cf-primary">Search</button>
+    </form>
+
+    <div class="cf-heading">
+      <h2>Shop by category</h2>
+      <a class="cf-more" href="marketplace.html">View all →</a>
+    </div>
+    <div class="cf-discover" role="navigation" aria-label="Categories">
+      <a href="marketplace.html?category=art"><img src="/assets/images/real-works/sanika_work1.jpeg" width="90" height="90" alt="">Art &amp; craft</a>
+      <a href="marketplace.html?category=electronics"><img src="/assets/images/showcase/electronics.webp" width="90" height="90" alt="">Electronics</a>
+      <a href="marketplace.html?category=home"><img src="/assets/images/showcase/home.webp" width="90" height="90" alt="">Home</a>
+      <a href="marketplace.html?category=clothing"><img src="/assets/images/showcase/clothing.webp" width="90" height="90" alt="">Clothing</a>
+      <a href="marketplace.html?category=formals"><img src="/assets/images/works/blazer.png" width="90" height="90" alt="">Formals</a>
+      <a href="marketplace.html?category=manuals"><img src="/assets/images/works/chem_manual.png" width="90" height="90" alt="">Books</a>
+      <a href="marketplace.html?category=lab"><img src="/assets/images/works/labcoat.png" width="90" height="90" alt="">Lab gear</a>
+      <a href="marketplace.html?category=fest"><img src="/assets/images/showcase/fest.webp" width="90" height="90" alt="">Fest wear</a>
+      <a href="marketplace.html?category=other"><img src="/assets/images/real-works/pratiksha_work3.jpeg" width="90" height="90" alt="">Other</a>
+    </div>
+
+    <div class="cf-heading">
+      <h2>Fresh finds</h2>
+      <a class="cf-more" href="marketplace.html">View all →</a>
+    </div>
+    <div class="cf-grid" id="homeListings"></div>
+    <section id="promoted" hidden>
+      <div class="cf-heading"><h2>Featured listings</h2></div>
+      <div class="cf-grid" id="promotedListings"></div>
+    </section>
+
+    <div class="cf-explore">
+      <a href="profiles.html#imagined-studios">
+        <img src="/assets/icons/skills/art.svg" width="88" height="76" alt="" loading="lazy">
+        <span>Portfolio picks <span aria-hidden="true">↗</span></span>
+      </a>
+      <a href="mentor-booking.html">
+        <img src="/assets/icons/skills/mentors.svg" width="384" height="384" alt="" loading="lazy">
+        <span>Find a mentor <span aria-hidden="true">↗</span></span>
+      </a>
+    </div>
+    <footer class="cf-foot">
+      <a href="emergency-contacts.html">Safety centre</a>
+      <a href="safety-report.html">Report a concern</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="feedback.html?target=platform%40kalaakart.edu">Feedback</a>
+    </footer>
+  </main>
+  <dialog id="makerDialog" aria-labelledby="makerName">
+    <button type="button" class="mk-round maker-close" aria-label="Close portfolio" autofocus><img src="/assets/icons/x.svg" alt=""></button>
+    <div class="maker-detail"></div>
+  </dialog>
+
+  <script src="/assets/js/artwork-viewer.js"></script>
+  <script src="/assets/js/feedback.js"></script>
+  <script src="/assets/js/makers.js"></script>
+  <script src="/assets/js/data.js"></script>
+  <script src="/assets/js/skills.js"></script>
+  <script src="/assets/js/main.js"></script>
+  <script src="/assets/js/chatbot.js"></script>
+</body>
+</html>

@@ -90,12 +90,13 @@
   </style>
 <link rel="stylesheet" href="/assets/css/craftified.css">
 <script defer src="/assets/js/shell.js"></script>
+<link rel="icon" type="image/png" href="/assets/images/craftified-icon.png">
 </head>
 <body data-page="boost">
 
   <header class="navbar">
     <a class="nav-brand" href="index.html">
-        <img src="assets/images/kalaakart_logo.png" data-kk-logo alt="CRAFTIFIED logo" style="height: 45px; width: auto;">
+        <img src="assets/images/craftified-wordmark.png" data-kk-logo alt="CRAFTIFIED logo" style="height: 45px; width: auto;">
     </a>
     <a href="my-profile.html#myListingsContainer">My listings</a>
   </header>
@@ -165,10 +166,10 @@
     
     if (listing) {
       document.getElementById('previewArea').innerHTML = `
-        <img src="${listing.image}" alt="${KKApi.escape(listing.name)}">
+        <img src="${KKApi.escape(listing.image)}" alt="${KKApi.escape(listing.name)}">
         <div>
           <h4>${KKApi.escape(listing.name)}</h4>
-          <span>${listing.price}</span>
+          <span>${KKApi.escape(listing.price)}</span>
         </div>
       `;
     }
@@ -193,6 +194,10 @@
       selectedTier = el.dataset.tier;
       selectedPrice = parseInt(el.dataset.price);
       selectedHours = selectedTier === '24h' ? 24 : (selectedTier === '3d' ? 72 : 168);
+      if (balance >= 500) {
+        btnPoints.disabled = selectedTier !== '24h';
+        btnPoints.textContent = selectedTier === '24h' ? 'Redeem 500 pts for 24h' : 'Points apply to 24h tier only';
+      }
     };
 
     const pay=document.getElementById('btnPay');

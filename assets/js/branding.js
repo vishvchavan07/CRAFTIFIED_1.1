@@ -16,7 +16,24 @@
 (function() {
   'use strict';
 
-  var DEFAULT_LOGO = 'assets/images/kalaakart_logo.png';
+  ['pageswap', 'pagereveal'].forEach(function(ev) {
+    window.addEventListener(ev, function(e) {
+      if (e.viewTransition) {
+        if (ev === 'pagereveal') window.__cfRevealPending = true;
+        e.viewTransition.ready && e.viewTransition.ready.catch(function(){});
+        e.viewTransition.updateCallbackDone && e.viewTransition.updateCallbackDone.catch(function(){});
+        if (e.viewTransition.finished) {
+          e.viewTransition.finished.catch(function(){}).finally(function(){
+            if (ev === 'pagereveal') window.__cfRevealPending = false;
+          });
+        } else if (ev === 'pagereveal') {
+          window.__cfRevealPending = false;
+        }
+      }
+    });
+  });
+
+  var DEFAULT_LOGO = 'assets/images/craftified-wordmark.png';
   var DEFAULT_NAME = 'CRAFTIFIED';
 
   let originalTitle;

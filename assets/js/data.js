@@ -16,9 +16,9 @@ const campusCatalogue = {
       bio: "Gauri creates hand-painted phone covers, colorful paintings, and expressive sketches. Her work feels personal, detailed, and perfect for custom gifts or room decor.",
       hobbies: ["Painting", "Sketching", "Custom phone covers", "Portrait art"],
       gallery: [
-        { title: "Hand-Painted Floral Phone Cover", src: "assets/images/real-works/gauri_work1.jpeg" },
+        { title: "Pencil portrait with sunglasses", src: "assets/images/real-works/gauri_work1.jpeg" },
         { title: "Krishna Inspired Painting", src: "assets/images/real-works/gauri_work2.jpeg" },
-        { title: "Realistic Pencil Portrait", src: "assets/images/real-works/gauri_work3.jpeg" }
+        { title: "Hand-painted tulip phone cover", src: "assets/images/real-works/gauri_work3.jpeg" }
       ],
       review: "\"Her painting work looks clean, thoughtful, and genuinely handmade with care.\"",
       note: "Popular for custom painted accessories, devotional art, and detailed portrait sketches."
@@ -26,25 +26,64 @@ const campusCatalogue = {
     {
       id: "vishv",
       name: "Vishv Chavan",
-      title: "Poetry & Shayari Writer",
-      image: "assets/images/profiles/vishvprofilepicture.jpeg",
-      price: "Custom shayari from Rs 149",
-      email: "vishv.words@craftified.in",
-      location: "Literature club desk",
+      studioBrand: "Perspective Matters",
+      title: "Photographer | Videographer | Cinematographer",
+      image: "assets/images/profiles/vishv_perspective_avatar.jpg",
+      price: "Custom shoots from Rs 149",
+      email: "perspective.matters@craftified.in",
+      location: "Pune · Perspective Matters",
       responseTime: "Usually replies in 4 hours",
       priceRange: { min: 149, max: 699, defaultValue: 299, step: 50 },
       rating: "4.7",
       reviews: 24,
       works: 43,
-      bio: "Vishv writes personal poems and shayari for birthdays, farewells, crush notes, and special occasions. His writing style is emotional, simple, and memorable.",
-      hobbies: ["Poetry", "Shayari", "Letter writing", "Open mic"],
-      gallery: [
-        { title: "Personalized Shayari Note", src: "assets/images/works/vishv_work1.jpeg" },
-        { title: "Farewell Poem Card", src: "assets/images/works/vishv_work2.jpeg" },
-        { title: "Romantic Shayari Letter", src: "assets/images/works/vishv_work3.jpeg" }
+      bio: "Perspective Matters is a creative photography and filmmaking initiative focused on visual storytelling, capturing meaningful moments and presenting everyday subjects through a unique perspective.",
+      story: "One World | Infinite Perspectives — I FRAME MINE! Nature, street, candid portraits, and cinematic documentary frames captured in Pune and cultural journeys including Alandi Yatra 2026.",
+      instagramHandle: "@perspective.matterss",
+      instagramUrl: "https://www.instagram.com/perspective.matterss/",
+      instagramMeta: "595 followers · @perspective.matterss · Pune",
+      customBookings: "Available for customised photography and videography projects based on individual requirements.",
+      hobbies: [
+        "Photography",
+        "Videography",
+        "Cinematography",
+        "Portrait Photography",
+        "Street Photography",
+        "Event Photography",
+        "Documentary Filmmaking",
+        "Creative Photoshoots",
+        "Cinematic Video Shoots",
+        "Instagram Reels",
+        "Visual Storytelling",
+        "Photo and Video Editing",
+        "Creative Composition and Framing"
       ],
-      review: "\"He wrote a farewell shayari for my friend and everyone loved it.\"",
-      note: "Strong choice for personalized lines, event scripts, dedication notes, and emotional message writing."
+      services: [
+        "Individual Photoshoots",
+        "Group Photoshoots",
+        "Event Coverage",
+        "Cinematic Video Shoots",
+        "Short-Form Content Creation",
+        "Creative Reels",
+        "Custom Photography and Videography Projects"
+      ],
+      gallery: [
+        { title: "Mauli’s Melodies — Alandi Yatra 2026 Portrait", src: "assets/images/real-works/vishv_photo1.jpg" },
+        { title: "Surant Vitthal, Manaat Mauli — Veena Portrait", src: "assets/images/real-works/vishv_photo2.jpg" },
+        { title: "Timeless Devotion — Alandi Yatra 2026 Candid", src: "assets/images/real-works/vishv_photo3.jpg" },
+        { title: "Niragas Anand — Innocent Joy (Childhood Portrait)", src: "assets/images/real-works/vishv_photo4.jpg" },
+        { title: "Sadhya Bhetitahi Milte Samadhan — Candid Street", src: "assets/images/real-works/vishv_photo5.jpg" },
+        { title: "Sadhepanatch Khari Shaan — Elder Portrait", src: "assets/images/real-works/vishv_photo6.jpg" },
+        { title: "Watevarchi Hi Chaal — Path of Peace", src: "assets/images/real-works/vishv_photo7.jpg" },
+        { title: "Waricha Mauli — Peacock Feather Mukut Portrait", src: "assets/images/real-works/vishv_photo8.jpg" },
+        { title: "Sevechi Wari, Bhavnechi Yatra — Alandi Yatra 2026", src: "assets/images/real-works/vishv_photo9.jpg" },
+        { title: "Vitthal-Rakhumai — Festival Sanctuary", src: "assets/images/real-works/vishv_photo10.jpg" },
+        { title: "Solar Halo — Experimental Film Silhouette", src: "assets/images/real-works/vishv_photo11.jpg" },
+        { title: "Visarjan — Ganpati Immersion in Rose Petals", src: "assets/images/real-works/vishv_photo12.jpg" },
+        { title: "Photo Wall — Instagram @perspective.matterss", src: "assets/images/real-works/vishv_instagram_wall.jpg" }
+      ],
+      review: "\"He captures genuine expressions and turns everyday moments into cinematic visual stories.\"",
+      note: "Perspective Matters photo wall and custom photography, event coverage, and cinematic reel shoots."
     },
     {
       id: "aditi",
@@ -62,9 +101,9 @@ const campusCatalogue = {
       bio: "Aditi makes adorable crochet and wool creations that feel perfect for gifting. Her small handmade pieces are cute, memorable, and very student-friendly in pricing.",
       hobbies: ["Knitting", "Crochet", "Handmade gifts", "Wool accessories"],
       gallery: [
-        { title: "Crochet Penguin Charm", src: "assets/images/real-works/aditi_work1.jpeg" },
+        { title: "Handmade crochet bow", src: "assets/images/real-works/aditi_work1.jpeg" },
         { title: "Mini Crochet Rose Bouquet", src: "assets/images/real-works/aditi_work2.jpeg" },
-        { title: "Handmade Crochet Bow", src: "assets/images/real-works/aditi_work3.jpeg" }
+        { title: "Crochet penguin charm", src: "assets/images/real-works/aditi_work3.jpeg" }
       ],
       review: "\"The crochet pieces looked super neat and made such a cute personalized gift.\"",
       note: "Best suited for handmade charms, crochet flowers, bows, and small custom gift pieces."
@@ -87,9 +126,9 @@ const campusCatalogue = {
       bio: "Samyak edits polished personalized videos with sharp transitions, music sync, and clean storytelling. He also clicks standout portrait photos for profiles, events, and memories.",
       hobbies: ["Video editing", "Photography", "Portrait shoots", "Reels"],
       gallery: [
-        { title: "Street Moment Video Frame", src: "assets/images/real-works/samyak_work_1.jpeg" },
+        { title: "Portrait by a window", src: "assets/images/real-works/samyak_work_1.jpeg" },
         { title: "Personal Edit Still", src: "assets/images/real-works/samyak_work_2.jpeg" },
-        { title: "Cinematic Portrait Capture", src: "assets/images/real-works/samyak_work3.jpeg" }
+        { title: "Street scene", src: "assets/images/real-works/samyak_work3.jpeg" }
       ],
       review: "\"The birthday edit looked professional and he delivered faster than expected.\"",
       note: "Ideal for birthday edits, college event recap videos, cinematic portraits, and social media packages."
@@ -110,9 +149,9 @@ const campusCatalogue = {
       bio: "Pratiksha creates customized resin keychains with preserved flowers, shimmer details, and alphabet designs. Her products feel premium, aesthetic, and perfect for gifting.",
       hobbies: ["Resin art", "Keychains", "Pressed flowers", "Custom initials"],
       gallery: [
-        { title: "Golden Resin Initial Keychain", src: "assets/images/real-works/pratiksha_work1.jpeg" },
-        { title: "Pressed Rose Crystal Letters", src: "assets/images/real-works/pratiksha_work2.jpeg" },
-        { title: "Floral Resin Alphabet Charm", src: "assets/images/real-works/pratiksha_work3.jpeg" }
+        { title: "Floral resin initial S", src: "assets/images/real-works/pratiksha_work1.jpeg" },
+        { title: "Pressed flower keychains", src: "assets/images/real-works/pratiksha_work2.jpeg" },
+        { title: "Gold resin initial A", src: "assets/images/real-works/pratiksha_work3.jpeg" }
       ],
       review: "\"The resin finish looked beautiful and the custom initials felt really premium.\"",
       note: "Strong choice for personalized keychains, resin keepsakes, and customized letter gifts."
@@ -133,9 +172,9 @@ const campusCatalogue = {
       bio: "Sanika creates fine-line black ink artwork, devotional designs, and decorative illustrations with strong pattern detail. Her pieces are ideal for wall art, gifts, and custom decor.",
       hobbies: ["Mandala art", "Pen drawing", "Devotional art", "Pattern design"],
       gallery: [
-        { title: "Pattern Letter Artwork", src: "assets/images/real-works/sanika_work1.jpeg" },
-        { title: "Detailed Mandala Krishna Art", src: "assets/images/real-works/sanika_work2.jpeg" },
-        { title: "Decorative Flute Illustration", src: "assets/images/real-works/sanika_work3.jpeg" }
+        { title: "Peacock pen illustration", src: "assets/images/real-works/sanika_work1.jpeg" },
+        { title: "Trident mandala", src: "assets/images/real-works/sanika_work2.jpeg" },
+        { title: "Elephant and floral motifs", src: "assets/images/real-works/sanika_work3.jpeg" }
       ],
       review: "\"Her line work is very precise and the final drawing looks elegant and professional.\"",
       note: "Ideal for mandala drawings, pen art commissions, devotional designs, and decorative custom sketches."
@@ -150,7 +189,7 @@ const campusCatalogue = {
       rating: "4.9",
       freeOption: "Matches your syllabus",
       availableDays: ["Mon","Wed","Fri"],
-      image: "assets/images/profiles/aditya.png",
+      image: "",
       description: "Cleared SPPU Physics with 9.2 CGPA — I'll help you do the same. Handles Doubt Solving, Exam Revision."
     },
     {
@@ -161,7 +200,7 @@ const campusCatalogue = {
       rating: "4.8",
       freeOption: "Free draft available",
       availableDays: ["Tue","Thu","Sat"],
-      image: "assets/images/profiles/riya.png",
+      image: "",
       description: "Specializes in C++ and Data Structures. Will help you clear all lab practicals and assignments."
     },
     {
@@ -172,7 +211,7 @@ const campusCatalogue = {
       rating: "5.0",
       freeOption: "First session free",
       availableDays: ["Mon","Tue","Thu"],
-      image: "assets/images/profiles/samyak_mentor.png",
+      image: "",
       description: "Master of integration and differentiation. I provide step-by-step notes for all M1/M2 topics."
     },
     {
@@ -183,7 +222,7 @@ const campusCatalogue = {
       rating: "4.7",
       freeOption: "Drafting sheets included",
       availableDays: ["Wed","Fri","Sat"],
-      image: "assets/images/profiles/pratiksha_mentor.png",
+      image: "",
       description: "Struggling with projections? I'll help you master Engineering Graphics with easy shortcuts."
     },
     {
@@ -194,7 +233,7 @@ const campusCatalogue = {
       rating: "4.9",
       freeOption: "Group discounts",
       availableDays: ["Mon","Wed","Sat"],
-      image: "assets/images/profiles/ishan.png",
+      image: "",
       description: "Expert in M3 and Signal Processing. Simplified methods for complex university problems."
     },
     {
@@ -205,7 +244,7 @@ const campusCatalogue = {
       rating: "4.6",
       freeOption: "Completely Free",
       availableDays: ["Tue","Thu","Fri"],
-      image: "assets/images/profiles/ananya.png",
+      image: "",
       description: "Passionate about Basic Electronics. Helping juniors for free as part of the peer club."
     }
   ],

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 110" fill="#44152f">
+  <title>CRAFTIFIED brush mark</title>
+  <mask id="bristles">
+    <path fill="white" d="M0 0H110V110H0Z"/>
+    <g fill="none" stroke="black" stroke-linecap="round">
+      <path d="M9 65Q31 27 71 10M22 74Q35 46 68 25M35 100Q64 97 97 68" stroke-width="1.6" stroke-dasharray="11 2 3 1 19 3"/>
+      <path d="M13 59Q54 9 85 8M32 49Q60 19 82 15M11 93L9 88M30 96Q54 97 81 77" stroke-width="1" stroke-dasharray="3 1 5 3 15 4"/>
+    </g>
+  </mask>
+  <g mask="url(#bristles)">
+  <path d="M70 50Q85 31 87 21C74 15 40 45 29 68Q22 81 24 91C34 98 64 88 93 62L80 76 88 71Q66 91 43 97C63 93 79 81 100 64L91 74 95 72Q58 105 32 105L36 107C26 107 17 104 14 99L15 102Q5 93 4 85L6 87C-6 57 53 2 86 4L81 2Q96 2 101 11L101 9Q111 19 101 33L103 29 96 38 97 35 81 44 86 39Z"/>
+  <path d="M3 72Q8 46 46 18L30 32Q66 0 88 2Q54 5 17 48L20 43ZM11 50Q25 28 61 10Q33 22 11 50M24 86Q27 64 54 41Q29 65 24 86M31 92Q59 91 90 64Q65 88 31 92M54 101L70 94 62 99ZM79 87L107 60 100 69 103 68ZM61 86L95 60 84 70ZM85 62L106 45 98 54Z"/>
+  <g fill="none" stroke="#44152f" stroke-linecap="round">
+    <path d="M2 62Q17 29 55 12M32 98Q67 94 102 58M59 103Q81 91 95 78M42 105L52 103M81 40Q96 30 97 21" stroke-width="1.15" stroke-dasharray="7 2 10 1 2 3"/>
+    <path d="M30 31Q53 7 81 1M29 68Q55 29 83 21M54 83Q79 70 100 52M70 93Q96 76 108 57" stroke-width=".9"/>
+  </g>
+  </g>
+</svg>

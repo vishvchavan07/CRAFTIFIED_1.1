@@ -17,7 +17,7 @@
     {
       keywords: ['safe', 'meetup', 'safety', 'zone', 'place', 'where to meet', 'exchange'],
       question: 'Where are the safe meetup zones?',
-      answer: 'Meet during opening hours in a staffed public area. Confirm suitable locations with campus reception. Never meet in private residences or off-campus dorm rooms.'
+      answer: 'Meet during opening hours in a staffed public area. Avoid private residences and isolated meeting spots.'
     },
     {
       keywords: ['phone', 'number', 'whatsapp', 'insta', 'personal', 'limit', 'rules', 'contact'],
@@ -214,9 +214,10 @@
     const launcher = document.createElement('button');
     launcher.id = 'kkChatbotWidget';
     launcher.className = 'kk-chatbot-launcher';
-    launcher.setAttribute('aria-label', 'Open campus assistant');
+    launcher.setAttribute('aria-label', 'Open CRAFTIFIED assistant');
     launcher.innerHTML = '<span>Marketplace Guide</span>';
-    document.body.appendChild(launcher);
+    const guideSlot=document.querySelector('.market-end .market-signature');
+    (guideSlot || document.body).appendChild(launcher);
 
     // Chat modal
     const modal = document.createElement('div');
@@ -258,6 +259,7 @@
       modal.classList.toggle('open');
       if (modal.classList.contains('open')) {
         chatInput.focus();
+        modal.dispatchEvent(new Event('cf:panel-open', {bubbles:true}));
       }
     });
 
@@ -322,7 +324,7 @@
         if (bestMatch && bestScore > 0) {
           appendBotMsg(bestMatch.answer);
         } else {
-          appendBotMsg("I specialize in CRAFTIFIED campus policies, verified seller applications, mentor bookings, safe meetup zones, and ad boosts. Try asking one of the recommended topics above or check our Emergency and Safety pages.");
+          appendBotMsg("I specialize in CRAFTIFIED marketplace policies, verified seller applications, mentor bookings, safe meetup zones, and ad boosts. Try asking one of the recommended topics above or check our Emergency and Safety pages.");
         }
       }, 350);
     });

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="220 213 188 192" fill="var(--plum,#361328)">
+  <style>
+    .foot {transform-origin:319px 316px;animation:stride .76s linear infinite}
+    .rear {animation-delay:-.38s}
+    .head {animation:var(--pet-bob,bounce) .19s ease-in-out infinite alternate}
+    .eyes {transform-origin:320px 289px;animation:blink 2s linear infinite}
+    @keyframes stride {0%,100%{transform:rotate(-28deg)}25%{transform:translateY(-8px)}50%{transform:rotate(28deg)}75%{transform:translateY(-20px) rotate(10deg)}}
+    @keyframes bounce {to{transform:translateY(-7px)}}
+    @keyframes blink {0%,70%,79%,100%{transform:scaleY(1)}75%{transform:scaleY(.08)}}
+    @media(prefers-reduced-motion:reduce){.foot,.head,.eyes{animation:none}}
+  </style>
+  <g id="mascot" fill="var(--plum,#361328)" stroke="var(--plum,#361328)" stroke-width="9" paint-order="stroke">
+    <g display="var(--pet-walk,inline)" class="foot rear">
+      <path d="M307 319h7v47h-7z"/>
+      <path d="M301 386v-24h23v8q28-7 27 16Z M301 389h50v5h-50Z"/>
+    </g>
+    <g display="var(--pet-walk,inline)" class="foot">
+      <path d="M324 319h7v47h-7z"/>
+      <path d="M317 386v-24h23v8q28-7 27 16Z M317 389h50v5h-50Z"/>
+    </g>
+    <g class="head" fill="var(--pet-coat,#ffd5dd)">
+      <path d="M299 258C304 248 281 231 296 225C316 218 302 258 323 256C335 256 335 235 344 237C350 239 335 257 346 260C356 265 373 236 383 247C390 258 356 258 360 278C364 294 394 271 395 285C396 296 365 287 365 301C365 310 381 309 376 316C372 320 349 302 343 323C338 348 319 322 305 334C296 345 278 354 284 338C293 316 274 322 265 330C236 351 233 319 268 308C279 302 269 292 256 293C242 294 228 295 234 280C243 261 271 288 277 274C281 266 259 262 266 252C277 241 289 275 299 258Z"/>
+      <g display="var(--pet-curious,none)" fill="var(--plum,#361328)" stroke="none">
+        <ellipse cx="305" cy="292" rx="17" ry="20" fill="white"/>
+        <ellipse cx="340" cy="284" rx="16" ry="19" fill="white"/>
+        <circle cx="312" cy="299" r="9"/><circle cx="346" cy="291" r="9"/>
+        <ellipse cx="325" cy="316" rx="6" ry="7"/>
+      </g>
+      <g display="var(--pet-wink,none)" fill="var(--plum,#361328)" stroke="none">
+        <ellipse cx="340" cy="285" rx="15" ry="20" fill="white"/>
+        <circle cx="345" cy="291" r="9"/>
+        <path d="M292 287l20 6-18 9M315 312q13 12 24-4" fill="none" stroke="var(--plum,#361328)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g display="var(--pet-stars,none)" fill="var(--plum,#361328)" stroke="none">
+        <path d="M305 271l6 13 14 3-12 10 3 14-12-7-14 7 4-15-11-11 15-1Z M342 262l6 13 14 3-12 10 3 14-12-7-14 7 4-15-11-11 15-1Z"/>
+        <path d="M315 312l25-5q-7 27-25 5"/>
+      </g>
+      <g display="var(--pet-love,none)" stroke="none" fill="var(--mulberry,#772348)">
+        <path d="M303 306C259 283 297 266 303 282C314 262 340 284 303 306M343 295C300 271 337 255 343 271C353 251 380 273 343 295M308 311L338 304Q332 334 308 311"/>
+      </g>
+      <g display="var(--pet-sleep,none)" fill="none" stroke-width="7" stroke-linecap="round">
+        <path d="M287 290q10 19 25 0M328 282q11 16 24-4"/>
+        <ellipse cx="324" cy="312" rx="6" ry="8"/>
+      </g>
+      <g display="var(--pet-joy,none)" fill="var(--plum,#361328)" stroke="none">
+        <path d="M289 297q10-25 23-4M328 286q9-24 23-5" fill="none" stroke="var(--plum,#361328)" stroke-width="8" stroke-linecap="round"/>
+        <path d="M305 308l37-8q-7 40-37 8"/>
+        <path d="M316 318q6-10 19-5-8 13-19 5" fill="var(--blush,#ffd5dd)"/>
+      </g>
+      <g display="var(--pet-walk,inline)" class="eyes" fill="var(--plum,#361328)" stroke="none">
+        <ellipse cx="308" cy="294" rx="14" ry="18" fill="#fff6dd" transform="rotate(18 308 294)"/>
+        <ellipse cx="337" cy="284" rx="13" ry="17" fill="#fff6dd"/>
+        <g style="transform:translate(var(--look-x,5px),var(--look-y,-6px))">
+          <circle cx="308" cy="294" r="6"/><circle cx="337" cy="284" r="6"/>
+        </g>
+      </g>
+    </g>
+    <g stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="var(--blush,#ffd5dd)">
+      <g display="var(--pet-rain,none)">
+        <path d="M389 227v98" fill="none"/>
+        <path d="M232 232Q303 107 408 217q-25-9-38 8-19-13-40 4-21-13-39 5-30-14-59-2Z"/>
+        <path d="M291 234q6-43 24-56 37 9 55 47" fill="none"/>
+      </g>
+      <g display="var(--pet-search,none)">
+        <path d="M361 305l31 39" fill="none" stroke-width="14"/>
+        <circle cx="343" cy="284" r="31" fill="#fff3" stroke-width="8"/>
+      </g>
+      <path display="var(--pet-letter,none)" d="M275 321h98v62h-98ZM276 322l49 37 47-37"/>
+      <path display="var(--pet-book,none)" d="M257 312q35-6 65 15 28-23 67-18v64q-38-3-67 13-30-16-65-10ZM322 327v59"/>
+    </g>
+    <g display="var(--pet-parcel,none)" stroke-width="6" stroke-linejoin="round">
+      <path d="M264 327l50-9 51 9v58l-51 12-50-12Z" fill="var(--blush,#ffd5dd)"/>
+      <path d="M264 327l50 12 51-12m-51 12v58" fill="none"/>
+      <path d="M282 324l53 11v18l10-3v-18l-52-10Z"/>
+    </g>
+  </g>
+</svg>

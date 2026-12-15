@@ -7,7 +7,7 @@ const path=require('node:path');
 const {spawn}=require('node:child_process');
 const {once}=require('node:events');
 const {createServer}=require('node:net');
-const jpeg='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/aO0AAAAASUVORK5CYII=';
+const jpeg='data:image/jpeg;base64,'+fs.readFileSync(path.join(__dirname,'../assets/images/works/Phonecoverpainting.jpeg')).toString('base64');
 test('Independent users share approved listings, conversations, requests and reviews across restarts',async t=>{
  const probe=createServer().listen(0,'127.0.0.1');await once(probe,'listening');const port=probe.address().port;await new Promise(resolve=>probe.close(resolve));
  const base='http://127.0.0.1:'+port,dir=fs.mkdtempSync(path.join(os.tmpdir(),'kk-test-'));let proc;
@@ -20,7 +20,7 @@ test('Independent users share approved listings, conversations, requests and rev
  t.after(async()=>{await stop();fs.rmSync(dir,{recursive:true,force:true});});await start();
  function client(){
   let cookie='';
-  return {async post(route,body,status=200){
+  return {get(path){return fetch(base+path,{headers:{Cookie:cookie}});},async post(route,body,status=200){
     const r=await fetch(base+'/api/'+route,{method:'POST',headers:{'Content-Type':'application/json',Cookie:cookie},body:JSON.stringify(body)});
     const data=await r.json();assert.equal(r.status,status,route+' '+JSON.stringify(data));const c=r.headers.getSetCookie();if(c.length)cookie=c[0].split(';')[0];return data;
   },async state(page){const html=await (await fetch(base+'/'+page,{headers:{Cookie:cookie}})).text();return JSON.parse(html.match(/id="kk-state">([^<]+)<\/script>/)[1]);}};
@@ -74,7 +74,25 @@ test('Independent users share approved listings, conversations, requests and rev
  await buyer.post('chat/send',{threadId:thread.id,text:'Send an email to me@example.com'},400);
  const feedback={listingId:item.id,targetEmail:s.email,rating:5,review:'Helpful seller'};
  await buyer.post('feedback',feedback);await buyer.post('feedback',feedback,409);
- const request=await buyer.post('bookings',{kind:'creator',key:s._id,budget:'Rs 200'});
+ const commission={kind:'creator',key:s._id,budget:'Rs 200'};
+ await buyer.post('bookings',{...commission,preferredDate:'2000-01-01'},400);
+ await buyer.post('bookings',{...commission,referenceImage:'data:text/plain;base64,YQ=='},400);
+ const request=await buyer.post('bookings',{...commission,brief:'Blue flowers',preferredDate:'2099-01-01',referenceImage:jpeg});
+ const referencePath='/api/bookings/'+request.id+'/reference';
+ const stranger=client();
+ await stranger.post('auth/login',{email:'personal@example.com',password:signup.password});
+ for(const visitor of [guest,stranger]){
+   assert.equal((await visitor.get(referencePath)).status,404);
+   assert.equal((await visitor.get(request.reference)).status,404);
+   assert.deepEqual((await visitor.state('profiles.html')).kk_bookings,[]);
+ }
+ for(const viewer of [buyer,seller,staff]){
+   const photo=await viewer.get(referencePath);
+   assert.equal(photo.status,200);
+   assert.equal(photo.headers.get('cache-control'),'private, no-store');
+   assert.equal(Buffer.from(await photo.arrayBuffer()).toString('base64'),jpeg.split(',')[1]);
+ }
+ assert.equal((await seller.state('my-profile.html')).kk_bookings[0].brief,'Blue flowers');
  await seller.post('bookings/status',{id:request.id,status:'Accepted'});
  assert.equal((await buyer.state('my-profile.html')).kk_bookings[0].status,'Accepted');
  const mentor=await buyer.post('bookings',{kind:'mentor',key:'Aditya Verma'});await staff.post('bookings/status',{id:mentor.id,status:'Accepted'});
@@ -86,4 +104,30 @@ test('Independent users share approved listings, conversations, requests and rev
  await stop();await start();assert.equal((await buyer.state('chat.html')).kk_chats[0].messages.length,2);
  await seller.post('auth/logout',{});await seller.post('auth/login',{email:s.email,password:'wrong'},401);await seller.post('auth/login',{email:s.email,password:signup.password});
  assert.equal((await seller.state('my-profile.html')).kk_current_user.pointsBalance,190);
+ assert.ok((await staff.state('admin.html')).kk_auth_log.some(l=>l.event==='login_failed'&&l.email===s.email&&l.attempts>=1));
+ // Regression checks for bio-only edits, malformed Origin, rejected listings, booking feedback, upgrades and moderation
+ const badOrigin=await fetch(base+'/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json',Origin:'null'},body:JSON.stringify({email:s.email,password:'x'})});
+ assert.equal(badOrigin.status,403);
+ await seller.post('boost/verify',{razorpay_order_id:'o',razorpay_payment_id:'p',razorpay_signature:'0'.repeat(64)},503);
+ const bioEdit=await seller.post('profile/me',{bio:'Updated bio only'});
+ assert.equal(bioEdit.user.bio,'Updated bio only');
+ assert.ok(!bioEdit.pending);
+ const rejFlagged=await seller.post('listings',{...itemData,name:'Rejected Item',imageFlags:['uniform_color']});
+ await staff.post('admin/review',{id:rejFlagged.item.id,action:'rejected',note:'Blurry photo'});
+ const sellerState=await seller.state('my-profile.html');
+ assert.equal(sellerState.kk_current_user.pointsBalance,190);
+ assert.equal(sellerState.kk_user_listings.find(i=>i.id===rejFlagged.item.id).reviewStatus,'rejected');
+ const updated=await seller.post('listings/update',{id:item.id,buyPrice:350});
+ assert.equal(updated.item.buyPrice,350);
+ await seller.post('listings/delete',{id:rejFlagged.item.id});
+ assert.ok(!(await seller.state('my-profile.html')).kk_user_listings.some(i=>i.id===rejFlagged.item.id));
+ await buyer.post('feedback',{listingId:request.id,targetEmail:s.email,rating:5,review:'Great commission'});
+ assert.equal((await seller.state('my-profile.html')).kk_current_user.pointsBalance,210);
+ const up=await buyer.post('account/upgrade-seller',{bio:'Upgraded seller',portfolioImages:[{data:jpeg,flags:['uniform_color']}],idVerification:{file:{data:jpeg,type:'image/jpeg',name:'id.jpg'}}});
+ assert.ok(up.user.roles.includes('seller'));
+ const q=(await staff.state('admin.html')).kk_review_queue.find(entry=>entry.email===up.user.email);
+ assert.ok(q.flags.some(f=>f.flag==='uniform_color'));
+ const mod=require('../assets/js/moderation');
+ assert.equal(mod.checkMessage('Jacket has a snap button').ok,true);
+ assert.equal(mod.checkMessage('add me on snap').ok,false);
 });

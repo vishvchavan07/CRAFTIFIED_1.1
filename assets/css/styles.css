@@ -1009,7 +1009,7 @@ body.lightbox-open {
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .filter-pill.active {
@@ -3021,7 +3021,7 @@ article .button {
 
 /* --- 10. MICRO-INTERACTIONS & POLISH --- */
 a, button, .card, .profile-card, .mentor-card, .market-card, .filter-pill, .mkt-pill {
-    transition: all 0.2s ease !important;
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 #backToTop {
@@ -3042,7 +3042,7 @@ a, button, .card, .profile-card, .mentor-card, .market-card, .filter-pill, .mkt-
 .scroll-reveal {
     opacity: 0;
     transform: translateY(20px);
-    transition: all 0.6s ease;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .scroll-reveal.animated {
     opacity: 1 !important;
@@ -3054,7 +3054,7 @@ a, button, .card, .profile-card, .mentor-card, .market-card, .filter-pill, .mkt-
    ========================================================================== */
 
 /* PROBLEM 1: NAVBAR ALIGNMENT */
-nav:not(.cf-categories,.cf-bottom,.cf-side nav), .navbar, header:not(.cf-top) {
+nav:not(.cf-categories,.cf-bottom,.cf-side nav,.account-jumps,.cf-tabs,.mentor-results), .navbar, header:not(.cf-top,.cf-pay-hero,.cf-pay-topbar) {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -3130,7 +3130,7 @@ nav:not(.cf-categories,.cf-bottom,.cf-side nav), .navbar, header:not(.cf-top) {
 @media (max-width: 768px) {
   .nav-links { display: none !important; }
   .nav-hamburger { display: block !important; }
-  nav:not(.cf-categories,.cf-bottom,.cf-side nav), .navbar, header:not(.cf-top) { padding: 0 20px !important; }
+  nav:not(.cf-categories,.cf-bottom,.cf-side nav,.account-jumps,.cf-tabs,.mentor-results), .navbar, header:not(.cf-top,.cf-pay-hero,.cf-pay-topbar) { padding: 0 20px !important; }
 }
 
 /* PROBLEM 2: PROFILE CARDS ALIGNMENT */
@@ -3525,7 +3525,7 @@ body {
   font-weight: 700 !important;
   font-size: 0.9rem !important;
   text-decoration: none !important;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
   white-space: nowrap !important;
   
   height: 42px !important; /* Fixed height for alignment */
@@ -3653,7 +3653,7 @@ section.container {
 }
 
 /* NAVBAR OVERRIDES */
-nav:not(.cf-categories,.cf-bottom,.cf-side nav), .navbar, header:not(.cf-top) {
+nav:not(.cf-categories,.cf-bottom,.cf-side nav,.account-jumps,.cf-tabs,.mentor-results), .navbar, header:not(.cf-top,.cf-pay-hero,.cf-pay-topbar) {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -3691,7 +3691,7 @@ nav:not(.cf-categories,.cf-bottom,.cf-side nav), .navbar, header:not(.cf-top) {
 @media (max-width: 768px) {
   .nav-hamburger { display: block !important; }
   .nav-links { display: none !important; }
-  nav:not(.cf-categories,.cf-bottom,.cf-side nav), .navbar, header:not(.cf-top) { padding: 0 20px !important; }
+  nav:not(.cf-categories,.cf-bottom,.cf-side nav,.account-jumps,.cf-tabs,.mentor-results), .navbar, header:not(.cf-top,.cf-pay-hero,.cf-pay-topbar) { padding: 0 20px !important; }
 }
 
 /* ─── MCARD OVERRIDES (MENTOR CARDS) ─── */
@@ -3866,7 +3866,7 @@ nav:not(.cf-categories,.cf-bottom,.cf-side nav), .navbar, header:not(.cf-top) {
   font-size: 14px !important;
   font-weight: 700 !important;
   
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
   outline: none !important;
   box-shadow: none !important;
   text-transform: none !important;
@@ -3963,7 +3963,7 @@ select#sortSelect {
   animation: floatAround 6s ease-in-out infinite;
   animation-delay: var(--delay);
   pointer-events: auto;
-  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease;
 }
 
 .floating-item img {
@@ -4058,7 +4058,7 @@ button:active, .button:active, .btn-primary:active {
    ─────────────────────────────────────────────────────────── */
 
 /* RESPONSIVE FIX: Navbar layout base — desktop default */
-nav:not(.cf-categories,.cf-bottom,.cf-side nav), .navbar, header:not(.cf-top) {
+nav:not(.cf-categories,.cf-bottom,.cf-side nav,.account-jumps,.cf-tabs,.mentor-results), .navbar, header:not(.cf-top,.cf-pay-hero,.cf-pay-topbar) {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -4843,17 +4843,20 @@ article, .card, .profile-card, .mentor-card, .market-card,
 /* FLOATING WHATSAPP BUTTON */
 .wa-floating-btn {
   position: fixed;
-  bottom: 80px;
+  bottom: calc(84px + env(safe-area-inset-bottom));
   right: 16px;
-  width: 52px; height: 52px;
+  width: 44px; height: 44px;
   background: #25D366;
   border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 4px 16px rgba(37,211,102,0.35);
-  z-index: 999;
+  z-index: 88;
   text-decoration: none;
   transition: transform 0.2s;
   overflow: hidden;
+}
+body:has(.cf-detail,.cf-gallery) .wa-floating-btn {
+  display: none !important;
 }
 .wa-floating-btn:hover {
   transform: scale(1.05);

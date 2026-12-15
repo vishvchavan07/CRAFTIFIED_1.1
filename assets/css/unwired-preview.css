@@ -1,0 +1,148 @@
+/* Unwired Seller Registration & Instant Display Showcase (Client-Only, DB Unwired) */
+
+.cf-unwired-banner {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px dashed var(--accent);
+  background: var(--tag-bg);
+  color: var(--ink);
+}
+
+.cf-unwired-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+.cf-unwired-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--mulberry);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.cf-unwired-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--tag-bg);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.cf-unwired-banner p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.cf-unwired-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.cf-unwired-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 8px 15px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font: 650 14px var(--font-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.cf-unwired-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.cf-unwired-btn.is-primary {
+  background: var(--mulberry);
+  border-color: var(--mulberry);
+  color: #ffffff;
+}
+
+.cf-unwired-btn.is-primary:hover {
+  background: var(--plum);
+  border-color: var(--plum);
+  color: #ffffff;
+}
+
+.cf-unwired-btn.is-danger {
+  color: #b91c1c;
+  border-color: #dc262644;
+}
+
+[data-cf-mode="dark"] .cf-unwired-btn.is-danger {
+  color: #fca5a5;
+}
+
+.cf-unwired-submit-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.cf-unwired-submit-row > button {
+  flex: 1 1 220px;
+}
+
+.cf-unwired-quick-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.cf-unwired-quick-form label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cf-unwired-quick-form input,
+.cf-unwired-quick-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.cf-unwired-notice-bar {
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}

@@ -125,12 +125,13 @@
   </style>
 <link rel="stylesheet" href="/assets/css/craftified.css">
 <script defer src="/assets/js/shell.js"></script>
+<link rel="icon" type="image/png" href="/assets/images/craftified-icon.png">
 </head>
 <body data-page="chat">
 
   <header class="navbar">
     <a class="nav-brand" href="index.html">
-        <img src="assets/images/kalaakart_logo.png" data-kk-logo alt="CRAFTIFIED logo" style="height: 45px; width: auto;">
+        <img src="assets/images/craftified-wordmark.png" data-kk-logo alt="CRAFTIFIED logo" style="height: 45px; width: auto;">
     </a>
     <div class="nav-links">
         <a href="index.html">HOME</a>
@@ -144,21 +145,23 @@
     <div class="chat-header">
       <div class="chat-header-info">
         <div class="chat-title" id="chatTitle">Loading...</div>
-        <div class="chat-subtitle" id="chatItem">Loading Item...</div>
+        <a class="chat-subtitle" id="chatItem">Loading item…</a>
+        <details class="chat-context"><summary>Listing details</summary><div></div></details>
       </div>
       <div>
         <button id="leaveFeedbackBtn" class="button button-secondary" style="font-size:0.8rem; padding: 6px 12px; border-radius: 8px;">Leave Feedback</button>
       </div>
     </div>
     
-    <div class="chat-messages" id="messagesArea">
+    <div class="chat-messages" id="messagesArea" role="log" aria-label="Conversation">
       <!-- Injected -->
     </div>
     
     <div class="chat-input-area">
       <div class="mod-warning" id="modWarning"></div>
+      <div class="chat-prompts" role="group" aria-label="Message suggestions"></div>
       <div class="chat-input-row">
-        <input type="text" id="msgInput" placeholder="Type your message... (No external apps or phone numbers)" autocomplete="off">
+        <input type="text" id="msgInput" aria-label="Message" placeholder="Type your message... (No external apps or phone numbers)" autocomplete="off">
         <button id="sendBtn">Send</button>
       </div>
     </div>
@@ -197,21 +200,53 @@
 
     function renderMessages(thread) {
       if (!thread) return;
+      // Keep the reader's position and avoid announcing unchanged messages on polling.
+      const previous=currentThread?.messages.length;
+      if(previous!==undefined && previous>=thread.messages.length)return;
+      const nearEnd=messagesArea.scrollHeight-messagesArea.clientHeight-messagesArea.scrollTop<42;
       currentThread = thread;
 
+      if(previous===undefined){
+        const prompts=document.querySelector('.chat-prompts');
+        const suggestions=thread.buyerEmail===currentUserEmail
+          ? [['Availability','Is this still available?'],['Price','Is the price flexible?'],['Pickup','Where could we meet for pickup?']]
+          : [['Available','This is still available.'],['Offer','What price did you have in mind?'],['Pickup','When would you like to collect it?']];
+        for(const [label,draft] of suggestions){
+          const button=document.createElement('button');
+          button.type='button';
+          button.textContent=label;
+          button.title=draft;
+          button.onclick=()=>{
+            msgInput.value=[msgInput.value.trimEnd(),draft].filter(Boolean).join(' ');
+            msgInput.focus();
+            msgInput.setSelectionRange(msgInput.value.length,msgInput.value.length);
+            msgInput.dispatchEvent(new Event('input',{bubbles:true}));
+          };
+          prompts.append(button);
+        }
+      }
       // Header
       const otherUser = thread.buyerEmail === currentUserEmail ? thread.sellerEmail : thread.buyerEmail;
       const listing = allListings.find(l => l.id === thread.listingId || l.name === thread.listingId);
       document.getElementById('chatTitle').textContent = `Chat with ${otherUser}`;
       document.getElementById('chatItem').textContent = `Item: ${listing ? listing.name : thread.listingId}`;
 
+      const context=document.querySelector('.chat-context');
+      context.hidden=!listing;
+      if(listing && !context.querySelector('img')){
+        document.getElementById('chatItem').href='listing.html?id='+encodeURIComponent(thread.listingId);
+        const img=new Image();img.src=listing.image;img.alt=listing.name;
+        const copy=document.createElement('p');
+        copy.textContent=[listing.price,listing.alternate,listing.condition,listing.location||listing.college,listing.seller].filter(Boolean).join(' · ');
+        context.querySelector('div').append(img,copy);
+      }
       // Feedback button logic
       document.getElementById('leaveFeedbackBtn').onclick = () => {
         window.location.href = `feedback.html?target=${encodeURIComponent(otherUser)}&listing=${encodeURIComponent(thread.listingId)}`;
       };
 
       // Messages
-      messagesArea.innerHTML = thread.messages.map(m => {
+      const additions=thread.messages.slice(previous||0).map(m => {
         const isMine = m.sender === currentUserEmail;
         const time = new Date(m.ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         return `
@@ -222,8 +257,9 @@
         `;
       }).join('');
       
-      // Auto-scroll
-      messagesArea.scrollTop = messagesArea.scrollHeight;
+      messagesArea.insertAdjacentHTML('beforeend',additions);
+      if(previous===undefined || nearEnd || thread.messages.at(-1)?.sender===currentUserEmail)messagesArea.scrollTop=messagesArea.scrollHeight;
+      try{sessionStorage.setItem('cf-viewed:'+KKState.kk_current_user._id+':'+threadId,String(thread.messages.length));}catch{}
     }
 
     // Subscribe to updates
@@ -242,8 +278,14 @@
       modWarning.classList.remove('show');
       
       const btn=document.getElementById('sendBtn');if(btn.disabled)return;btn.disabled=true;
-      const saved=await KKApi.post('chat/send',{threadId,text});btn.disabled=false;
-      if(saved){renderMessages(saved);msgInput.value='';}
+      try{
+        const saved=await KKApi.post('chat/send',{threadId,text});
+        if(saved){
+          renderMessages(saved);
+          if(msgInput.value.trim()===text)msgInput.value='';
+          btn.dispatchEvent(new Event('cf:message-sent',{bubbles:true}));
+        }
+      }finally{btn.disabled=false;}
     }
 
     document.getElementById('sendBtn').addEventListener('click', handleSend);

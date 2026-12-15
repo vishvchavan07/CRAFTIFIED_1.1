@@ -7,10 +7,13 @@
       document.documentElement.setAttribute('data-theme', t);
     })();
   </script>
+  <script src="assets/js/branding.js"></script>
+  <script src="assets/js/points.js"></script>
+  <script src="assets/js/imageProcessor.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Create Profile  -  CRAFTIFIED</title>
-  <link rel="icon" type="image/jpeg" href="assets/images/kalaakart_logo.png">
+  <link rel="icon" type="image/png" href="assets/images/craftified-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,17 +27,18 @@
   </style>
 <link rel="stylesheet" href="/assets/css/craftified.css">
 <script defer src="/assets/js/shell.js"></script>
+  <link rel="stylesheet" href="/assets/css/skills.css">
 </head>
 <body data-page="create-profile">
   <header class="navbar">
     <a class="nav-brand" href="index.html">
-        <img src="assets/images/kalaakart_logo.png" alt="CRAFTIFIED logo" style="height: 45px; width: auto; object-fit: contain;">
+        <img src="assets/images/craftified-wordmark.png" alt="CRAFTIFIED logo" style="height: 45px; width: auto; object-fit: contain;">
     </a>
     <div class="nav-links">
         <a href="index.html">HOME</a>
         <a href="profiles.html">PROFILES</a>
         <a href="mentor-booking.html">MENTOR BOOKING</a>
-        <a href="marketplace.html">REUSE SECTION</a>
+        <a href="marketplace.html">Marketplace</a>
         <a href="feedback.html">FEEDBACK</a>
       <a href="emergency-contacts.html" style="color:#ef4444; font-weight:700;">EMERGENCY</a>
       <a href="login.html">LOG IN</a>
@@ -46,7 +50,7 @@
     <a href="index.html">HOME</a>
     <a href="profiles.html">PROFILES</a>
     <a href="mentor-booking.html">MENTOR BOOKING</a>
-    <a href="marketplace.html">REUSE SECTION</a>
+    <a href="marketplace.html">Marketplace</a>
     <a href="feedback.html">FEEDBACK</a>
     <a href="emergency-contacts.html" style="color:#ef4444; font-weight:700;">EMERGENCY</a>
     <a href="login.html" style="color:var(--accent);">LOG IN</a>
@@ -67,8 +71,9 @@
                 <label>Profile Photo</label>
                 <div class="profile-photo-box" id="profilePhotoBox">
                     <span>Upload</span>
-                    <input type="file" id="profilePhotoInput" accept="image/*">
+                    <input type="file" id="profilePhotoInput" accept="image/jpeg,image/png,image/webp,image/gif">
                     <img id="profilePhotoPreview" src="" alt="Profile Preview">
+                    <button type="button" class="img-del-btn" id="clearProfilePhoto" aria-label="Remove profile photo" style="display:none;position:absolute;top:6px;right:6px;z-index:10;background:rgba(0,0,0,0.7);color:#fff;border:0;border-radius:50%;width:24px;height:24px;cursor:pointer;">✕</button>
                 </div>
             </div>
 
@@ -119,6 +124,11 @@
             </div>
 
             <div class="form-group">
+                <label for="locationName">City or area <span class="opt">(optional)</span></label>
+                <input type="text" id="locationName" maxlength="120" placeholder="E.g. Pune, Maharashtra">
+            </div>
+
+            <div class="form-group">
                 <label>How do you want to use CRAFTIFIED?</label>
                 <div class="pill-checkboxes" id="rolesCheckboxes">
                     <label><input type="checkbox" value="Creator/Artist"><span>Creator/Artist</span></label>
@@ -130,18 +140,20 @@
             </div>
 
             <div class="form-group">
-                <label>Skill/Hobby Tags <span class="optional">(Comma separated)</span></label>
+                <label for="professionPicker">Add a profession</label>
+                <select id="professionPicker"><option value="">Choose a skill to add to your tags</option></select>
+                <label for="hobbies">Skills and hobbies <span class="optional">(up to 20, comma separated)</span></label>
                 <input type="text" id="hobbies" placeholder="E.g. Painting, Calligraphy, UI Design">
             </div>
 
             <div class="form-row" style="align-items: center;">
                 <div class="form-group">
                     <label>Price Min (₹)</label>
-                    <input type="number" id="priceMin" placeholder="E.g. 100" min="0">
+                    <input type="number" id="priceMin" placeholder="E.g. 100" min="1" required>
                 </div>
                 <div class="form-group">
                     <label>Price Max (₹)</label>
-                    <input type="number" id="priceMax" placeholder="E.g. 1000" min="0">
+                    <input type="number" id="priceMax" placeholder="E.g. 1000" min="1">
                 </div>
                 <div class="form-group" style="margin-top: 15px;">
                     <label style="display:inline-flex;align-items:center;cursor:pointer;">
@@ -169,18 +181,21 @@
                 <div class="gallery-grid">
                     <div class="img-preview-box">
                         <span>Slot 1</span>
-                        <input type="file" class="gallery-upload" accept="image/*">
+                        <input type="file" class="gallery-upload" accept="image/jpeg,image/png,image/webp,image/gif">
                         <img src="" alt="Gallery Image 1">
+                        <button type="button" class="img-del-btn" aria-label="Remove gallery image 1" style="display:none;position:absolute;top:6px;right:6px;z-index:10;background:rgba(0,0,0,0.7);color:#fff;border:0;border-radius:50%;width:24px;height:24px;cursor:pointer;">✕</button>
                     </div>
                     <div class="img-preview-box">
                         <span>Slot 2</span>
-                        <input type="file" class="gallery-upload" accept="image/*">
+                        <input type="file" class="gallery-upload" accept="image/jpeg,image/png,image/webp,image/gif">
                         <img src="" alt="Gallery Image 2">
+                        <button type="button" class="img-del-btn" aria-label="Remove gallery image 2" style="display:none;position:absolute;top:6px;right:6px;z-index:10;background:rgba(0,0,0,0.7);color:#fff;border:0;border-radius:50%;width:24px;height:24px;cursor:pointer;">✕</button>
                     </div>
                     <div class="img-preview-box">
                         <span>Slot 3</span>
-                        <input type="file" class="gallery-upload" accept="image/*">
+                        <input type="file" class="gallery-upload" accept="image/jpeg,image/png,image/webp,image/gif">
                         <img src="" alt="Gallery Image 3">
+                        <button type="button" class="img-del-btn" aria-label="Remove gallery image 3" style="display:none;position:absolute;top:6px;right:6px;z-index:10;background:rgba(0,0,0,0.7);color:#fff;border:0;border-radius:50%;width:24px;height:24px;cursor:pointer;">✕</button>
                     </div>
                 </div>
             </div>
@@ -239,10 +254,19 @@ document.getElementById('story').addEventListener('input', function() {
     document.getElementById('storyCount').textContent = this.value.length;
 });
 
-// Helpers to encode image
-function encodeImageFileAsURL(element, callback) {
+// Helpers to encode & validate image
+async function encodeImageFileAsURL(element, callback) {
   var file = element.files[0];
   if (!file) return callback(null);
+  if (window.KKImageProcessor) {
+    const res = await KKImageProcessor.processImage(file);
+    if (!res.ok) {
+      alert(res.reason);
+      element.value = '';
+      return callback(null);
+    }
+    return callback(file.size <= 3 * 1024 * 1024 ? await KKApi.original(file) : res.dataUrl);
+  }
   var reader = new FileReader();
   reader.onloadend = function() {
     callback(reader.result);
@@ -251,6 +275,8 @@ function encodeImageFileAsURL(element, callback) {
 }
 
 // Profile photo preview
+document.querySelector('.gallery-upload').closest('div').parentElement.after(KKApi.disclosureField());
+const clearProfileBtn = document.getElementById('clearProfilePhoto');
 document.getElementById('profilePhotoInput').addEventListener('change', function() {
     let box = document.getElementById('profilePhotoBox');
     let img = document.getElementById('profilePhotoPreview');
@@ -258,33 +284,56 @@ document.getElementById('profilePhotoInput').addEventListener('change', function
         if(res){
             img.src = res;
             box.classList.add('has-img');
+            clearProfileBtn.style.display = 'block';
         } else {
+            img.removeAttribute('src');
             box.classList.remove('has-img');
+            clearProfileBtn.style.display = 'none';
         }
     });
+});
+clearProfileBtn.addEventListener('click', function(e) {
+    e.stopPropagation(); e.preventDefault();
+    document.getElementById('profilePhotoInput').value = '';
+    document.getElementById('profilePhotoPreview').removeAttribute('src');
+    document.getElementById('profilePhotoBox').classList.remove('has-img');
+    this.style.display = 'none';
 });
 
 // Gallery photo previews
 document.querySelectorAll('.gallery-upload').forEach(el => {
+    const box = el.parentElement;
+    const delBtn = box.querySelector('.img-del-btn');
     el.addEventListener('change', function() {
-        let box = this.parentElement;
         let img = box.querySelector('img');
         encodeImageFileAsURL(this, function(res) {
             if(res){
                 img.src = res;
                 box.classList.add('has-img');
+                if (delBtn) delBtn.style.display = 'block';
             } else {
+                img.removeAttribute('src');
                 box.classList.remove('has-img');
+                if (delBtn) delBtn.style.display = 'none';
             }
         });
     });
+    if (delBtn) {
+      delBtn.addEventListener('click', function(e) {
+        e.stopPropagation(); e.preventDefault();
+        el.value = '';
+        box.querySelector('img').removeAttribute('src');
+        box.classList.remove('has-img');
+        this.style.display = 'none';
+      });
+    }
 });
 
 const previous=KKState.kk_profile_editor;
 const account=KKState.kk_current_user;
 if(account){
   const values={fullName:account.name,collegeName:account.college,year:account.year,bio:account.bio};
-  if(previous) Object.assign(values,{fullName:previous.name,creativeTitle:previous.title,collegeName:previous.college,branch:previous.branch,year:previous.year,bio:previous.bio,story:previous.story,hobbies:previous.hobbies.join(', '),priceMin:previous.priceRange.min,priceMax:previous.priceRange.max});
+  if(previous) Object.assign(values,{fullName:previous.name,creativeTitle:previous.title,collegeName:previous.college,locationName:previous.location,branch:previous.branch,year:previous.year,bio:previous.bio,story:previous.story,hobbies:previous.hobbies.join(', '),priceMin:previous.priceRange.min,priceMax:previous.priceRange.max});
   for(const [id,value] of Object.entries(values)) document.getElementById(id).value=value??'';
   for(const id of ['bio','story'])document.getElementById(id).dispatchEvent(new Event('input'));
   if(previous){
@@ -292,10 +341,10 @@ if(account){
     document.getElementById('negotiable').checked=!!previous.negotiable;
     for(const el of document.querySelectorAll('#rolesCheckboxes input'))el.checked=(previous.roles||[]).includes(el.value);
     const photo=document.getElementById('profilePhotoPreview');
-    if(previous.image){photo.src=previous.image;photo.parentElement.classList.add('has-img');}
+    if(previous.image){photo.src=previous.image;photo.parentElement.classList.add('has-img');if(!previous.image.startsWith('assets/'))clearProfileBtn.style.display='block';}
     document.querySelectorAll('.gallery-upload').forEach((el,i)=>{
       const src=previous.gallery?.[i]?.src;
-      if(src){el.parentElement.querySelector('img').src=src;el.parentElement.classList.add('has-img');}
+      if(src){el.parentElement.querySelector('img').src=src;el.parentElement.classList.add('has-img');const d=el.parentElement.querySelector('.img-del-btn');if(d)d.style.display='block';}
     });
   }
 }
@@ -345,8 +394,17 @@ document.getElementById('createProfileForm').addEventListener('submit', async fu
         }
     });
 
-    let pMin = document.getElementById('priceMin').value || 0;
-    let pMax = document.getElementById('priceMax').value || pMin;
+    let pMin = Number(document.getElementById('priceMin').value);
+    if (!Number.isFinite(pMin) || pMin < 1) {
+        document.getElementById('priceMin').reportValidity();
+        return;
+    }
+    let rawMax = document.getElementById('priceMax').value;
+    let pMax = rawMax ? Number(rawMax) : pMin;
+    if (!Number.isFinite(pMax) || pMax < pMin) {
+        alert('Maximum price must be greater than or equal to minimum price.');
+        return;
+    }
 
     let profileData = {
         id: "p_" + Date.now(),
@@ -363,26 +421,22 @@ document.getElementById('createProfileForm').addEventListener('submit', async fu
         roles: roles,
         hobbies: hobbies,
         gallery: gallery,
-        priceRange: { min: parseInt(pMin), max: parseInt(pMax), defaultValue: parseInt(pMin), step: 50 },
+        priceRange: { min: Math.round(pMin), max: Math.round(pMax), defaultValue: Math.round(pMin), step: 50 },
         negotiable: document.getElementById('negotiable').checked,
-        location: document.getElementById('collegeName').value.trim(),
-        responseTime: "2-3 hours",
-        rating: "5.0",
-        reviews: 0,
-        works: gallery.length,
-        isUserCreated: true
+        location: document.getElementById('locationName').value.trim() || document.getElementById('collegeName').value.trim()
     };
 
-    if(!await KKApi.post('profiles',profileData)) return;
+    const saved=await KKApi.post('profiles',{...profileData,disclosure:KKApi.disclosure()});if(!saved)return;
     // Show toast
     let toast = document.getElementById('successToast');
+    if(saved.pending)toast.textContent='Submitted for review. Your current profile stays live.';
     toast.classList.add('show');
     
     setTimeout(() => {
-        window.location.href = 'profiles.html';
+        window.location.href = saved.pending?'my-profile.html#portfolioSection':'profiles.html';
     }, 1500);
 });
 </script>
   <script src="assets/js/chatbot.js"></script>
-</body>
+<script src="/assets/js/skills.js"></script></body>
 </html>

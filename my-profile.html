@@ -15,8 +15,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Profile  -  CRAFTIFIED</title>
   <meta name="description" content="View and manage your personal CRAFTIFIED campus profile, portfolio, active listings, and creator points.">
-  <link rel="icon" type="image/jpeg" href="assets/images/kalaakart_logo.png">
-  <link rel="apple-touch-icon" href="assets/images/kalaakart_logo.png">
+  <link rel="icon" type="image/png" href="assets/images/craftified-icon.png">
+  <link rel="apple-touch-icon" href="assets/images/craftified-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -291,18 +291,19 @@
     }
   </style>
 <link rel="stylesheet" href="/assets/css/craftified.css">
+<link rel="stylesheet" href="/assets/css/creator-payment.css">
 <script defer src="/assets/js/shell.js"></script>
 </head>
 <body data-page="my-profile">
   <header class="navbar">
     <a class="nav-brand" href="index.html">
-      <img src="assets/images/kalaakart_logo.png" alt="CRAFTIFIED logo" style="height:45px;width:auto;object-fit:contain;">
+      <img src="assets/images/craftified-wordmark.png" alt="CRAFTIFIED logo" style="height:45px;width:auto;object-fit:contain;">
     </a>
     <div class="nav-links">
       <a href="index.html">HOME</a>
       <a href="profiles.html">PROFILES</a>
       <a href="mentor-booking.html">MENTOR BOOKING</a>
-      <a href="marketplace.html">REUSE SECTION</a>
+      <a href="marketplace.html">Marketplace</a>
       <a href="feedback.html">FEEDBACK</a>
       <a href="emergency-contacts.html" style="color:#ef4444; font-weight:700;">EMERGENCY</a>
       <a href="login.html" id="navLoginLink">LOG IN</a>
@@ -315,7 +316,7 @@
     <a href="index.html">HOME</a>
     <a href="profiles.html">PROFILES</a>
     <a href="mentor-booking.html">MENTOR BOOKING</a>
-    <a href="marketplace.html">REUSE SECTION</a>
+    <a href="marketplace.html">Marketplace</a>
     <a href="feedback.html">FEEDBACK</a>
     <a href="emergency-contacts.html" style="color:#ef4444; font-weight:700;">EMERGENCY</a>
     <a href="my-profile.html" style="color:var(--accent); font-weight:700;">MY PROFILE</a>
@@ -342,38 +343,43 @@
 
         <div class="user-meta">
           <div class="user-name-row">
-            <h1 class="user-display-name" id="userName">Student Name</h1>
-            <span class="role-badge-pill" id="userRoleBadge">🛍️ Buyer</span>
-            <span class="status-badge-pill verified" id="userStatusBadge">✅ Verified</span>
+            <h1 class="user-display-name" id="userName">My profile</h1>
+            <span class="role-badge-pill" id="userRoleBadge">Buyer</span>
+            <span class="status-badge-pill verified" id="userStatusBadge">Verified</span>
           </div>
-          <div class="user-subline" id="userCollegeLine">MIT World Peace University · Year 3</div>
+          <div class="user-subline" id="userCollegeLine"></div>
           <div style="font-size:0.85rem; color:var(--text-secondary);">
-            📧 <span id="userEmail">student@campus.edu</span>
+            <span id="userEmail"></span>
           </div>
         </div>
 
-        <div><a class="button btn-secondary" href="messages.html">My messages</a> <a class="button btn-secondary" id="creatorEditor" href="create-profile.html" hidden>Publish creator profile</a></div>
+        <div class="cf-profile-actions"><a class="button btn-secondary" href="messages.html">Messages</a> <a class="button btn-secondary" id="creatorEditor" href="create-profile.html" hidden>Creator profile</a></div>
         <!-- Points card -->
         <div class="points-highlight-box">
           <div>
-            <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-secondary); font-weight:700;">Creator Points</div>
-            <div class="pts-val">⭐ <span id="userPointsTotal">50</span></div>
+            <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-secondary); font-weight:700;">Points</div>
+            <div class="pts-val"><span id="userPointsTotal">50</span></div>
           </div>
-          <a href="#myListingsContainer" class="button btn-primary" style="padding:8px 14px; font-size:0.82rem; text-decoration:none; white-space:nowrap;">⚡ Boost Ads</a>
+          <a id="boostShortcut" href="#myListingsContainer" class="button btn-primary" style="padding:8px 14px; font-size:0.82rem; text-decoration:none; white-space:nowrap;">Boost listings</a>
         </div>
       </section>
 
+      <nav class="account-jumps" aria-label="My dashboard">
+        <a href="#requests">Requests</a>
+        <a href="#portfolioSection" hidden>Portfolio</a>
+        <a href="#sellerListings" hidden>Listings</a>
+      </nav>
       <section id="requests" class="profile-section-card"></section>
       <!-- 2-Column Grid -->
       <div class="profile-grid-cols">
         <!-- Bio Card -->
         <div class="profile-section-card">
           <div class="section-title">
-            <span>🎨 About & Bio</span>
-            <button id="btnEditBio" class="button btn-secondary" style="font-size:0.8rem; padding:6px 12px;">✏️ Edit</button>
+            <span>About me</span>
+            <button id="btnEditBio" class="button btn-secondary" style="font-size:0.8rem; padding:6px 12px;">Edit bio</button>
           </div>
-          <p class="bio-text" id="userBioText">No bio added yet. Add a short 1-2 line intro to tell campus buyers about your artwork and creative skills.</p>
-          <textarea id="editBioInput" class="edit-bio-textarea" rows="3" placeholder="Tell other students about your craft or skills..."></textarea>
+          <p class="bio-text" id="userBioText">No bio added yet.</p>
+          <textarea id="editBioInput" aria-label="Profile bio" class="edit-bio-textarea" rows="3" placeholder="Introduce yourself…"></textarea>
           <div id="bioActionRow" style="display:none; gap:8px;">
             <button id="btnSaveBio" class="button btn-primary" style="padding:6px 14px; font-size:0.82rem;">Save Bio</button>
             <button id="btnCancelBio" class="button btn-secondary" style="padding:6px 12px; font-size:0.82rem;">Cancel</button>
@@ -383,14 +389,14 @@
         <!-- Safe Meetup & Emergency Details -->
         <div class="profile-section-card">
           <div class="section-title">
-            <span>🛡️ Campus Safety</span>
-            <a href="emergency-contacts.html" class="button btn-secondary" style="font-size:0.8rem; padding:6px 12px; text-decoration:none; color:#ef4444;">Emergency SOS</a>
+            <span>Meetup safety</span>
+            <a href="emergency-contacts.html" class="button btn-secondary" style="font-size:0.8rem; padding:6px 12px; text-decoration:none; color:#ef4444;">Safety centre</a>
           </div>
           <div style="font-size:0.9rem; line-height:1.7;">
-            <div><strong>Recommended Meetup:</strong> Campus Library / Student Center CCTV Zone</div>
-            <div style="margin-top:6px;"><strong>Emergency Contact:</strong> <span id="userEmergencyContact">Parent / Guardian (+91 Safe Contact)</span></div>
+            <div><strong>Recommended Meetup:</strong> A staffed public place during opening hours</div>
+            <div style="margin-top:6px;"><strong>Emergency Contact:</strong> <span id="userEmergencyContact">No contact saved</span></div>
             <div style="margin-top:12px; font-size:0.8rem; color:var(--text-secondary);">
-              🔒 Your contact numbers and hostel addresses are strictly protected by CRAFTIFIED Safety Shield and never revealed to unknown buyers.
+              Your emergency contact is private.
             </div>
           </div>
         </div>
@@ -399,36 +405,57 @@
       <!-- Portfolio Section (for Sellers) -->
       <section class="profile-section-card" id="portfolioSection" style="margin-bottom:30px;">
         <div class="section-title">
-          <span>🖼️ My Artwork & Portfolio</span>
+          <span>My portfolio</span>
           <div>
             <label class="button btn-primary" style="font-size:0.82rem; padding:8px 14px; display:inline-flex; align-items:center; gap:6px; cursor:pointer;">
               <span>+ Add Artwork</span>
-              <input type="file" id="artworkFileInput" accept="image/*" style="display:none;">
+              <input type="file" id="artworkFileInput" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none;">
             </label>
           </div>
         </div>
-        <p style="font-size:0.85rem; color:var(--text-secondary); margin:0 0 12px;">These pieces are displayed in your campus directory profile and verified by CRAFTIFIED reviewers.</p>
+        <p style="font-size:0.85rem; color:var(--text-secondary); margin:0 0 12px;">Portfolio changes are submitted for seller review.</p>
 
         <div class="portfolio-gallery-grid" id="portfolioGallery">
           <!-- Rendered by JS -->
         </div>
         <div id="noPortfolioMsg" style="display:none; text-align:center; padding:30px; color:var(--text-secondary); font-size:0.9rem;">
-          No artwork photos uploaded yet. Click <strong>+ Add Artwork</strong> to upload images of your handmade crafts, sketches, or student work!
+          No artwork photos uploaded yet. Use <strong>+ Add Artwork</strong> to upload your first piece.
         </div>
       </section>
 
       <!-- Active Items for Sale -->
-      <section class="profile-section-card">
+      <section class="profile-section-card" id="sellerListings">
         <div class="section-title">
-          <span>🛍️ My Listed Items</span>
-          <a href="sell-item.html" class="button btn-primary" style="font-size:0.82rem; padding:8px 14px; text-decoration:none;">+ List New Item</a>
+          <span>My listings</span>
+          <a id="newListing" href="sell-item.html" class="button btn-primary" style="font-size:0.82rem; padding:8px 14px; text-decoration:none;">+ List an item</a>
         </div>
         <div class="my-listings-grid" id="myListingsContainer">
           <!-- Rendered by JS -->
         </div>
         <div id="noListingsMsg" style="display:none; text-align:center; padding:30px; color:var(--text-secondary); font-size:0.9rem;">
-          You haven't listed any items for sale or rent yet. Sell lab coats, art prints, drafters, or books to other students!
+          You haven't listed any items for sale or rent yet.
         </div>
+      </section>
+
+      <!-- Upgrade Buyer -> Seller -->
+      <section class="profile-section-card" id="upgradeSeller" hidden style="margin-top:24px;">
+        <div class="section-title"><span>Become a verified seller</span></div>
+        <p style="font-size:0.88rem; color:var(--text-secondary); margin:0 0 14px;">Submit your bio, at least one portfolio artwork, and a verification ID to list items and accept custom commissions.</p>
+        <form id="upgradeSellerForm" style="display:grid; gap:12px;">
+          <label style="display:grid; gap:6px; font-size:0.88rem;">Seller bio
+            <textarea id="upBio" rows="3" maxlength="2000" required placeholder="Describe what you make or sell"></textarea>
+          </label>
+          <label style="display:grid; gap:6px; font-size:0.88rem;">Portfolio artwork (1–6 images)
+            <input type="file" id="upArtwork" multiple accept="image/jpeg,image/png,image/webp,image/gif" required>
+          </label>
+          <label style="display:grid; gap:6px; font-size:0.88rem;">Portfolio link (optional)
+            <input type="url" id="upLink" placeholder="https://...">
+          </label>
+          <label style="display:grid; gap:6px; font-size:0.88rem;">ID verification (image or PDF, max 5 MB)
+            <input type="file" id="upIdFile" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf,.pdf" required>
+          </label>
+          <button type="submit" class="button btn-primary" id="upSubmitBtn">Submit seller application</button>
+        </form>
       </section>
     </div>
   </main>
@@ -437,7 +464,7 @@
     <div class="footer-main">
       <div class="footer-brand">
         <div class="footer-logo-row">
-          <img src="assets/images/kalaakart_logo.png" data-kk-logo alt="CRAFTIFIED logo" loading="lazy" style="height: 60px; width: auto;">
+          <img src="assets/images/craftified-wordmark.png" data-kk-logo alt="CRAFTIFIED logo" loading="lazy" style="height: 60px; width: auto;">
         </div>
         <p class="footer-tagline">From Passion to Profession</p>
         <p class="footer-desc">Buy, sell, rent, and connect with independent makers.</p>
@@ -447,7 +474,7 @@
         <div>
           <a href="index.html">HOME</a>
           <a href="profiles.html">PROFILES</a>
-          <a href="marketplace.html">REUSE SECTION</a>
+          <a href="marketplace.html">Marketplace</a>
           <a href="feedback.html">FEEDBACK</a>
           <a href="emergency-contacts.html">EMERGENCY</a>
           <a href="privacy.html">PRIVACY POLICY</a>
@@ -514,7 +541,9 @@
       const name = currentUser.fullName || currentUser.name || (currentUser.email ? currentUser.email.split('@')[0] : 'Campus Student');
       document.getElementById('userName').textContent = name;
       document.getElementById('userEmail').textContent = currentUser.email || '';
-      document.getElementById('userCollegeLine').textContent = `${currentUser.college || 'Campus Member'} · ${currentUser.year || 'Student'}`;
+      const education = document.getElementById('userCollegeLine');
+      education.textContent = [currentUser.college, currentUser.year].filter(Boolean).join(' · ');
+      education.hidden = !education.textContent;
       
       // Avatar
       const initials = name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() || '🎨';
@@ -523,8 +552,18 @@
       // Roles
       const roles = currentUser.roles || ['buyer'];
       const isSeller = roles.includes('seller');
-      document.getElementById('creatorEditor').hidden=!(isSeller && currentUser.reviewStatus==='approved');
-      const roleText = roles.map(r => r === 'seller' ? '🎨 Seller' : '🛍️ Buyer').join(' + ');
+      const mayPublish = isSeller && currentUser.reviewStatus === 'approved';
+      document.getElementById('creatorEditor').hidden = !mayPublish;
+      document.getElementById('newListing').hidden = !mayPublish;
+      document.getElementById('sellerListings').hidden = !isSeller;
+      for(const link of document.querySelectorAll('.account-jumps a')){
+        link.hidden = !isSeller && link.hash !== '#requests';
+      }
+      document.getElementById('portfolioSection').hidden = !isSeller;
+      document.getElementById('boostShortcut').hidden = !KKState.kk_user_listings.some(
+        item => item.sellerContact === currentUser.email && item.imageApproved
+      );
+      const roleText = roles.map(r => r === 'seller' ? 'Seller' : 'Buyer').join(' + ');
       document.getElementById('userRoleBadge').textContent = roleText;
 
       // Status
@@ -532,15 +571,57 @@
       if (isSeller) {
         const isVerified = currentUser.reviewStatus === 'approved';
         statusBadge.className = 'status-badge-pill ' + (isVerified ? 'verified' : 'pending');
-        statusBadge.textContent = isVerified ? '✅ Verified Seller' : (currentUser.reviewStatus==='rejected'?'Portfolio declined':currentUser.reviewStatus==='hold'?'Review on hold':'⏳ Pending Review');
+        statusBadge.textContent = isVerified ? 'Verified' : (currentUser.reviewStatus==='rejected'?'Portfolio declined':currentUser.reviewStatus==='hold'?'Review on hold':'Pending review');
+        if (!isVerified && currentUser.reviewNote) {
+          const note = document.createElement('p');
+          note.className = 'cf-meta';
+          note.textContent = 'Review note: ' + currentUser.reviewNote;
+          document.getElementById('portfolioSection').querySelector('p').after(note);
+        }
       } else {
-        statusBadge.className = 'status-badge-pill verified';
-        statusBadge.textContent = '🛍️ Active Buyer';
+        statusBadge.hidden = true;
+        const up = document.getElementById('upgradeSeller');
+        if (up) {
+          up.hidden = false;
+          document.getElementById('upArtwork').parentElement.after(KKApi.disclosureField());
+          document.getElementById('upgradeSellerForm').addEventListener('submit', async e => {
+            e.preventDefault();
+            const btn = document.getElementById('upSubmitBtn');
+            const artFiles = Array.from(document.getElementById('upArtwork').files || []).slice(0, 6);
+            const idFile = document.getElementById('upIdFile').files[0];
+            if (!artFiles.length || !idFile) return alert('Choose portfolio images and an ID file.');
+            if (idFile.size > 5 * 1024 * 1024) return alert('ID file must be under 5 MB.');
+            btn.disabled = true;
+            try {
+              const portfolioImages = [];
+              for (const f of artFiles) {
+                const res = window.KKImageProcessor ? await KKImageProcessor.processImage(f) : { ok: true };
+                if (!res.ok) { alert(res.reason); btn.disabled = false; return; }
+                const data = f.size <= 3 * 1024 * 1024 || !res.dataUrl ? await KKApi.original(f) : res.dataUrl;
+                portfolioImages.push({ data, flags: res.canvas ? KKImageProcessor.checkImageContent(res.canvas).map(x => x.flag) : [] });
+              }
+              const idData = await KKApi.original(idFile);
+              const link = document.getElementById('upLink').value.trim();
+              const ok = await KKApi.post('account/upgrade-seller', {
+                bio: document.getElementById('upBio').value.trim(),
+                disclosure: KKApi.disclosure(),
+                portfolioImages,
+                portfolio: { link },
+                idVerification: { file: { data: idData, type: idFile.type, name: idFile.name } }
+              });
+              if (ok) location.reload();
+              else btn.disabled = false;
+            } catch {
+              alert('Unable to read the selected files.');
+              btn.disabled = false;
+            }
+          });
+        }
       }
 
       // Emergency Contact
       if (currentUser.emergencyContact?.name || currentUser.emergencyContact?.phone) {
-        document.getElementById('userEmergencyContact').textContent = `${currentUser.emergencyContact.name || 'Private Contact'} (${currentUser.emergencyContact.phone || 'Protected'})`;
+        document.getElementById('userEmergencyContact').textContent = [currentUser.emergencyContact.name, currentUser.emergencyContact.phone].filter(Boolean).join(' · ');
       }
 
       // Points
@@ -578,12 +659,7 @@
 
       btnSave.onclick = async () => {
         const newBio = bioInput.value.trim();
-        currentUser.bio = newBio;
-        if (!currentUser.portfolio) currentUser.portfolio = {};
-        currentUser.portfolio.bio = newBio;
-        bioEl.textContent = newBio || 'No bio added yet.';
-
-        await KKApi.post('profile/me',{bio:newBio});
+        if (!await KKApi.post('profile/me',{bio:newBio})) return;
         location.reload();
       };
 
@@ -610,9 +686,10 @@
 
           const item = document.createElement('div');
           item.className = 'portfolio-img-item';
+          const showDelete = !isSeller || images.length > 1;
           item.innerHTML = `
-            <img src="${src}" alt="Portfolio piece ${idx+1}">
-            <button class="img-del-btn" title="Remove image" onclick="deletePortfolioPiece(${idx})">✕</button>
+            <img src="${KKApi.escape(src)}" alt="Portfolio piece ${idx+1}">
+            ${showDelete ? `<button class="img-del-btn" title="Remove image" onclick="deletePortfolioPiece(${idx})">✕</button>` : ''}
           `;
           gal.appendChild(item);
         });
@@ -620,16 +697,31 @@
 
       window.deletePortfolioPiece = async function(idx) {
         if (!confirm('Remove this artwork from your portfolio?')) return;
-        const images = getActiveImages();
-        images.splice(idx, 1);
-        currentUser.portfolioImages = images;
-        if (currentUser.portfolio) currentUser.portfolio.images = images;
-
-        await KKApi.post('profile/me',{images});
+        const nextImages = [...getActiveImages()];
+        nextImages.splice(idx, 1);
+        const ok = await KKApi.post('profile/me',{images:nextImages});
+        if (!ok) return;
         location.reload();
       };
 
       renderPortfolioGallery();
+      const galleryRoot=document.getElementById('portfolioGallery');
+      if (isSeller) galleryRoot.before(KKApi.disclosureField());
+      if(KKState.kk_update){
+        const update=KKState.kk_update;
+        const panel=document.createElement('aside');
+        panel.setAttribute('role','status');
+        panel.textContent='Latest portfolio update · '+update.status+(update.note?' ('+update.note+')':'');
+        if(['pending','hold'].includes(update.status)){
+          panel.append(' — Your published work stays visible during review.',document.createElement('br'));
+          for(const file of update.images){
+            const thumb=new Image(64,64);thumb.alt='Private review preview';thumb.src=file.data;
+            thumb.style.cssText='object-fit:cover;margin:8px 8px 8px 0;border-radius:10px';
+            panel.append(thumb);
+          }
+        }
+        galleryRoot.before(panel);
+      }
 
       // Upload new artwork
       const fileInput = document.getElementById('artworkFileInput');
@@ -638,6 +730,7 @@
           const file = this.files[0];
           if (!file) return;
 
+          let nextImages = [...getActiveImages()];
           if (window.KKImageProcessor) {
             const res = await KKImageProcessor.processImage(file);
             if (!res.ok) {
@@ -645,30 +738,23 @@
               this.value = '';
               return;
             }
-            if (!currentUser.portfolioImages) currentUser.portfolioImages = getActiveImages();
-            const newImg = { data: res.dataUrl, name: file.name, size: res.compressedSize };
-            currentUser.portfolioImages.push(newImg);
-            if (!currentUser.portfolio) currentUser.portfolio = {};
-            currentUser.portfolio.images = currentUser.portfolioImages;
+            const payloadData = file.size <= 3 * 1024 * 1024 ? await KKApi.original(file) : res.dataUrl;
+            const newImg = { data: payloadData, name: file.name, size: res.compressedSize, flags: res.canvas ? KKImageProcessor.checkImageContent(res.canvas).map(x => x.flag) : [] };
+            nextImages.push(newImg);
+            await saveAndRender(nextImages, this);
           } else {
             const reader = new FileReader();
-            reader.onload = (e) => {
-              if (!currentUser.portfolioImages) currentUser.portfolioImages = getActiveImages();
-              currentUser.portfolioImages.push(e.target.result);
-              if (!currentUser.portfolio) currentUser.portfolio = {};
-              currentUser.portfolio.images = currentUser.portfolioImages;
-              saveAndRender();
+            reader.onload = async (e) => {
+              nextImages.push(e.target.result);
+              await saveAndRender(nextImages, this);
             };
             reader.readAsDataURL(file);
-            return;
           }
-
-          saveAndRender();
         };
 
-        async function saveAndRender(){
-          const saved=await KKApi.post('profile/me',{images:currentUser.portfolioImages});
-          if(!saved){location.reload();return;}
+        async function saveAndRender(nextImages, inputEl){
+          const saved=await KKApi.post('profile/me',{images:nextImages,disclosure:KKApi.disclosure()});
+          if(!saved){if(inputEl)inputEl.value='';return;}
           location.reload();
         }
       }
@@ -697,16 +783,36 @@
         myList.forEach(item => {
           const card = document.createElement('div');
           card.className = 'my-item-card';
-          const imgUrl = item.image || item.photo || 'assets/images/kalaakart_logo.png';
+          const imgUrl = item.image || item.photo || 'assets/images/craftified-wordmark.png';
+          const statusLabel = item.imageApproved
+            ? `<a href="boost.html?id=${encodeURIComponent(item.id)}" class="button btn-secondary" style="font-size:0.75rem; padding:6px 10px; text-decoration:none; white-space:nowrap;">Boost</a>`
+            : `<span class="cf-meta">${item.reviewStatus === 'rejected' ? 'Rejected' : item.reviewStatus === 'hold' ? 'On hold' : 'Awaiting approval'}</span>`;
           card.innerHTML = `
-            <img class="my-item-img" src="${imgUrl}" alt="${KKApi.escape(item.name || 'Listing')}">
+            <img class="my-item-img" src="${KKApi.escape(imgUrl)}" alt="${KKApi.escape(item.name || 'Listing')}">
             <div class="my-item-info">
               <h4 class="my-item-title">${KKApi.escape(item.name || 'Campus Item')}</h4>
-              <div class="my-item-price">${item.price || '₹0'}</div>
+              <div class="my-item-price">${KKApi.escape(item.price || '₹0')}</div>
               <div style="font-size:0.75rem; color:var(--text-secondary); margin-top:2px;">Category: ${KKApi.escape(item.category || 'General')}</div>
+              ${item.reviewNote ? `<div class="cf-meta">${KKApi.escape(item.reviewNote)}</div>` : ''}
             </div>
-            <a href="boost.html?id=${encodeURIComponent(item.id)}" class="button btn-secondary" style="font-size:0.75rem; padding:6px 10px; text-decoration:none; white-space:nowrap;">⚡ Boost</a>
+            <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;">
+              ${statusLabel}
+              <button type="button" class="button btn-secondary" data-edit-listing="${KKApi.escape(item.id)}" style="font-size:0.72rem; padding:4px 8px;">Edit</button>
+              <button type="button" class="button btn-secondary" data-delete-listing="${KKApi.escape(item.id)}" style="font-size:0.72rem; padding:4px 8px; color:#dc2626;">Delete</button>
+            </div>
           `;
+          card.querySelector('[data-delete-listing]').onclick = async () => {
+            if (!confirm('Delete "' + item.name + '"?')) return;
+            if (await KKApi.post('listings/delete', { id: item.id })) location.reload();
+          };
+          card.querySelector('[data-edit-listing]').onclick = async () => {
+            const newPrice = prompt('Update ' + (item.listingType === 'Rent Only' ? 'daily rent (₹)' : 'buy price (₹)'), String(item.listingType === 'Rent Only' ? item.rentPrice : item.buyPrice));
+            if (newPrice === null) return;
+            const amount = Number(newPrice);
+            if (!Number.isFinite(amount) || amount <= 0) return alert('Enter a positive price.');
+            const payload = item.listingType === 'Rent Only' ? { id: item.id, rentPrice: amount } : { id: item.id, buyPrice: amount };
+            if (await KKApi.post('listings/update', payload)) location.reload();
+          };
           container.appendChild(card);
         });
       }

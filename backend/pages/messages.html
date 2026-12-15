@@ -79,17 +79,18 @@
   </style>
 <link rel="stylesheet" href="/assets/css/craftified.css">
 <script defer src="/assets/js/shell.js"></script>
+<link rel="icon" type="image/png" href="/assets/images/craftified-icon.png">
 </head>
 <body data-page="messages">
 
   <header class="navbar">
     <a class="nav-brand" href="index.html">
-        <img src="assets/images/kalaakart_logo.png" data-kk-logo alt="CRAFTIFIED logo" style="height: 45px; width: auto;">
+        <img src="assets/images/craftified-wordmark.png" data-kk-logo alt="CRAFTIFIED logo" style="height: 45px; width: auto;">
     </a>
     <div class="nav-links">
         <a href="index.html">HOME</a>
         <a href="profiles.html">PROFILES</a>
-        <a href="marketplace.html">REUSE SECTION</a>
+        <a href="marketplace.html">Marketplace</a>
         <a href="messages.html" style="color:var(--accent);font-weight:700;">MESSAGES</a>
     
       <a href="feedback.html">FEEDBACK</a>
@@ -125,12 +126,16 @@
         .replace(/'/g, '&#039;');
     }
 
+    let lastInbox;
     function loadInbox() {
       const threads = KKChat.getThreadsForUser(currentUserEmail);
       const listEl = document.getElementById('threadList');
+      const signature=JSON.stringify(threads.map(t=>[t.id,t.lastUpdated,t.messages.length]));
+      if(signature===lastInbox)return;
+      lastInbox=signature;
       
       if (threads.length === 0) {
-        listEl.innerHTML = `<div class="empty-inbox">No messages yet. Check the marketplace to contact sellers!</div>`;
+        listEl.innerHTML = `<div class="empty-inbox">No conversations yet.<br><a href="marketplace.html">Find an item and message its seller ↗</a></div>`;
         return;
       }
 
@@ -147,15 +152,20 @@
         const listing = allListings.find(l => l.id === t.listingId || l.name === t.listingId);
         const listingName = listing ? listing.name : 'Unknown Item';
 
+        let changed=false;
+        try{
+          const seen=sessionStorage.getItem('cf-viewed:'+KKState.kk_current_user._id+':'+t.id);
+          changed=seen!==null && Number(seen)<t.messages.length && lastMsg?.sender!==currentUserEmail;
+        }catch{}
         html += `
           <a href="chat.html?t=${encodeURIComponent(t.id)}" class="thread-item">
-            <div class="thread-avatar">👤</div>
+            <div class="thread-avatar">${listing?.image?'<img src="'+escapeHtml(listing.image)+'" alt="">':escapeHtml(otherUser.slice(0,1).toUpperCase())}</div>
             <div class="thread-info">
               <div class="thread-top">
                 <div class="thread-name">${escapeHtml(otherUser)}</div>
                 <div class="thread-time">${escapeHtml(time)}</div>
               </div>
-              <div class="thread-listing">Item: ${escapeHtml(listingName)}</div>
+              <div class="thread-listing">${changed?'<span class="chat-updated">New in this tab</span> ':''}${escapeHtml(listingName)}</div>
               <div class="thread-preview">${escapeHtml(preview)}</div>
             </div>
           </a>
@@ -165,6 +175,7 @@
     }
 
     loadInbox();
+    window.addEventListener('pageshow',e=>{if(e.persisted){lastInbox=null;loadInbox();}});
     setInterval(async()=>{try{await KKChat.refresh();loadInbox();}catch{}},4000);
   </script>
   <script src="assets/js/chatbot.js"></script>

@@ -1,0 +1,262 @@
+/* Tactile Archival Realism & Physical Material Layer (60fps GPU-safe) */
+
+/* 1. Cotton-rag paper texture glaze & warm overhead ambient gradient */
+html body {
+  background-image:
+    radial-gradient(ellipse 90% 55% at 55% -6%, #ffffff94, transparent 70%),
+    radial-gradient(ellipse 70% 45% at 100% 100%, #f5dde442, transparent 70%) !important;
+}
+
+html[data-cf-mode="dark"] body {
+  background-image:
+    radial-gradient(ellipse 85% 55% at 55% -8%, #47213a66, transparent 68%),
+    radial-gradient(ellipse 75% 45% at 100% 100%, #12061099, transparent 72%) !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  pointer-events: none;
+  opacity: 0.024;
+  contain: strict;
+  transform: translateZ(0);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='72' height='72' filter='url(%23g)' opacity='1'/%3E%3C/svg%3E");
+}
+
+body:has(dialog[open])::before {
+  display: none;
+}
+
+html[data-cf-mode="dark"] body::before {
+  opacity: 0.038;
+}
+
+/* 2. Die-cut physical paper card weight, top rim catchlight & soft contact shadows */
+body :is(
+  .home-directory .mk-card,
+  .makers #allProfiles .mk-card,
+  #mentorCards .mentor-card,
+  .profile-hero-card,
+  .profile-section-card,
+  .login-card,
+  .signup-card,
+  .inbox-container,
+  .cf-pay-picker,
+  .cf-pay-shell .cf-pay-widget,
+  .cf-unwired-banner
+) {
+  box-shadow:
+    inset 0 1px 0 #ffffffcc,
+    0 1px 2px #30112312,
+    0 8px 22px -6px #30112314 !important;
+}
+
+html[data-cf-mode="dark"] body :is(
+  .home-directory .mk-card,
+  .makers #allProfiles .mk-card,
+  #mentorCards .mentor-card,
+  .profile-hero-card,
+  .profile-section-card,
+  .login-card,
+  .signup-card,
+  .inbox-container,
+  .cf-pay-picker,
+  .cf-pay-shell .cf-pay-widget,
+  .cf-unwired-banner
+) {
+  box-shadow:
+    inset 0 1px 0 #ffd5dd22,
+    0 2px 6px #0b030966,
+    0 12px 26px -6px #09020780 !important;
+}
+
+/* 3. Marketplace & detail product frames with subtle archival edge thickness */
+.cf-card img,
+.cf-detail figure img {
+  box-shadow:
+    inset 0 1px 0 #ffffff55,
+    0 2px 5px #30112314,
+    0 10px 22px -8px #3011231c;
+}
+
+.cf-detail figure img {
+  padding: clamp(5px, 0.9vw, 10px);
+  background: linear-gradient(155deg, #fbf7f2, #efe5da) !important;
+  border: 1px solid #d5c1b8;
+  border-radius: 12px;
+}
+
+html[data-cf-mode="dark"] .cf-detail figure img {
+  background: linear-gradient(155deg, #321d2b, #23111e) !important;
+  border-color: #6b475a;
+}
+
+/* 4. Ceramic / porcelain beveled rims on circular category tiles */
+.cf-discover img,
+.cf-demo-strip .cf-category img {
+  padding: 3px;
+  background: linear-gradient(155deg, #ffffff, #e8d4dc);
+  box-shadow:
+    inset 0 1px 2px #3011231c,
+    0 2px 4px #30112318,
+    0 8px 16px -4px #30112326;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), outline-color 0.18s ease;
+}
+
+html[data-cf-mode="dark"] .cf-discover img,
+html[data-cf-mode="dark"] .cf-demo-strip .cf-category img {
+  background: linear-gradient(155deg, #5d364d, #311928);
+  box-shadow:
+    inset 0 1px 2px #00000044,
+    0 4px 12px #09020777;
+}
+
+@media (hover: hover) {
+  .cf-discover a:hover img,
+  .cf-category:hover img {
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+/* 5. Embossed enamel buttons & tactile recessed inputs */
+.cf-primary,
+.cf-pay-trigger-btn.is-primary,
+.cf-side .cf-sell,
+#mentorCards .book-session,
+.submit-btn,
+.login-btn {
+  box-shadow:
+    inset 0 1px 0 #ffffff47,
+    inset 0 -2px 0 #1f08154a,
+    0 3px 10px -2px #611d403d;
+}
+
+.cf-primary:active,
+.cf-pay-trigger-btn:active,
+#mentorCards .book-session:active,
+.submit-btn:active,
+.login-btn:active {
+  transform: translate3d(0, 1px, 0);
+}
+
+.cf-side nav a[aria-current] {
+  background: linear-gradient(180deg, #622d4a, #4d1e38);
+  box-shadow:
+    inset 3px 0 0 var(--blush),
+    inset 0 1px 0 #ffffff1c,
+    0 2px 6px #14050e4d;
+}
+
+body :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
+  box-shadow: inset 0 1.5px 3px #30112312;
+}
+
+html[data-cf-mode="dark"] body :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
+  box-shadow: inset 0 1.5px 3px #0a030855;
+}
+
+/* 6. Mentor monogram seals & editorial bio inset */
+#mentorCards .mentor-identity img {
+  padding: 2px;
+  background: linear-gradient(145deg, #fff5f8, #edd5de);
+  border: 1px solid #d9bec8;
+  box-shadow:
+    inset 0 1px 0 #ffffffcc,
+    0 3px 8px #30112316;
+}
+
+html[data-cf-mode="dark"] #mentorCards .mentor-identity img {
+  background: linear-gradient(145deg, #4b283d, #2d1625);
+  border-color: #ffd5dd38;
+}
+
+#mentorCards .mentor-identity + div {
+  border-left: 3px solid var(--accent);
+  background: linear-gradient(180deg, var(--tag-bg), var(--surface)) !important;
+  box-shadow: inset 0 1px 0 #ffffffaa;
+}
+
+html[data-cf-mode="dark"] #mentorCards .mentor-identity + div {
+  box-shadow: inset 0 1px 0 #ffd5dd14;
+}
+
+/* 7. Architectural framing on 3D Spotlight / Paper City / Map & #makerDialog studio */
+body .paper-district > :is(.tour, .paper-city) {
+  box-shadow:
+    inset 0 1px 0 #ffffff47,
+    inset 0 0 0 1px #30112320,
+    0 18px 42px -12px #1c08153d;
+}
+
+#makerDialog .mk-plate .mk-gallery {
+  background:
+    radial-gradient(ellipse 80% 56% at 50% -6%, #ffdfb636, transparent 62%),
+    radial-gradient(ellipse at top, #6b354b, #240d1c) !important;
+  box-shadow: inset 0 -1px 0 #ffffff14, inset 0 1px 0 #ffffff1c;
+}
+
+/* Archival museum matboard bevel & gallery contact drop shadows */
+.maker-detail:not(.enlarged) .mk-plate .mk-art {
+  outline: 1px solid #d5b9a699;
+  outline-offset: -4px;
+  box-shadow:
+    0 2px 6px rgba(18, 4, 12, 0.34),
+    0 20px 42px -12px rgba(18, 4, 12, 0.56);
+}
+
+.cf-studio-grid .cf-print {
+  box-shadow:
+    inset 0 1px 0 #ffffffb3,
+    0 2px 5px #30112316,
+    0 12px 24px -10px #30112328;
+}
+
+.cf-exhibit .cf-room .centre img {
+  box-shadow:
+    inset 0 0 0 1px #decbbf,
+    inset 0 2px 5px #1c081524,
+    0 4px 10px rgba(14, 2, 10, 0.42),
+    0 26px 56px -10px rgba(14, 2, 10, 0.72);
+}
+
+/* Grounded studio bookplate shadow on hero & verified medallions */
+.cf-cover {
+  box-shadow:
+    inset 0 1px 0 #ffffff99,
+    0 1px 2px #30112312,
+    0 14px 32px -16px #30112326;
+}
+
+.verified-mark {
+  filter: drop-shadow(0 1px 2px #30112329);
+}
+
+/* Physical studio fader track & beveled thumb on range sliders */
+#makerBudget[type="range"],
+.cp-range[type="range"] {
+  accent-color: var(--accent);
+}
+
+#makerBudget[type="range"]::-webkit-slider-runnable-track,
+.cp-range[type="range"]::-webkit-slider-runnable-track {
+  box-shadow: inset 0 1px 2px rgba(32, 10, 24, 0.24);
+}
+
+#makerBudget[type="range"]::-webkit-slider-thumb,
+.cp-range[type="range"]::-webkit-slider-thumb {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 2px 5px rgba(28, 7, 20, 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    display: none;
+  }
+  .cf-discover img,
+  .cf-demo-strip .cf-category img {
+    transition: none;
+  }
+}

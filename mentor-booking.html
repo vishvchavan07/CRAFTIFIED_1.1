@@ -13,12 +13,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mentor Booking  -  CRAFTIFIED</title>
-  <meta name="description" content="Book peer mentors to learn the exact college syllabus on CRAFTIFIED. for discovering campus talent, booking peer mentors, and buying affordable college wear.">
-  <link rel="icon" type="image/jpeg" href="assets/images/kalaakart_logo.png">
-  <link rel="apple-touch-icon" href="assets/images/kalaakart_logo.png">
+  <meta name="description" content="Browse subjects, compare rates and book a session.">
+  <link rel="icon" type="image/png" href="assets/images/craftified-icon.png">
+  <link rel="apple-touch-icon" href="assets/images/craftified-icon.png">
   <meta property="og:title" content="Mentor Booking  -  CRAFTIFIED">
-  <meta property="og:description" content="A student-powered platform for campus talent, peer mentoring, and affordable college wear.">
-  <meta property="og:image" content="https://vishvchavan07.github.io/CRAFTIFIED/assets/images/kalaakart_logo.png">
+  <meta property="og:description" content="Browse subjects, compare rates and book a session.">
+  <meta property="og:image" content="/assets/images/craftified-wordmark.png">
   <meta property="og:url" content="https://vishvchavan07.github.io/CRAFTIFIED">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,17 +47,18 @@
   </style>
 <link rel="stylesheet" href="/assets/css/craftified.css">
 <script defer src="/assets/js/shell.js"></script>
+  <link rel="stylesheet" href="/assets/css/browse-transition.css" media="(prefers-reduced-motion: no-preference)">
 </head>
 <body data-page="mentors">
   <header class="navbar">
     <a class="nav-brand" href="index.html">
-        <img src="assets/images/kalaakart_logo.png" alt="CRAFTIFIED logo" style="height: 45px; width: auto; object-fit: contain;">
+        <img src="assets/images/craftified-wordmark.png" alt="CRAFTIFIED logo" style="height: 45px; width: auto; object-fit: contain;">
     </a>
     <div class="nav-links">
         <a href="index.html">HOME</a>
         <a href="profiles.html">PROFILES</a>
         <a href="mentor-booking.html">MENTOR BOOKING</a>
-        <a href="marketplace.html">REUSE SECTION</a>
+        <a href="marketplace.html">Marketplace</a>
         <a href="feedback.html">FEEDBACK</a>
       <a href="emergency-contacts.html" style="color:#ef4444; font-weight:700;">EMERGENCY</a>
       <a href="login.html">LOG IN</a>
@@ -70,7 +71,7 @@
     <a href="index.html">HOME</a>
     <a href="profiles.html">PROFILES</a>
     <a href="mentor-booking.html">MENTOR BOOKING</a>
-    <a href="marketplace.html">REUSE SECTION</a>
+    <a href="marketplace.html">Marketplace</a>
     <a href="feedback.html">FEEDBACK</a>
     <a href="emergency-contacts.html" style="color:#ef4444; font-weight:700;">EMERGENCY</a>
     <a href="login.html" style="color:var(--accent);">LOG IN</a>
@@ -78,42 +79,32 @@
   </nav>
 
 
-  <main>
-    <!-- HERO SECTION -->
-    <section class="hero-section page-hero">
-      <div class="container hero-frame">
-        <div class="hero-copy hero-copy-centered">
-          <p class="section-overline"> PEER MENTORSHIP</p>
-          <h1 class="hero-headline">Find a mentor</h1>
-          <p class="hero-subtext">Find a senior who knows your exact syllabus  -  book a session in minutes.</p>
-        </div>
-      </div>
-    </section>
+  <main class="cf-main cf-directory">
+    <div class="cf-heading">
+      <h1>Find a mentor</h1>
+    </div>
+    <p>Browse subjects, compare rates and book a session.</p>
 
     <!-- FILTER BAR -->
-    <section class="container filter-section" style="display:flex; flex-direction:column; gap:16px; align-items:center;">
-      <label style="display:block;text-align:center;margin:12px">Search mentors <input type="search" id="mentorSearch" placeholder="Name or subject"></label>
-      <div class="filter-controls" id="mentorFilterBar" style="justify-content:center;">
-        <button class="filter-pill active" data-filter="all">All Subjects</button>
+    <div class="cf-directory-controls">
+      <input type="search" id="mentorSearch" aria-label="Search mentors by name or subject" placeholder="Search by name or subject">
+      <label><input type="checkbox" id="freeToggle"> Includes a free option</label>
+      <div class="cf-tabs" id="mentorFilterBar">
+        <button class="filter-pill active" data-filter="all">All subjects</button>
         <button class="filter-pill" data-filter="Physics">Physics</button>
         <button class="filter-pill" data-filter="Mathematics">Mathematics</button>
         <button class="filter-pill" data-filter="Programming">Programming</button>
         <button class="filter-pill" data-filter="Graphics">Engineering Graphics</button>
+        <button class="filter-pill" data-filter="Electronics">Electronics</button>
       </div>
-      <div class="filter-toggle">
-        <label>
-          <input type="checkbox" id="freeToggle"> 
-          <span>Free Only</span>
-        </label>
-      </div>
-    </section>
+    </div>
 
+    <div class="mentor-results">
+      <span role="status" id="mentorCount"></span>
+      <button type="button" id="resetMentors" hidden>Clear filters</button>
+    </div>
     <!-- MENTOR CARDS -->
-    <section class="container">
-      <div class="mentors-grid" id="mentorCards">
-        <!-- JS will dynamically inject the mentor cards from data.js -->
-      </div>
-    </section>
+    <div class="mentors-grid" id="mentorCards"></div>
 
     <!-- HOW IT WORKS SECTION -->
     <section class="container section">
@@ -140,7 +131,7 @@
         <div class="step-card">
           <div class="step-icon">✅</div>
           <h3 class="step-title">Attend and learn</h3>
-          <p class="step-desc">Meet on campus or hybrid  -  your choice</p>
+          <p class="step-desc">Confirm the meeting format with your mentor</p>
         </div>
       </div>
     </section>
@@ -151,7 +142,7 @@
     <div class="footer-main">
       <div class="footer-brand">
         <div class="footer-logo-row">
-          <img src="assets/images/kalaakart_logo.png" alt="CRAFTIFIED logo" loading="lazy" style="height: 60px; width: auto;">
+          <img src="assets/images/craftified-wordmark.png" alt="CRAFTIFIED logo" loading="lazy" style="height: 60px; width: auto;">
         </div>
         <p class="footer-tagline">From Passion to Profession</p>
         <p class="footer-desc">Buy, sell, rent, and connect with independent makers.</p>
@@ -162,7 +153,7 @@
           <a href="index.html">HOME</a>
           <a href="profiles.html">PROFILES</a>
           <a href="mentor-booking.html">MENTOR BOOKING</a>
-          <a href="marketplace.html">REUSE SECTION</a>
+          <a href="marketplace.html">Marketplace</a>
           <a href="feedback.html">FEEDBACK</a>
           <a href="emergency-contacts.html">EMERGENCY</a>
           <a href="privacy.html">PRIVACY POLICY</a>
@@ -171,7 +162,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2025 CRAFTIFIED. Built for campus communities.</p>
+      <p>© CRAFTIFIED</p>
       <div class="footer-social">
         
         <a href="https://instagram.com/kalaakart" target="_blank" rel="noopener" aria-label="Instagram">
@@ -189,6 +180,7 @@
 
   <script src="assets/js/data.js?v=1.1"></script>
   <script src="assets/js/chatbot.js"></script>
+  <script src="assets/js/skills.js"></script>
   <script src="assets/js/main.js?v=1.1"></script>
   <button id="backToTop" aria-label="Back to top">↑</button>
 

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Creator Checkout · CRAFTIFIED</title>
+  <meta name="description" content="Unwired Razorpay payment UI/UX preview for CRAFTIFIED creators and custom commissions.">
+  <link rel="icon" type="image/png" href="/assets/images/craftified-icon.png">
+  <link rel="stylesheet" href="/assets/css/styles.css">
+  <link rel="stylesheet" href="/assets/css/craftified.css">
+  <link rel="stylesheet" href="/assets/css/creator-payment.css">
+  <script src="/assets/js/branding.js"></script>
+  <script src="/assets/js/points.js"></script>
+  <script defer src="/assets/js/shell.js"></script>
+</head>
+<body data-page="creator-checkout">
+  <main class="cf-main cf-pay-shell">
+    <header class="cf-pay-hero">
+      <div>
+        <div class="cf-pay-kicker">Creator Checkout · Unwired UI Preview</div>
+        <h1>Pay any creator</h1>
+        <p>Preview full upfront or 50% booking deposit Razorpay checkout flows across all studio creators and accepted bookings.</p>
+      </div>
+      <a class="cf-pay-trigger-btn" href="/profiles.html">← Browse makers</a>
+    </header>
+
+    <section class="cf-pay-picker" aria-label="Select creator and commission amount">
+      <label class="cf-pay-field">
+        <span>Creator</span>
+        <select id="checkoutCreatorSelect" class="cf-pay-select"></select>
+      </label>
+      <label class="cf-pay-field">
+        <span>Commission amount (₹)</span>
+        <input id="checkoutAmountInput" class="cf-pay-input" type="number" min="100" max="250000" step="50" value="950">
+      </label>
+      <a class="cf-pay-trigger-btn" href="/my-profile.html#requests">My requests</a>
+    </section>
+
+    <div id="checkoutCreatorChips" class="cf-pay-creator-chips" role="group" aria-label="Quick creator switch"></div>
+
+    <section id="creatorCheckoutMount" aria-live="polite"></section>
+  </main>
+
+  <footer class="cf-main cf-foot">
+    <a href="/index.html">Home</a>
+    <a href="/profiles.html">Makers</a>
+    <a href="/marketplace.html">Marketplace</a>
+    <a href="/boost.html">Boost Listing</a>
+    <a href="/my-profile.html#requests">My requests</a>
+  </footer>
+
+  <script src="/assets/js/data.js"></script>
+  <script type="module">
+    import { mountCreatorCheckoutPage } from '/assets/js/creator-payment.js';
+    mountCreatorCheckoutPage();
+  </script>
+</body>
+</html>

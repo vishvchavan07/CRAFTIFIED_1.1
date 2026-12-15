@@ -29,8 +29,8 @@
     },
     {
       id: 'external_app',
-      // External messaging and social networks
-      regex: /\b(insta|instagram|ig|whatsapp|wa|snap|snapchat|telegram|tg|discord|fb|facebook|twitter|x\.com)\b/gi,
+      // External messaging and social networks (avoid blocking common words like "snap closure" or "ig")
+      regex: /\b(insta|instagram|whatsapp|snapchat|telegram|discord|facebook|twitter|x\.com)\b|\b(?:dm|add|ping|text|msg|message|hit|reach|find|follow|my|on|at)\s+(?:me\s+)?(?:on\s+|at\s+)?(ig|wa|snap|tg|fb)\b|\b(ig|wa|snap|tg|fb)\s*(?::|-|@|id\b|handle\b|is\b)/gi,
       reason: 'Redirecting conversations to external apps is against CRAFTIFIED safety rules. Transactions outside the platform are not protected.'
     },
     {
@@ -66,53 +66,6 @@
         }
       }
       return { ok: true, reason: null, ruleId: null };
-    },
-
-    /**
-     * Enforces conversation rate limits (Item 11: limit to talk with customer)
-     * @param {string} threadId - Conversation ID
-     * @param {string} senderEmail - Sender's email
-     * @returns {object} { allowed: boolean, remaining: number, reason: string | null }
-     */
-    checkDailyLimit: function(threadId, senderEmail) {
-      const chats = JSON.parse(localStorage.getItem('kk_chats') || '[]');
-      const thread = chats.find(c => c.id === threadId);
-      if (!thread || !thread.messages) return { allowed: true, remaining: DAILY_MSG_LIMIT, reason: null };
-
-      const oneDayAgo = Date.now() - (24 * 60 * 60 * 1000);
-      const recentCount = thread.messages.filter(m => m.sender === senderEmail && new Date(m.ts).getTime() > oneDayAgo).length;
-
-      if (recentCount >= DAILY_MSG_LIMIT) {
-        return {
-          allowed: false,
-          remaining: 0,
-          reason: `Daily conversation limit reached (${DAILY_MSG_LIMIT} messages/day). This protects campus users from harassment and spam. You can message again tomorrow.`
-        };
-      }
-
-      return { allowed: true, remaining: DAILY_MSG_LIMIT - recentCount, reason: null };
-    },
-
-    /**
-     * Logs a moderation strike against the user profile in localStorage.
-     * @param {string} email - User email
-     * @param {string} text - The blocked message
-     * @param {string} ruleId - The rule triggered
-     */
-    logStrike: function(email, text, ruleId) {
-      const users = JSON.parse(localStorage.getItem('kk_users') || '[]');
-      const user = users.find(u => u.email === email);
-
-      if (user) {
-        user.moderationStrikes = (user.moderationStrikes || 0) + 1;
-        user.strikeLog = user.strikeLog || [];
-        user.strikeLog.push({
-          ruleId: ruleId,
-          text: text.substring(0, 100),
-          date: new Date().toISOString()
-        });
-        localStorage.setItem('kk_users', JSON.stringify(users));
-      }
     }
   };
 

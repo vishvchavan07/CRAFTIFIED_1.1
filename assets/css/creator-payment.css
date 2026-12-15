@@ -1,0 +1,916 @@
+/* Creator Razorpay Payment UI/UX — Unwired Preview Layer (CRAFTIFIED Design Tokens) */
+
+.cf-pay-trigger-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.cf-pay-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--tag-bg);
+  color: var(--ink);
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+}
+
+.cf-pay-trigger-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.cf-pay-trigger-btn.is-primary {
+  background: var(--mulberry);
+  border-color: var(--mulberry);
+  color: #ffffff;
+}
+
+.cf-pay-trigger-btn.is-primary:hover {
+  background: var(--plum);
+  border-color: var(--plum);
+  color: #ffffff;
+}
+
+.cf-pay-note-link,
+#creatorPreview .cf-pay-note-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.cf-pay-note-link:hover,
+#creatorPreview .cf-pay-note-link:hover {
+  border-color: var(--accent);
+  background: var(--tag-bg);
+}
+
+/* HTML5 Dialog Modal Host */
+body:has(#creatorPaymentDialog[open]) {
+  overflow: hidden;
+}
+
+#creatorPaymentDialog.cf-pay-dialog {
+  width: min(980px, 95vw);
+  max-width: 980px;
+  max-height: min(92dvh, 840px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 32px 96px #18081448;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+#creatorPaymentDialog.cf-pay-dialog:not([open]) {
+  display: none;
+}
+
+#creatorPaymentDialog.cf-pay-dialog::backdrop {
+  background: #18081499;
+  backdrop-filter: blur(6px);
+}
+
+/* Standalone Page Shell */
+.cf-pay-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.cf-pay-hero {
+  position: static !important;
+  top: auto !important;
+  height: auto !important;
+  min-height: 0;
+  width: auto !important;
+  max-width: none !important;
+  padding: 0 !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  border-bottom: 0 !important;
+  z-index: auto !important;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.cf-pay-hero h1 {
+  margin: 6px 0 8px;
+  font-size: clamp(28px, 3.6vw, 44px);
+  line-height: 1.06;
+  color: var(--ink);
+}
+
+.cf-pay-hero p {
+  margin: 0;
+  color: var(--muted);
+  max-width: 62ch;
+}
+
+.cf-pay-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(170px, 0.7fr) auto;
+  gap: 14px;
+  align-items: end;
+  padding: 16px 18px;
+  margin-bottom: 22px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.cf-pay-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.cf-pay-field > span,
+.cf-pay-field > label {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.cf-pay-input,
+.cf-pay-select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.cf-pay-input:focus-visible,
+.cf-pay-select:focus-visible {
+  border-color: var(--accent);
+}
+
+.cf-pay-creator-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.cf-pay-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 12px 4px 5px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cf-pay-chip img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.cf-pay-chip[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--tag-bg);
+  color: var(--accent);
+}
+
+/* Shared Checkout Widget Surface */
+.cf-pay-widget {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.cf-pay-shell .cf-pay-widget {
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.cf-pay-topbar {
+  position: static !important;
+  top: auto !important;
+  height: auto !important;
+  min-height: 0;
+  z-index: auto !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 22px !important;
+  background: linear-gradient(120deg, var(--plum), var(--mulberry)) !important;
+  color: #fff6f8 !important;
+  border-bottom: 1px solid #ffffff1f !important;
+}
+
+.cf-pay-topbar strong,
+.cf-pay-topbar h2,
+.cf-pay-topbar span {
+  color: #fff6f8 !important;
+}
+
+.cf-pay-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cf-pay-rzp-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  background: #ffffff1a;
+  border: 1px solid #ffffff29;
+  font-weight: 750;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+.cf-pay-rzp-bolt {
+  width: 15px;
+  height: 15px;
+  color: var(--blush);
+  flex: none;
+}
+
+.cf-pay-order-meta {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cf-pay-order-meta strong {
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.cf-pay-order-meta span {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.cf-pay-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cf-pay-unwired-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #ffffff1f;
+  border: 1px solid #ffd5dd66;
+  color: #ffe8ee;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cf-pay-close {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #ffffff38;
+  background: #ffffff14;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.cf-pay-close:hover {
+  background: #ffffff2b;
+}
+
+.cf-pay-body {
+  display: grid;
+  grid-template-columns: minmax(270px, 0.92fr) minmax(0, 1.25fr);
+  min-width: 0;
+}
+
+/* Left Column: Creator, Plan & Fee Ledger */
+.cf-pay-summary {
+  padding: 22px;
+  background: var(--bg);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.cf-pay-creator-card {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  padding: 13px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.cf-pay-creator-card img {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex: none;
+  background: var(--tag-bg);
+}
+
+.cf-pay-creator-copy {
+  min-width: 0;
+}
+
+.cf-pay-kicker {
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.cf-pay-creator-copy h2 {
+  margin: 2px 0;
+  font-family: var(--editorial) !important;
+  font-size: 21px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.cf-pay-creator-copy p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.cf-pay-brief-box {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  font-size: 13px;
+  color: var(--ink);
+  display: grid;
+  gap: 4px;
+}
+
+.cf-pay-brief-box small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.cf-pay-plans {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.cf-pay-plans legend {
+  font-size: 12px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.cf-pay-plan {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: start;
+  padding: 12px 13px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.cf-pay-plan:hover {
+  border-color: var(--accent);
+}
+
+.cf-pay-plan.is-selected {
+  border-color: var(--accent);
+  background: var(--tag-bg);
+}
+
+.cf-pay-plan input {
+  margin-top: 3px;
+  accent-color: var(--accent);
+}
+
+.cf-pay-plan strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.cf-pay-plan small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.cf-pay-plan-amt {
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cf-pay-ledger {
+  margin: 0;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cf-pay-ledger-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.cf-pay-ledger-row dd {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.cf-pay-ledger-row.is-total {
+  padding-top: 9px;
+  margin-top: 2px;
+  border-top: 1px solid var(--border);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.cf-pay-ledger-row.is-total dd {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.cf-pay-milestone-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* Right Column: Razorpay Method Tabs & Form Surface */
+.cf-pay-panel {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.cf-pay-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.cf-pay-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 58px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.cf-pay-tab:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+}
+
+.cf-pay-tab[aria-selected="true"] {
+  border-color: var(--accent);
+  background: var(--tag-bg);
+  color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.cf-pay-tab svg {
+  width: 19px;
+  height: 19px;
+}
+
+.cf-pay-tabpanel {
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  display: grid;
+  gap: 14px;
+}
+
+.cf-pay-tabpanel[hidden] {
+  display: none !important;
+}
+
+/* UPI QR + Handle */
+.cf-pay-upi-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+}
+
+.cf-pay-qr-card {
+  width: 132px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  text-align: center;
+  color: #301524;
+}
+
+.cf-pay-qr-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cf-pay-qr-card span {
+  display: block;
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #772348;
+}
+
+.cf-pay-apps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.cf-pay-app-pill {
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.cf-pay-app-pill[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--tag-bg);
+  color: var(--accent);
+}
+
+/* Card Preview + Grid */
+.cf-pay-card-visual {
+  position: relative;
+  overflow: hidden;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(255, 224, 198, 0.24), transparent 48%),
+    linear-gradient(128deg, #ffffff1f 0%, transparent 38% 62%, #ffffff10 100%),
+    linear-gradient(135deg, var(--plum), var(--mulberry));
+  border: 1px solid rgba(255, 232, 238, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    inset 0 -1px 0 rgba(18, 4, 12, 0.36),
+    0 12px 24px -10px rgba(34, 10, 24, 0.45);
+  color: #fff6f8;
+  display: grid;
+  gap: 11px;
+}
+
+.cf-pay-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  opacity: 0.94;
+}
+
+.cf-pay-chip-emv {
+  display: inline-grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  width: 34px;
+  height: 24px;
+  padding: 4px;
+  border-radius: 5px;
+  background: linear-gradient(145deg, #f9e29c, #c79540 55%, #f5d882);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 1px 3px rgba(18, 4, 12, 0.35);
+}
+
+.cf-pay-chip-emv span {
+  border: 1px solid rgba(92, 58, 14, 0.32);
+  border-radius: 1px;
+}
+
+.cf-pay-card-num {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 2px rgba(12, 3, 9, 0.48);
+}
+
+.cf-pay-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  opacity: 0.92;
+  text-shadow: 0 1px 1px rgba(12, 3, 9, 0.36);
+}
+
+.cf-pay-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* Netbanking / Wallets Tiles */
+.cf-pay-bank-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+}
+
+.cf-pay-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.cf-pay-tile[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--tag-bg);
+  color: var(--accent);
+}
+
+/* Footer CTA + Simulated Outcomes */
+.cf-pay-actions {
+  margin-top: auto;
+  display: grid;
+  gap: 10px;
+}
+
+.cf-pay-cta {
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--mulberry);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 750;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  transition: background-color 0.16s ease, transform 0.12s ease;
+}
+
+.cf-pay-cta:hover {
+  background: var(--plum);
+}
+
+.cf-pay-cta:disabled {
+  opacity: 0.68;
+  cursor: progress;
+}
+
+.cf-pay-sim-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.cf-pay-sim-link {
+  background: transparent;
+  border: 0;
+  padding: 4px 0;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cf-pay-status-card {
+  padding: 20px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  display: grid;
+  gap: 12px;
+}
+
+.cf-pay-status-card.is-paid {
+  border-color: #16a34a66;
+}
+
+.cf-pay-status-card.is-failed {
+  border-color: #dc262666;
+}
+
+.cf-pay-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 750;
+  background: var(--tag-bg);
+  color: var(--accent);
+}
+
+.cf-pay-status-card.is-paid .cf-pay-status-badge {
+  background: #16a34a20;
+  color: #15803d;
+}
+
+[data-cf-mode="dark"] .cf-pay-status-card.is-paid .cf-pay-status-badge {
+  color: #86efac;
+}
+
+.cf-pay-status-card.is-failed .cf-pay-status-badge {
+  background: #dc262620;
+  color: #b91c1c;
+}
+
+[data-cf-mode="dark"] .cf-pay-status-card.is-failed .cf-pay-status-badge {
+  color: #fca5a5;
+}
+
+.cf-pay-status-meta {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.cf-pay-status-meta strong {
+  color: var(--ink);
+}
+
+.cf-pay-spinner {
+  width: 17px;
+  height: 17px;
+  border: 2.5px solid #ffffff55;
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: cfPaySpin 0.8s linear infinite;
+}
+
+@keyframes cfPaySpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 820px) {
+  .cf-pay-picker {
+    grid-template-columns: 1fr;
+  }
+
+  .cf-pay-body {
+    grid-template-columns: 1fr;
+  }
+
+  .cf-pay-summary {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+@media (max-width: 760px) {
+  #creatorPaymentDialog.cf-pay-dialog {
+    width: 100%;
+    max-height: 94dvh;
+    margin: auto auto 0;
+    border-radius: 22px 22px 0 0;
+    border-bottom: 0;
+  }
+
+  .cf-pay-topbar,
+  .cf-pay-summary,
+  .cf-pay-panel {
+    padding: 16px;
+  }
+
+  .cf-pay-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cf-pay-upi-grid {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+
+  .cf-pay-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
